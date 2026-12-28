@@ -399,10 +399,7 @@ for (const language of matchLanguages) {
   }
 }
 
-const completeImportedIds = new Set(imported
-  .filter(club => club.completeness === "reconstructed")
-  .map(club => club.id));
-const fallbackTargets = gameClubs.filter(club => !completeImportedIds.has(club.id));
+const fallbackTargets = []; // Current-club pages are not imported without an explicit 2026/27 season page.
 const fallbackMatches = [];
 const matchedFallbackIds = new Set();
 for (let index = 0; index < fallbackTargets.length; index += 10) {
