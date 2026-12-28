@@ -12,7 +12,8 @@
     "check:youth": "node scripts/check-youth.mjs",
     "check:squads": "node scripts/check-squad-data.mjs",
     "check:game-data": "node scripts/check-game-data.mjs",
-    "audit:club-membership": "node scripts/audit-club-membership.mjs"
+    "audit:club-membership": "node scripts/audit-club-membership.mjs",
+    "probe:squad-source": "node scripts/probe-squad-source.mjs"
   },
   "devDependencies": {
     "@cloudflare/vitest-pool-workers": "0.20.1",
