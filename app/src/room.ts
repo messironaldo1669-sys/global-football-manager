@@ -35,6 +35,7 @@ import { DurableObject } from "cloudflare:workers";
 
 import type { Env } from "./env";
 import * as logic from "./logic.js";
+import squadData from "../data/squads.json" with { type: "json" };
 import { parseClientMessage } from "./protocol";
 
 /** Server-authoritative room state. Persisted; `view` is derived per player. */
@@ -254,7 +255,7 @@ export class Room extends DurableObject<Env> {
         game.seats.push(msg.playerId);
       }
       if (game.status === "waiting" && game.seats.length >= META.minPlayers) {
-        game.state = logic.setup(game.seats);
+        game.state = logic.setup(game.seats, squadData.clubs);
         game.status = "playing";
       }
       await this.save(game, conns);
@@ -271,7 +272,7 @@ export class Room extends DurableObject<Env> {
       // consulted BEFORE any state is written.
       const verdict = logic.validateAction(game.state, playerId, msg.action);
       if (!verdict.ok) return this.error(connId, verdict.error ?? "invalid action");
-      game.state = logic.applyAction(game.state, playerId, msg.action);
+      game.state = logic.applyAction(game.state, playerId, msg.action, squadData.clubs);
       const end = logic.isGameOver(game.state);
       if (end.over) {
         game.status = "over";
