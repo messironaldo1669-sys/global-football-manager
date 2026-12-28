@@ -304,7 +304,7 @@ export function applyAction(s,id,a,importedSquads = []){
   if(currentClub){
    const metadata=squadMetadata(currentClub.id, importedSquads),imported=importedSquadFor(currentClub.id, importedSquads);
    n.club={...n.club,rating:currentClub.rating,...metadata};
-   const freshLeagues=LEAGUES.map(name=>({name,table:buildLeague(name)}));
+   const freshLeagues=LEAGUES.map(name=>({name,table:buildLeague(name, importedSquads)}));
    n.leagues=n.leagues.map(oldLeague=>{
     const fresh=freshLeagues.find(league=>league.name===oldLeague.name);
     return fresh?{...oldLeague,table:oldLeague.table.map(row=>{
