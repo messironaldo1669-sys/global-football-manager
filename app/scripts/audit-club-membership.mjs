@@ -155,10 +155,27 @@ const report = [];
 let checked = 0;
 let matched = 0;
 
+async function fetchSource(url, leagueName) {
+  let lastError;
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    try {
+      const response = await fetch(url, {
+        headers: { "user-agent": "GlobalFootballManager/1.0 (open-data audit)" },
+        signal: AbortSignal.timeout(20000)
+      });
+      if (response.ok) return await response.text();
+      lastError = new Error(`HTTP ${response.status}`);
+      if (![429, 500, 502, 503, 504].includes(response.status)) break;
+    } catch (error) {
+      lastError = error;
+    }
+    if (attempt < 4) await new Promise(resolve => setTimeout(resolve, 500 * 2 ** (attempt - 1)));
+  }
+  throw new Error(`Could not fetch ${leagueName} source after retries: ${lastError}`);
+}
+
 for (const [leagueName, source] of Object.entries(SOURCES)) {
-  const response = await fetch(source.url, { headers: { "user-agent": "GlobalFootballManager/1.0 (open-data audit)" } });
-  if (!response.ok) throw new Error(`Could not fetch ${leagueName} source: HTTP ${response.status}`);
-  const body = await response.text();
+  const body = await fetchSource(source.url, leagueName);
   let sourceTeams;
   let sourceName = leagueName;
   if (source.format === "json") {
