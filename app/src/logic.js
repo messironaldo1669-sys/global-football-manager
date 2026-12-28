@@ -9,7 +9,8 @@ function squadMetadata(clubId, importedSquads = []) {
   squadSourcePage: imported.source.page,
   squadSourceRevision: imported.source.revision,
   squadSourceUrl: imported.source.url,
-  squadSourceLicense: imported.source.license
+  squadSourceLicense: imported.source.license,
+  squadSourceType: imported.source.type ?? 'season-page'
  } : { squadStatus: "unverified_legacy" };
 }
 
