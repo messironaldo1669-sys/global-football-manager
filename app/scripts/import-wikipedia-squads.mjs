@@ -180,7 +180,8 @@ function tableRows(table) {
 
 function parseSquad(wikitext) {
   const headings = [
-    /^={3}\s*First[- ]team(?: squad)?\s*={3}\s*$/im,
+    /^={2,3}\s*First[- ]team squad\s*={2,3}\s*$/im,
+    /^={2,3}\s*First[- ]team\s*={2,3}\s*$/im,
     /^={2}\s*Squad\s*={2}\s*$/im,
     /^={2}\s*Players\s*={2}\s*$/im,
     /^={3}\s*Squad\s*={3}\s*$/im
