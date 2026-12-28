@@ -62,8 +62,8 @@ A GitHub Actions workflow now runs the build checks and the game-specific room t
 
 ## 2026/27 club-participation audit
 
-A separate CI audit now cross-checks the club names in five leagues against the CC0 OpenFootball fixture feeds for 2026/27: Premier League, Bundesliga, La Liga, Serie A and Ligue 1. It reports game clubs absent from the source and source participants missing from the game. This is a league-participation cross-check only; fixtures do not prove player membership and do not verify squad completeness.
+A separate CI audit now cross-checks the club names in six leagues against the CC0 OpenFootball fixture feeds for 2026/27: Premier League, Bundesliga, La Liga, Serie A, Ligue 1 and Primeira Liga. It reports game clubs absent from the source and source participants missing from the game. This is a league-participation cross-check only; fixtures do not prove player membership and do not verify squad completeness.
 
-The current audit covers only those five leagues. Süper Lig, Eredivisie, Primeira Liga, Belgian Pro League and Scottish Premiership still need an independent open fixture source before their club participation can be marked verified. All 168 simulation-only clubs still need player-roster evidence and must remain simulation-only until individual squad rows have source provenance and pass the squad attestation checks.
+The current audit covers only those five leagues. Süper Lig, Eredivisie, Belgian Pro League and Scottish Premiership still need an independent open fixture source before their club participation can be marked verified. All 168 simulation-only clubs still need player-roster evidence and must remain simulation-only until individual squad rows have source provenance and pass the squad attestation checks.
 
 Source: [OpenFootball football.json](https://github.com/openfootball/football.json) — public domain / CC0. The repository states that the latest 2026/27 season JSON files are refreshed daily, while upstream source fixtures may not be updated daily.
