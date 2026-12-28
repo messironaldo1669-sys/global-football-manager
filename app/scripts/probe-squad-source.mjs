@@ -2,12 +2,12 @@ const clubLookupQuery = `SELECT ?club ?clubLabel WHERE {
   VALUES ?clubLabel { "Galatasaray"@en "Manchester City"@en "Arsenal"@en "Real Madrid"@en "Bayern München"@en "Inter"@en }
   ?club rdfs:label ?clubLabel.
 } LIMIT 20`;
-const playerLookupQuery = `SELECT ?player ?playerLabel ?start ?end WHERE {
+const playerLookupQuery = `SELECT ?club ?clubLabel ?player ?playerLabel ?start ?end WHERE {
+  ?club rdfs:label "Galatasaray"@en.
   ?player p:P54 ?statement.
-  ?statement ps:P54 wd:Q367421.
+  ?statement ps:P54 ?club.
   OPTIONAL { ?statement pq:P580 ?start. }
   OPTIONAL { ?statement pq:P582 ?end. }
-  ?player wdt:P106 wd:Q937857.
   ?player rdfs:label ?playerLabel. FILTER(lang(?playerLabel) = "en")
   FILTER(!BOUND(?end) || ?end >= "2026-07-01"^^xsd:date)
 } LIMIT 100`;
@@ -60,7 +60,7 @@ for (const endpoint of endpoints) {
           result.manifestKeys = Object.keys(data);
         } else if (endpoint.kind === "wikidata") {
           result.bindingCount = data.results?.bindings?.length ?? 0;
-          result.sampleItem = data.results?.bindings?.[0]?.item?.value ?? null;
+          result.sample = (data.results?.bindings ?? []).slice(0, 5);
         } else {
           result.tag = data.tag_name ?? null;
           result.releaseName = data.name ?? null;
