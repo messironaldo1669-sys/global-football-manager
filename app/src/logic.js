@@ -1,11 +1,9 @@
-import squadData from "../data/squads.json" with { type: "json" };
 export const meta = { game: "Global Football Manager", minPlayers: 1, maxPlayers: 1 };
-const IMPORTED_SQUADS = squadData.clubs ?? [];
-function importedSquadFor(clubId) {
- return IMPORTED_SQUADS.find(entry => entry.id === clubId && entry.season === "2026/27") ?? null;
+function importedSquadFor(clubId, importedSquads = []) {
+ return importedSquads.find(entry => entry.id === clubId && entry.season === "2026/27") ?? null;
 }
-function squadMetadata(clubId) {
- const imported = importedSquadFor(clubId);
+function squadMetadata(clubId, importedSquads = []) {
+ const imported = importedSquadFor(clubId, importedSquads);
  return imported ? {
   squadStatus: "reconstructed",
   squadSourcePage: imported.source.page,
@@ -92,8 +90,8 @@ const LEAGUE_VALUE_FACTOR={'Süper Lig':0.9,'Premier League':1.25,'La Liga':1.5,
 const VERIFIED_CLUB_VALUES={gs:364.5,fb:250.6,bjk:260.9,ts:183.2,mc:1190,ars:1190,liv:918.2,rma:1140,bar:1080,bay:882.7,psg:1080,int:672.8};
 function estimatedClubValue(league,rating,id){return VERIFIED_CLUB_VALUES[id]??+(95*Math.pow(1.11,Math.max(0,rating-70))*(LEAGUE_VALUE_FACTOR[league]||0.5)).toFixed(1);}
 function clone(x){return JSON.parse(JSON.stringify(x));}
-function squadFrom(c){
- const imported=importedSquadFor(c.id);
+function squadFrom(c, importedSquads = []){
+ const imported=importedSquadFor(c.id, importedSquads);
  if(imported){
   const legacy=[...c.players,...(EXTRA_SQUAD[c.id]||[])];
   const legacyByName=new Map(legacy.map(player=>[player[0],player]));
@@ -137,13 +135,13 @@ function marketFor(season,squad=[]){const signed=new Set(squad.map(p=>p.name));r
 const YOUTH_NAMES=['Emirhan Demir','Arda Yalçın','Mert Efe Kaya','Deniz Aydın','Ege Can','Kerem Alp','Bora Şahin','Kaan Eren','Ali Rüzgar','Yiğit Arslan','Umut Kılıç','Baran Özdemir'];
 const YOUTH_POSITIONS=['GK','CB','RB','LB','DM','CM','AM','LW','RW','ST'];
 function academyFor(clubId,season,clubRating){const offset=(clubId.split('').reduce((v,c)=>v+c.charCodeAt(0),0)+season*3)%YOUTH_NAMES.length;return Array.from({length:3},(_,i)=>{const idx=(offset+i*3)%YOUTH_NAMES.length,rating=Math.max(42,Math.min(67,clubRating-23+i*2));return{id:'y'+season+'_'+i,name:YOUTH_NAMES[idx],pos:YOUTH_POSITIONS[(offset+i*3)%YOUTH_POSITIONS.length],age:16+(i%3),rating,potential:Math.min(91,rating+18+(i%2)*3),value:Math.max(0.4,+((rating*rating)/1800).toFixed(1)),wage:0.08,contractYears:3};});}
-function buildLeague(league){
+function buildLeague(league, importedSquads = []){
  const known=CLUBS.filter(c=>c.league===league).map(c=>({
   id:c.id,name:c.name,rating:c.rating,value:estimatedClubValue(league,c.rating,c.id),
-  valueSource:VERIFIED_CLUB_VALUES[c.id]?'Kaynaklı':'Tahmini',hasDetailedSquad:true,...squadMetadata(c.id)
+  valueSource:VERIFIED_CLUB_VALUES[c.id]?'Kaynaklı':'Tahmini',hasDetailedSquad:true,...squadMetadata(c.id, importedSquads)
  }));
  const extra=(LEAGUE_TEAMS[league]||[]).map((x,i)=>{
-  const id='l'+LEAGUES.indexOf(league).toString(36)+'x'+i,source=importedSquadFor(id);
+  const id='l'+LEAGUES.indexOf(league).toString(36)+'x'+i,source=importedSquadFor(id, importedSquads);
   return {id,name:x[0],rating:x[1],value:estimatedClubValue(league,x[1]),valueSource:'Tahmini',
    hasDetailedSquad:!!source,...(source?squadMetadata(id):{squadStatus:'simulation_only'})};
  });
@@ -205,7 +203,7 @@ function buildDomesticCup(club,leagues){const league=leagues.find(l=>l.name===cl
 function advanceDomesticCup(state){const cup=state.domesticCup;if(!cup||cup.champion||cup.round>3)return;const weeks=[4,10,18,26];if(state.week!==weeks[cup.round])return;const winners=[];for(const f of cup.fixtures){const h=cup.teams.find(t=>t.id===f.home),a=cup.teams.find(t=>t.id===f.away);if(!h||!a)continue;const [hg,ag]=resultFor(h,a,state.seed+state.week*37+cup.round*11+winners.length*13);const winner=hg===ag?((state.seed+state.week+winners.length)%2?h:a):(hg>ag?h:a);winners.push(winner.id);cup.history.unshift({round:cup.roundNames[cup.round],home:h.name,away:a.name,score:hg+'-'+ag,winner:winner.name});if((h.id===state.club.id||a.id===state.club.id)&&winner.id===state.club.id)state.cups.cupWins++;if((h.id===state.club.id||a.id===state.club.id)&&winner.id!==state.club.id)cup.eliminated=true;}
  if(cup.round===3){cup.champion=cup.teams.find(t=>t.id===winners[0])?.id||null;state.cups.cup=cup.champion===state.club.id;state.cups.lastCupResult=state.cups.cup?'Yerel kupa kazanıldı!':'Yerel kupa tamamlandı.';}else{cup.round++;cup.fixtures=Array.from({length:winners.length/2},(_,i)=>({home:winners[i],away:winners[winners.length-1-i]}));}
 }
-export function setup(players){const leagues=LEAGUES.map(name=>({name,table:buildLeague(name)}));return {owner:players[0],gameDataVersion:3,club:null,season:2026,week:1,tab:'home',leagues,fixtures:buildFixtures(leagues),squad:[],academy:[],lineup:[],captain:null,substitutions:[],budget:0,initialBudget:0,finance:{matchRevenue:0,sponsorRevenue:0,wageExpense:0,transferSpend:0,transferIncome:0,investmentSpend:0,lastNet:0},management:{stadiumLevel:1,capacity:25000,fanSatisfaction:70,boardConfidence:70,sponsor:null,sponsorIncome:0},history:[],results:[],lastMatch:null,transferHistory:[],loans:[],loanedOut:[],awards:[],managerMarket:MANAGERS.map((m,i)=>({id:'mgr'+i,name:m[0],rating:m[1],wage:m[2],fee:+(m[1]*0.08).toFixed(1),contractYears:m[3]})),manager:null,market:marketFor(2026),tactic:'4-3-3',mentality:'Dengeli',pressing:'Orta',tempo:'Normal',width:'Dengeli',defensiveLine:'Normal',training:'Dengeli',europe:{ucl:[],uel:[],points:0},domesticCup:null,cups:{league:false,cup:false,super:false,cupWins:0},message:'Kulübünü seç ve kariyerine başla.',seed:17};}
+export function setup(players, importedSquads = []){const leagues=LEAGUES.map(name=>({name,table:buildLeague(name, importedSquads)}));return {owner:players[0],gameDataVersion:3,club:null,season:2026,week:1,tab:'home',leagues,fixtures:buildFixtures(leagues),squad:[],academy:[],lineup:[],captain:null,substitutions:[],budget:0,initialBudget:0,finance:{matchRevenue:0,sponsorRevenue:0,wageExpense:0,transferSpend:0,transferIncome:0,investmentSpend:0,lastNet:0},management:{stadiumLevel:1,capacity:25000,fanSatisfaction:70,boardConfidence:70,sponsor:null,sponsorIncome:0},history:[],results:[],lastMatch:null,transferHistory:[],loans:[],loanedOut:[],awards:[],managerMarket:MANAGERS.map((m,i)=>({id:'mgr'+i,name:m[0],rating:m[1],wage:m[2],fee:+(m[1]*0.08).toFixed(1),contractYears:m[3]})),manager:null,market:marketFor(2026),tactic:'4-3-3',mentality:'Dengeli',pressing:'Orta',tempo:'Normal',width:'Dengeli',defensiveLine:'Normal',training:'Dengeli',europe:{ucl:[],uel:[],points:0},domesticCup:null,cups:{league:false,cup:false,super:false,cupWins:0},message:'Kulübünü seç ve kariyerine başla.',seed:17};}
 export function validateAction(s,id,a){if(id!==s.owner)return{ok:false,error:'Bu kariyerin sahibi değilsin.'};if(!a||typeof a.type!=='string')return{ok:false,error:'Geçersiz işlem.'};if(a.type==='choose')return !s.club&&CLUBS.some(c=>c.id===a.club)?{ok:true}:{ok:false,error:'Kulüp seçimi geçersiz.'};if(!s.club)return{ok:false,error:'Önce kulüp seç.'};if(a.type==='advance')return{ok:true};if(a.type==='stadiumUpgrade'){const m=s.management||{stadiumLevel:1};const cost=+(5*m.stadiumLevel).toFixed(1);return m.stadiumLevel<5&&s.budget>=cost?{ok:true}:{ok:false,error:'Stadyum yükseltmesi için bütçe yetersiz veya kapasite en üst seviyede.'};}if(a.type==='sponsor')return !(s.management||{}).sponsor?{ok:true}:{ok:false,error:'Bu sezon zaten bir sponsorluk anlaşman var.'};if(a.type==='hireManager'){const m=(s.managerMarket||[]).find(x=>x.id===a.manager);return m&&m.fee<=s.budget?{ok:true}:{ok:false,error:'Teknik direktör anlaşması için bütçe yetersiz veya aday bulunamadı.'};}if(a.type==='tab')return ['home','fixtures','squad','tactics','transfers','club','leagues','europe','honours','match'].includes(a.tab)?{ok:true}:{ok:false,error:'Sekme bulunamadı.'};if(a.type==='tactic')return ['4-3-3','4-2-3-1','4-4-2','3-5-2','5-3-2'].includes(a.value)?{ok:true}:{ok:false,error:'Diziliş geçersiz.'};if(a.type==='mentality')return ['Defansif','Dengeli','Ofansif'].includes(a.value)?{ok:true}:{ok:false,error:'Taktik geçersiz.'};if(a.type==='pressing')return ['Düşük','Orta','Yüksek'].includes(a.value)?{ok:true}:{ok:false,error:'Pres seviyesi geçersiz.'};if(a.type==='tempo')return ['Yavaş','Normal','Hızlı'].includes(a.value)?{ok:true}:{ok:false,error:'Tempo geçersiz.'};if(a.type==='width')return ['Dar','Dengeli','Geniş'].includes(a.value)?{ok:true}:{ok:false,error:'Hücum genişliği geçersiz.'};if(a.type==='defensiveLine')return ['Derin','Normal','Önde'].includes(a.value)?{ok:true}:{ok:false,error:'Savunma çizgisi geçersiz.'};if(a.type==='training')return ['Dengeli','Kondisyon','Hücum','Savunma'].includes(a.value)?{ok:true}:{ok:false,error:'Antrenman planı geçersiz.'};if(a.type==='buy'||a.type==='offer'||a.type==='loan'){const p=s.market.find(x=>x.id===a.player);const fee=Number(a.fee??(p?.value||0)),wage=Number(a.wage??(p?.rating||60)*0.014),years=Number(a.years??3);return p&&Number.isFinite(fee)&&fee>0&&fee<=s.budget&&Number.isFinite(wage)&&wage>=0.1&&wage<=(p.rating*0.04)&&Number.isInteger(years)&&years>=1&&years<=5&&s.squad.length<25&&!s.squad.some(x=>x.name===p.name)&&(a.type!=='offer'||fee<=p.value*2.5)?{ok:true}:{ok:false,error:'Teklif geçersiz: bonservis, yıllık maaş, sözleşme süresi veya kadro sınırını kontrol et.'};}if(a.type==='swap'){const incoming=s.market.find(p=>p.id===a.target),outgoing=s.squad.find(p=>p.id===a.player);const fee=incoming&&outgoing?Math.max(0,+(incoming.value-outgoing.value).toFixed(2)):Infinity;return incoming&&outgoing&&!s.squad.some(x=>x.name===incoming.name&&x.id!==a.player)&&s.budget>=fee?{ok:true}:{ok:false,error:'Takas için oyuncu seçimi veya bütçe uygun değil.'};}if(a.type==='sell'){const p=s.squad.find(p=>p.id===a.player);return p&&s.squad.length>11&&!p.loaned?{ok:true}:{ok:false,error:'En az 11 oyuncu kalmalı; kiralık oyuncu satılamaz.'};}if(a.type==='loanOut'){const p=s.squad.find(x=>x.id===a.player);return p&&!p.loaned&&s.squad.length>11?{ok:true}:{ok:false,error:'En az 11 oyuncu kalmalı; kiralık gönderilecek oyuncu uygun değil.'};}if(a.type==='promote'){const p=(s.academy||[]).find(x=>x.id===a.player);return p&&s.squad.length<25?{ok:true}:{ok:false,error:'Altyapı oyuncusu bulunamadı veya kadro dolu (en fazla 25 oyuncu).'};}if(a.type==='renew'){const p=s.squad.find(x=>x.id===a.player);return p&&(p.contractYears||0)<5?{ok:true}:{ok:false,error:'Oyuncu bulunamadı veya sözleşmesi zaten 5 sezon.'};}if(a.type==='lineup')return Array.isArray(a.players)&&a.players.length===11&&new Set(a.players).size===11&&a.players.every(pid=>s.squad.some(p=>p.id===pid&&(p.injuryMatches||0)===0&&(p.suspensionMatches||0)===0))?{ok:true}:{ok:false,error:'İlk 11 tam 11 uygun oyuncudan oluşmalı; sakat veya cezalı oyuncu seçilemez.'};if(a.type==='captain')return s.lineup.includes(a.player)&&s.squad.some(p=>p.id===a.player&&(p.injuryMatches||0)===0&&(p.suspensionMatches||0)===0)?{ok:true}:{ok:false,error:'Kaptan, uygun durumdaki ilk 11 oyuncularından biri olmalı.'};if(a.type==='substitute'){const subs=s.substitutions||[];return a.out!==a.in&&s.lineup.includes(a.out)&&s.squad.some(p=>p.id===a.out&&(p.injuryMatches||0)===0&&(p.suspensionMatches||0)===0)&&s.squad.some(p=>p.id===a.in&&!s.lineup.includes(p.id)&&(p.injuryMatches||0)===0&&(p.suspensionMatches||0)===0)&&subs.length<5&&!subs.some(x=>x.out===a.out||x.in===a.in||x.out===a.in||x.in===a.out)?{ok:true}:{ok:false,error:'Değişiklik geçersiz: en fazla 5 değişiklik; sahadaki ve uygun yedek oyuncuları seç.'};}return{ok:false,error:'Bilinmeyen işlem.'};}
 function seeded(s){let n=(s.seed*48271)%2147483647;return [n,n%100];}
 function resultFor(a,b,seed){
@@ -283,12 +281,12 @@ function matchReport({homeName,awayName,homeGoals,awayGoals,home,seed,squad,line
  });
  return {week,homeName,awayName,homeGoals,awayGoals,home,stats:{possession:[possession,100-possession],shots:[homeShots,awayShots],shotsOnTarget:[homeSot,awaySot],corners:[homeCorners,awayCorners],fouls:[homeFouls,awayFouls],xg:[expectedGoals(homeShots,homeSot,homeGoals),expectedGoals(awayShots,awaySot,awayGoals)]},events,playerRatings};
 }
-export function applyAction(s,id,a){
- const n=clone(s);if(n.club&&(n.gameDataVersion||0)<2){const currentClub=CLUBS.find(c=>c.id===n.club.id);if(currentClub){n.club={...n.club,rating:currentClub.rating};const freshLeagues=LEAGUES.map(name=>({name,table:buildLeague(name)}));n.leagues=n.leagues.map(old=>{const fresh=freshLeagues.find(l=>l.name===old.name);return fresh?{...old,table:old.table.map(row=>{const v=fresh.table.find(x=>x.id===row.id)||fresh.table.find(x=>x.name===row.name);return v?{...row,rating:v.rating,value:v.value,valueSource:v.valueSource,hasDetailedSquad:v.hasDetailedSquad}:row;})}:old;});const baseSquad=squadFrom(currentClub);n.squad=n.squad.map(player=>{if(!player.id.startsWith(currentClub.id+'p'))return player;const fresh=baseSquad.find(x=>x.id===player.id);if(!fresh)return player;const development=(player.rating||fresh.rating)-(player.baseRating||player.rating||fresh.rating);return{...fresh,...player,name:fresh.name,pos:fresh.pos,baseRating:fresh.baseRating,baseValue:fresh.baseValue,baseAge:fresh.baseAge,rating:Math.max(40,Math.min(99,fresh.rating+development)),age:fresh.age,value:fresh.value};});n.europe=buildEuropeanState(n.club,n.leagues);n.market=marketFor(n.season,n.squad);n.gameDataVersion=2;n.message='2026/27 veri güncellemesi uygulandı: kadro, piyasa değerleri ve UEFA formatı yenilendi.';}}
+export function applyAction(s,id,a,importedSquads = []){
+ const n=clone(s);if(n.club&&(n.gameDataVersion||0)<2){const currentClub=CLUBS.find(c=>c.id===n.club.id);if(currentClub){n.club={...n.club,rating:currentClub.rating};const freshLeagues=LEAGUES.map(name=>({name,table:buildLeague(name, importedSquads)}));n.leagues=n.leagues.map(old=>{const fresh=freshLeagues.find(l=>l.name===old.name);return fresh?{...old,table:old.table.map(row=>{const v=fresh.table.find(x=>x.id===row.id)||fresh.table.find(x=>x.name===row.name);return v?{...row,rating:v.rating,value:v.value,valueSource:v.valueSource,hasDetailedSquad:v.hasDetailedSquad}:row;})}:old;});const baseSquad=squadFrom(currentClub);n.squad=n.squad.map(player=>{if(!player.id.startsWith(currentClub.id+'p'))return player;const fresh=baseSquad.find(x=>x.id===player.id);if(!fresh)return player;const development=(player.rating||fresh.rating)-(player.baseRating||player.rating||fresh.rating);return{...fresh,...player,name:fresh.name,pos:fresh.pos,baseRating:fresh.baseRating,baseValue:fresh.baseValue,baseAge:fresh.baseAge,rating:Math.max(40,Math.min(99,fresh.rating+development)),age:fresh.age,value:fresh.value};});n.europe=buildEuropeanState(n.club,n.leagues);n.market=marketFor(n.season,n.squad);n.gameDataVersion=2;n.message='2026/27 veri güncellemesi uygulandı: kadro, piyasa değerleri ve UEFA formatı yenilendi.';}}
  if(n.club&&(n.gameDataVersion||0)<3){
   const currentClub=CLUBS.find(club=>club.id===n.club.id);
   if(currentClub){
-   const metadata=squadMetadata(currentClub.id),imported=importedSquadFor(currentClub.id);
+   const metadata=squadMetadata(currentClub.id, importedSquads),imported=importedSquadFor(currentClub.id, importedSquads);
    n.club={...n.club,rating:currentClub.rating,...metadata};
    const freshLeagues=LEAGUES.map(name=>({name,table:buildLeague(name)}));
    n.leagues=n.leagues.map(oldLeague=>{
@@ -302,7 +300,7 @@ export function applyAction(s,id,a){
     const oldSquad=n.squad||[],oldByName=new Map(oldSquad.map(player=>[player.name,player]));
     const oldLineupNames=(n.lineup||[]).map(id=>oldSquad.find(player=>player.id===id)?.name).filter(Boolean);
     const oldCaptainName=oldSquad.find(player=>player.id===n.captain)?.name;
-    n.squad=squadFrom(currentClub).map(fresh=>{
+    n.squad=squadFrom(currentClub, importedSquads).map(fresh=>{
      const old=oldByName.get(fresh.name);
      return old?{...fresh,fitness:old.fitness??fresh.fitness,form:old.form??fresh.form,morale:old.morale??fresh.morale,stats:old.stats??fresh.stats,injuryMatches:old.injuryMatches??fresh.injuryMatches,suspensionMatches:old.suspensionMatches??fresh.suspensionMatches,yellowCards:old.yellowCards??fresh.yellowCards,rating:old.rating??fresh.rating,age:old.age??fresh.age,value:old.value??fresh.value,contractYears:old.contractYears??fresh.contractYears,potential:old.potential??fresh.potential}:fresh;
     });
@@ -318,10 +316,10 @@ export function applyAction(s,id,a){
  }
  if(!n.training)n.training='Dengeli';if(!n.pressing)n.pressing='Orta';if(!n.tempo)n.tempo='Normal';if(!n.width)n.width='Dengeli';if(!n.defensiveLine)n.defensiveLine='Normal';if(!n.finance)n.finance={matchRevenue:0,sponsorRevenue:0,wageExpense:0,transferSpend:0,transferIncome:0,investmentSpend:0,lastNet:0};if(!n.loanedOut)n.loanedOut=[];
  if(a.type==='choose'){
-  const c=CLUBS.find(x=>x.id===a.club),metadata=squadMetadata(c.id);
+  const c=CLUBS.find(x=>x.id===a.club),metadata=squadMetadata(c.id, importedSquads);
   n.club={id:c.id,name:c.name,league:c.league,country:c.country,rating:c.rating,...metadata};
   n.europe=buildEuropeanState(n.club,n.leagues);n.domesticCup=buildDomesticCup(n.club,n.leagues);
-  n.squad=squadFrom(c);n.academy=academyFor(c.id,n.season,c.rating);n.lineup=defaultLineup(n.squad);
+  n.squad=squadFrom(c, importedSquads);n.academy=academyFor(c.id,n.season,c.rating);n.lineup=defaultLineup(n.squad);
   n.captain=n.squad.filter(p=>n.lineup.includes(p.id)).sort((a,b)=>b.rating-a.rating)[0]?.id??n.lineup[0]??null;
   n.manager={id:'manager_default',name:'Kulüp teknik direktörü',rating:Math.max(60,c.rating-4),wage:0.1,contractYears:1};
   n.budget=c.budget;n.initialBudget=c.budget;n.gameDataVersion=3;
