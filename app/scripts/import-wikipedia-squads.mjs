@@ -73,7 +73,10 @@ const ALIASES = {
   "sampdoria": "sampdoria",
   "hellas verona": "verona",
   "wolverhampton wanderers": "wolverhampton",
-  "brighton and hove albion": "brighton"
+  "brighton and hove albion": "brighton",
+  "athletic bilbao": "athletic",
+  "athletic club": "athletic",
+  "bayer 04 leverkusen": "bayer leverkusen"
 };
 
 function normalize(value) {
@@ -337,12 +340,109 @@ for (let index = 0; index < matches.length; index += 20) {
   if (index + 20 < matches.length) await new Promise(resolve => setTimeout(resolve, 1600));
 }
 
+async function findCurrentClubPage(club) {
+  const data = await apiJson({
+    action: "query",
+    list: "search",
+    srsearch: club.name + " football club",
+    srnamespace: "0",
+    srlimit: "10",
+    format: "json"
+  });
+  const key = canonicalName(club.name);
+  const candidates = (data.query?.search ?? [])
+    .map(page => page.title)
+    .filter(title => !excludedPage(title) && !/^2026[–-]27\s+.+\s+season$/i.test(title))
+    .filter(title => canonicalName(title) === key);
+  candidates.sort((a, b) => {
+    const score = title => (/\bF\.?C\.?\b|\bS\.?K\.?\b|\bA\.?F\.?C\.?\b/i.test(title) ? 0 : 1) * 100 + title.length;
+    return score(a) - score(b);
+  });
+  return candidates[0] ?? null;
+}
+
+const completeImportedIds = new Set(imported
+  .filter(club => club.completeness === "reconstructed")
+  .map(club => club.id));
+const fallbackTargets = gameClubs.filter(club => !completeImportedIds.has(club.id));
+const fallbackMatches = [];
+for (let index = 0; index < fallbackTargets.length; index++) {
+  const club = fallbackTargets[index];
+  try {
+    const title = await findCurrentClubPage(club);
+    if (title) fallbackMatches.push({ club, title });
+  } catch (error) {
+    errors.push({ club: club.name, reason: "club_page_search_failed: " + String(error) });
+  }
+  if (index + 1 < fallbackTargets.length) {
+    await new Promise(resolve => setTimeout(resolve, 450));
+  }
+}
+
+let fallbackImported = 0;
+for (let index = 0; index < fallbackMatches.length; index += 20) {
+  const batch = fallbackMatches.slice(index, index + 20);
+  const data = await apiJson({
+    action: "query",
+    prop: "revisions",
+    rvprop: "ids|content",
+    rvslots: "main",
+    titles: batch.map(item => item.title).join("|"),
+    format: "json",
+    formatversion: "2"
+  });
+  const pages = data.query?.pages ?? [];
+  for (const item of batch) {
+    const page = pages.find(entry => entry.title === item.title);
+    const revision = page?.revisions?.[0];
+    const wikitext = revision?.slots?.main?.content;
+    if (!wikitext || page.missing) continue;
+    const players = parseSquad(wikitext);
+    if (players.length < 8) continue;
+    const sourceUrl = "https://en.wikipedia.org/w/index.php?title=" + encodeURIComponent(page.title) + "&oldid=" + revision.revid;
+    const candidate = {
+      id: item.club.id,
+      name: item.club.name,
+      league: item.club.league,
+      season: SEASON,
+      completeness: players.length >= 11 && players.some(player => ["GK", "G"].includes(player.position)) ? "reconstructed" : "incomplete",
+      source: { url: sourceUrl, page: page.title, revision: String(revision.revid), license: LICENSE, type: "current-club-page-fallback" },
+      players: players.map(player => ({
+        id: item.club.id + "-" + normalize(player.name).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+        name: player.name,
+        position: player.position,
+        ...(player.age ? { age: player.age } : {}),
+        sourceUrl,
+        sourcePage: page.title,
+        sourceRevision: String(revision.revid),
+        license: LICENSE
+      }))
+    };
+    const existingIndex = imported.findIndex(club => club.id === candidate.id);
+    if (existingIndex < 0) {
+      imported.push(candidate);
+      fallbackImported++;
+    } else {
+      const existing = imported[existingIndex];
+      const improvesCompleteness = existing.completeness === "incomplete" && candidate.completeness === "reconstructed";
+      const materiallyLarger = candidate.players.length >= existing.players.length + 5;
+      if (improvesCompleteness || materiallyLarger) {
+        imported[existingIndex] = candidate;
+        fallbackImported++;
+      }
+    }
+  }
+  if (index + 20 < fallbackMatches.length) await new Promise(resolve => setTimeout(resolve, 1600));
+}
+
 const report = {
   mode: process.argv.includes("--write") ? "write" : "dry-run",
   season: SEASON,
   gameClubs: gameClubs.length,
   seasonPagesFound: pageTitles.length,
   pageMatches: matches.length,
+  fallbackClubPagesFound: fallbackMatches.length,
+  fallbackSquadsAddedOrImproved: fallbackImported,
   clubsImported: imported.length,
   playerRowsImported: imported.reduce((sum, club) => sum + club.players.length, 0),
   reconstructedClubs: imported.filter(club => club.completeness === "reconstructed").length,
