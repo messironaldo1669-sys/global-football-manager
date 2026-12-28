@@ -52,4 +52,4 @@ export function isGameOver(
  * client, which is how hidden information (hands, fog of war) is enforced — the
  * full state is never sent to anyone.
  */
-export function viewFor(state: unknown, playerId: string): unknown;
+export function viewFor(state: unknown, playerId: string, importedSquads?: unknown[]): unknown;
