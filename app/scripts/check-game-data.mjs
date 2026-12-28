@@ -39,11 +39,6 @@ for (const league of state.leagues ?? []) {
       }
     } else if (club.squadStatus === "incomplete") {
       incompleteSquads++;
-      if (club.hasDetailedSquad !== false || !club.squadSourcePage || !club.squadSourceRevision || !club.squadSourceUrl) {
-        errors.push(`${league.name} / ${club.name}: incomplete squad must be flagged and retain provenance.`);
-      }
-    } else if (club.squadStatus === "incomplete") {
-      incompleteSquads++;
       if (club.hasDetailedSquad !== true || !club.squadSourcePage || !club.squadSourceRevision || !club.squadSourceUrl) {
         errors.push(`${league.name} / ${club.name}: incomplete squad provenance or flag missing.`);
       }
