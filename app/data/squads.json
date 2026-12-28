@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "season": "2026/27",
+  "status": "pending_import",
+  "sourcePolicy": "Free datasets only; no paid APIs and no restricted-site scraping.",
+  "sources": [
+    "openfootballbase-squads",
+    "openfootball-players"
+  ],
+  "clubs": [],
+  "notes": [
+    "No club squads have been imported yet.",
+    "OpenFootball Players is country-grouped and must not be used to guess current club membership.",
+    "Only source-attested club-season squads may be labelled complete.",
+    "Every imported player row must preserve its own source page and revision."
+  ]
+}
