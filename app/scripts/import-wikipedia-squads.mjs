@@ -101,12 +101,22 @@ function excludedPage(title) {
 async function apiJson(params) {
   const url = new URL("https://en.wikipedia.org/w/api.php");
   url.search = new URLSearchParams(params);
-  const response = await fetch(url, {
-    headers: { "user-agent": "GlobalFootballManager/1.0 (open squad data import)" },
-    signal: AbortSignal.timeout(25000)
-  });
-  if (!response.ok) throw new Error("Wikipedia API HTTP " + response.status);
-  return response.json();
+  let lastError;
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    try {
+      const response = await fetch(url, {
+        headers: { "user-agent": "GlobalFootballManager/1.0 (open squad data import)" },
+        signal: AbortSignal.timeout(25000)
+      });
+      if (response.ok) return await response.json();
+      lastError = new Error("Wikipedia API HTTP " + response.status);
+      if (![429, 500, 502, 503, 504].includes(response.status)) break;
+    } catch (error) {
+      lastError = error;
+    }
+    if (attempt < 4) await new Promise(resolve => setTimeout(resolve, 700 * 2 ** (attempt - 1)));
+  }
+  throw lastError ?? new Error("Wikipedia API request failed");
 }
 
 async function findSeasonPages() {
@@ -135,6 +145,8 @@ function parsePosition(cell) {
   const found = [...new Set(codes.filter(code => allowed.has(code)))];
   if (found.length) return found.join("/");
   const plain = cell.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, "$2").toLowerCase();
+  const plainCodes = plain.toUpperCase().match(/\b(GK|G|CB|LB|RB|WB|LWB|RWB|DM|CM|AM|LM|RM|LW|RW|CF|ST|DF|MF|FW)\b/g) ?? [];
+  if (plainCodes.length) return [...new Set(plainCodes)].join("/");
   if (plain.includes("goalkeeper")) return "GK";
   if (plain.includes("defender")) return "DF";
   if (plain.includes("midfielder")) return "MF";
@@ -168,7 +180,7 @@ function tableRows(table) {
 
 function parseSquad(wikitext) {
   const headings = [
-    /^={3}\s*First team\s*={3}\s*$/im,
+    /^={3}\s*First[- ]team(?: squad)?\s*={3}\s*$/im,
     /^={2}\s*Squad\s*={2}\s*$/im,
     /^={2}\s*Players\s*={2}\s*$/im,
     /^={3}\s*Squad\s*={3}\s*$/im
