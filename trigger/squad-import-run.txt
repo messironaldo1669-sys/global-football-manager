@@ -6,3 +6,4 @@ Squad statistics parser run: 2026-12-29.
 Parser fallback refresh 2026-12-29.
 Fix wikitext regex and import broader squad tables.
 Corrected parser regex refresh.
+Page-level squad table fallback run.
