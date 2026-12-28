@@ -42,6 +42,11 @@ for (const league of state.leagues ?? []) {
       if (club.hasDetailedSquad !== false || !club.squadSourcePage || !club.squadSourceRevision || !club.squadSourceUrl) {
         errors.push(`${league.name} / ${club.name}: incomplete squad must be flagged and retain provenance.`);
       }
+    } else if (club.squadStatus === "incomplete") {
+      incompleteSquads++;
+      if (club.hasDetailedSquad !== true || !club.squadSourcePage || !club.squadSourceRevision || !club.squadSourceUrl) {
+        errors.push(`${league.name} / ${club.name}: incomplete squad provenance or flag missing.`);
+      }
     } else if (club.squadStatus === "simulation_only") {
       simulationOnly++;
       if (club.hasDetailedSquad !== false) {
@@ -85,8 +90,12 @@ for (const league of state.leagues ?? []) {
 
 const availableIds = new Set((state.availableClubs ?? []).map(club => club.id));
 if (availableIds.size !== (state.availableClubs ?? []).length) errors.push("Duplicate selectable club IDs.");
-if ((state.availableClubs ?? []).length !== legacySquads + reconstructedSquads) {
-  errors.push("Selectable club count does not match clubs with an individual roster.");
+const selectableLegacy = (state.availableClubs ?? []).filter(club => club.squadStatus === "unverified_legacy").length;
+if ((state.availableClubs ?? []).some(club => !["unverified_legacy", "reconstructed"].includes(club.squadStatus))) {
+  errors.push("Incomplete or simulation-only club was incorrectly made selectable.");
+}
+if ((state.availableClubs ?? []).length !== selectableLegacy + reconstructedSquads) {
+  errors.push("Selectable club count does not match complete sourced and legacy squads.");
 }
 
 if (errors.length) {
@@ -97,6 +106,6 @@ if (errors.length) {
 
 console.log(
   `Game data audit passed: ${state.leagues.length} leagues, ${clubs} clubs, ` +
-  `${reconstructedSquads} reconstructed sourced squads, ${legacySquads} unverified legacy squads, ${simulationOnly} simulation-only clubs, ` +
+  `${reconstructedSquads} reconstructed sourced squads, ${incompleteSquads} incomplete sourced squads, ${legacySquads} unverified legacy squads, ${simulationOnly} simulation-only clubs, ` +
   `${state.availableClubs.length} selectable clubs, ${fixtures} league fixtures. Reconstructed squads are not a claim of source attestation or completeness.`
 );
