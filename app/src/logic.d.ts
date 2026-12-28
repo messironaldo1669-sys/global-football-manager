@@ -34,6 +34,7 @@ export function validateAction(
   state: unknown,
   playerId: string,
   action: unknown,
+  importedSquads?: unknown[],
 ): { ok: true } | { ok: false; error?: string };
 
 /**
