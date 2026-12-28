@@ -4,6 +4,7 @@ const state = setup(["game-data-audit"]);
 const errors = [];
 let clubs = 0;
 let legacySquads = 0;
+let reconstructedSquads = 0;
 let simulationOnly = 0;
 let fixtures = 0;
 const globalIds = new Set();
@@ -28,6 +29,11 @@ for (const league of state.leagues ?? []) {
       legacySquads++;
       if (club.hasDetailedSquad !== true) {
         errors.push(`${league.name} / ${club.name}: legacy squad flag mismatch.`);
+      }
+    } else if (club.squadStatus === "reconstructed") {
+      reconstructedSquads++;
+      if (club.hasDetailedSquad !== true || !club.squadSourcePage || !club.squadSourceRevision || !club.squadSourceUrl) {
+        errors.push(`${league.name} / ${club.name}: reconstructed squad provenance or flag missing.`);
       }
     } else if (club.squadStatus === "simulation_only") {
       simulationOnly++;
