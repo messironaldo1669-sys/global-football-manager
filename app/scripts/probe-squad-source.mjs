@@ -1,3 +1,17 @@
+const clubLookupQuery = `SELECT ?club ?clubLabel WHERE {
+  VALUES ?clubLabel { "Galatasaray"@en "Manchester City"@en "Arsenal"@en "Real Madrid"@en "Bayern München"@en "Inter"@en }
+  ?club rdfs:label ?clubLabel.
+} LIMIT 20`;
+const playerLookupQuery = `SELECT ?player ?playerLabel ?start ?end WHERE {
+  ?player p:P54 ?statement.
+  ?statement ps:P54 wd:Q367421.
+  OPTIONAL { ?statement pq:P580 ?start. }
+  OPTIONAL { ?statement pq:P582 ?end. }
+  ?player wdt:P106 wd:Q937857.
+  ?player rdfs:label ?playerLabel. FILTER(lang(?playerLabel) = "en")
+  FILTER(!BOUND(?end) || ?end >= "2026-07-01"^^xsd:date)
+} LIMIT 100`;
+
 const endpoints = [
   {
     label: "OpenFootballBase public manifest",
@@ -11,7 +25,12 @@ const endpoints = [
   },
   {
     label: "Wikidata SPARQL public endpoint",
-    url: "https://query.wikidata.org/sparql?query=SELECT%20%3Fitem%20WHERE%20%7B%20%3Fitem%20rdfs%3Alabel%20%22Galatasaray%22%40en%20%7D%20LIMIT%201&format=json",
+    url: `https://query.wikidata.org/sparql?query=${encodeURIComponent(clubLookupQuery)}&format=json`,
+    kind: "wikidata"
+  },
+  {
+    label: "Wikidata Galatasaray player statements",
+    url: `https://query.wikidata.org/sparql?query=${encodeURIComponent(playerLookupQuery)}&format=json`,
     kind: "wikidata"
   }
 ];
