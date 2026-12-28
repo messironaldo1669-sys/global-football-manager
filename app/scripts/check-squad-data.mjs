@@ -30,6 +30,10 @@ for (const club of file.clubs) {
     assert.ok(player.sourceUrl && player.sourcePage && player.sourceRevision && player.license,
       key + "/" + player.name + ": row-level source URL, page, revision and licence are required");
     assert.ok(allowedLicences.has(player.license), key + "/" + player.name + ": unapproved or undocumented source licence");
+    if (player.age !== undefined) {
+      assert.ok(Number.isInteger(player.age) && player.age >= 15 && player.age <= 50,
+        key + "/" + player.name + ": sourced age must be an integer between 15 and 50");
+    }
     assert.ok(!playerKeys.has(player.id), key + ": duplicate player id " + player.id);
     playerKeys.add(player.id);
     playerCount++;
