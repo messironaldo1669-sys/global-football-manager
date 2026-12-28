@@ -1,6 +1,7 @@
 const clubLookupQuery = `SELECT ?club ?clubLabel WHERE {
-  VALUES ?clubLabel { "Galatasaray"@en "Manchester City"@en "Arsenal"@en "Real Madrid"@en "Bayern München"@en "Inter"@en }
+  VALUES ?clubLabel { "Galatasaray S.K."@en }
   ?club rdfs:label ?clubLabel.
+  ?club wdt:P31/wdt:P279* wd:Q476028.
 } LIMIT 20`;
 const playerLookupQuery = `SELECT ?club ?clubLabel ?player ?playerLabel ?start ?end WHERE {
   ?club rdfs:label "Galatasaray"@en.
