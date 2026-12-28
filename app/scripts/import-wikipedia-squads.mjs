@@ -229,11 +229,10 @@ function parseSquad(wikitext) {
     section = nextHeading ? rest.slice(0, nextHeading.index) : rest;
     break;
   }
-  const source = section || wikitext;
-  const allTables = [...source.matchAll(/\{\|[\s\S]*?\n\|\}/g)].map(match => match[0]);
-  const tables = section
-    ? allTables
-    : allTables.filter(table => /player/i.test(table) && /position|\bpos\b/i.test(table));
+  const tablePattern = /\{\|[\s\S]*?\n\|\}/g;
+  const sectionTables = section ? [...section.matchAll(tablePattern)].map(match => match[0]) : [];
+  const pageTables = [...wikitext.matchAll(tablePattern)].map(match => match[0]);
+  const tables = sectionTables.length ? sectionTables : pageTables;
   if (!tables.length) return [];
   const players = [];
   for (const cells of tables.flatMap(tableRows)) {
