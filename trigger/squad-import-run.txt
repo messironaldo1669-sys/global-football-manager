@@ -12,3 +12,4 @@ Retry import after main branch advanced.
 Current club-page fallback import run.
 Template parser run: 2026-12-29.
 Batched club-page search run: 2026-12-29.
+Fix batched fallback target initialization.
