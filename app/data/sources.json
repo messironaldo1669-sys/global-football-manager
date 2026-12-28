@@ -84,7 +84,23 @@
       ],
       "attribution": "Squads: Wikipedia contributors (CC BY-SA 4.0) via OpenFootballBase; player identity fields from Wikidata (CC0). Preserve each row's source page and revision, identify modifications, and apply the required ShareAlike terms to any adapted squad database that is publicly redistributed.",
       "limitations": [
-        "Not public domain. Must retain row-level provenance and satisfy CC BY-SA 4.0 attribution and ShareAlike requirements. Coverage page must be checked; incomplete squads must remain marked incomplete."
+        "Not public domain. Must retain row-level provenance and satisfy CC BY-SA 4.0 attribution and ShareAlike requirements. Coverage page must be checked; incomplete squads must remain marked incomplete.",
+        "The source documents an attested squad as having at least 11 players including a goalkeeper; its coverage page identifies missing squads. Turkish squad parsing is supported, but individual club-season coverage still must be checked."
+      ]
+    },
+    {
+      "id": "openfootball-fixtures",
+      "name": "OpenFootball football.json",
+      "url": "https://github.com/openfootball/football.json",
+      "license": "CC0-1.0",
+      "status": "approved",
+      "intendedUse": [
+        "league fixtures",
+        "match results"
+      ],
+      "attribution": "OpenFootball football.json (CC0-1.0)",
+      "limitations": [
+        "Fixtures and results only; not a player roster source. Verify season and league coverage before importing."
       ]
     }
   ],
@@ -93,5 +109,5 @@
     "Player photographs unless a separate asset-specific licence is verified.",
     "Third-party ratings and market values unless their reuse licence is verified."
   ],
-  "currentGameDataWarning": "The existing hard-coded squads, ratings and market values are legacy seed data. They have not yet been replaced by a verified import from these sources."
+  "currentGameDataWarning": "Existing hard-coded player lists, ratings and market values are legacy seed data and have not been replaced by a verified import. Do not treat them as sourced or complete."
 }
