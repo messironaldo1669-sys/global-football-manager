@@ -232,7 +232,7 @@ function parseSquad(wikitext) {
   const tablePattern = /\{\|[\s\S]*?\n\|\}/g;
   const sectionTables = section ? [...section.matchAll(tablePattern)].map(match => match[0]) : [];
   const pageTables = [...wikitext.matchAll(tablePattern)].map(match => match[0]);
-  const tables = sectionTables.length ? sectionTables : pageTables;
+  const tables = [...new Set([...sectionTables, ...pageTables])];
   if (!tables.length) return [];
   const players = [];
   for (const cells of tables.flatMap(tableRows)) {
