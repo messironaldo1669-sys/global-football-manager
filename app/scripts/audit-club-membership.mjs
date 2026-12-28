@@ -34,12 +34,37 @@ const SOURCE_ALIASES = {
   "estoril": "gd estoril praia",
   "konyaspor": "atiker konyaspor",
   "alanyaspor": "aytemiz alanyaspor",
-  "istanbul basaksehir": "istanbul basaksehir",
-  "basaksehir": "istanbul basaksehir",
-  "goztepe": "goztepe",
-  "kasimpasa": "kasimpasa",
+  "bayer leverkusen": "bayer 04 leverkusen",
+  "freiburg": "sc freiburg",
+  "mainz 05": "1 fsv mainz 05",
+  "augsburg": "fc augsburg",
+  "union berlin": "1 fc union berlin",
+  "koln": "1 fc koln",
+  "hoffenheim": "tsg 1899 hoffenheim",
+  "werder bremen": "sv werder bremen",
+  "schalke 04": "fc schalke 04",
+  "sv elversberg": "sv 07 elversberg",
+  "sc paderborn": "sc paderborn 07",
+  "marseille": "olympique de marseille",
+  "strasbourg": "rc strasbourg alsace",
+  "lens": "racing club de lens",
+  "auxerre": "aj auxerre",
+  "brest": "stade brestois 29",
+  "nice": "ogc nice",
+  "monaco": "as monaco fc",
+  "lyon": "olympique lyonnais",
+  "lille": "lille osc",
+  "toulouse": "toulouse fc",
+  "angers": "angers sco",
+  "le havre": "le havre ac",
+  "lorient": "fc lorient",
+  "hearts": "heart of midlothian",
   "st johnstone": "saint johnstone fc",
-  "st mirren": "st mirren"
+  "union sg": "royale union saint gilloise",
+  "gent": "kaa gent",
+  "sint truiden": "stvv",
+  "standard liege": "standard de liege",
+  "charleroi": "sporting charleroi"
 };
 
 const normalize = (value) => value
@@ -86,13 +111,13 @@ function teamsFromJson(dataset) {
   return teams;
 }
 
+function canonicalName(value) {
+  const key = normalize(value);
+  return SOURCE_ALIASES[key] ?? key;
+}
+
 function isMatch(gameName, sourceName) {
-  const gameKey = normalize(gameName);
-  const sourceKey = normalize(sourceName);
-  const expected = SOURCE_ALIASES[gameKey] ?? gameKey;
-  const sourceExpected = SOURCE_ALIASES[sourceKey] ?? sourceKey;
-  return sourceKey === expected || sourceKey.includes(expected) || expected.includes(sourceKey)
-    || gameKey === sourceExpected || gameKey.includes(sourceExpected) || sourceExpected.includes(gameKey);
+  return canonicalName(gameName) === canonicalName(sourceName);
 }
 
 const state = setup(["club-source-audit"]);
@@ -119,15 +144,28 @@ for (const [leagueName, source] of Object.entries(SOURCES)) {
   const gameLeague = state.leagues.find((league) => league.name === leagueName);
   if (!gameLeague) throw new Error(`Game league missing: ${leagueName}`);
 
+  const sourceByCanonical = new Map();
+  for (const sourceTeam of sourceTeams) {
+    const key = canonicalName(sourceTeam);
+    if (sourceByCanonical.has(key)) throw new Error(`Duplicate canonical source club in ${leagueName}: ${sourceTeam}`);
+    sourceByCanonical.set(key, sourceTeam);
+  }
+  const gameByCanonical = new Map();
+  for (const club of gameLeague.table) {
+    const key = canonicalName(club.name);
+    if (gameByCanonical.has(key)) throw new Error(`Duplicate canonical game club in ${leagueName}: ${club.name}`);
+    gameByCanonical.set(key, club);
+  }
+
   const unmatched = [];
   for (const club of gameLeague.table) {
     checked++;
-    if (isMatch(club.name, [...sourceTeams].find((name) => isMatch(club.name, name)) ?? "")) matched++;
+    if (sourceByCanonical.has(canonicalName(club.name))) matched++;
     else unmatched.push(club.name);
   }
 
   const sourceOnly = [...sourceTeams].filter((sourceTeam) =>
-    !gameLeague.table.some((club) => isMatch(club.name, sourceTeam))
+    !gameByCanonical.has(canonicalName(sourceTeam))
   );
 
   report.push({
