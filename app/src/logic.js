@@ -160,12 +160,12 @@ function selectableClubs(importedSquads = []){
 function buildLeague(league, importedSquads = []){
  const known=CLUBS.filter(c=>c.league===league).map(c=>({
   id:c.id,name:c.name,rating:c.rating,value:estimatedClubValue(league,c.rating,c.id),
-  valueSource:VERIFIED_CLUB_VALUES[c.id]?'Kaynaklı':'Tahmini',hasDetailedSquad:importedSquadFor(c.id, importedSquads)?.completeness === 'incomplete' ? false : true,...squadMetadata(c.id, importedSquads)
+  valueSource:VERIFIED_CLUB_VALUES[c.id]?'Kaynaklı':'Tahmini',hasDetailedSquad:true,...squadMetadata(c.id, importedSquads)
  }));
  const extra=(LEAGUE_TEAMS[league]||[]).map((x,i)=>{
   const id='l'+LEAGUES.indexOf(league).toString(36)+'x'+i,source=importedSquadFor(id, importedSquads);
   return {id,name:x[0],rating:x[1],value:estimatedClubValue(league,x[1]),valueSource:'Tahmini',
-   hasDetailedSquad:source?.completeness === 'reconstructed',...(source?squadMetadata(id, importedSquads):{squadStatus:'simulation_only'})};
+   hasDetailedSquad:!!source,...(source?squadMetadata(id, importedSquads):{squadStatus:'simulation_only'})};
  });
  return [...known,...extra].map(club=>({...club,p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0}));
 }
