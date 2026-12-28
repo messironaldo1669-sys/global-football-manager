@@ -155,6 +155,35 @@ function parsePosition(cell) {
   return "";
 }
 
+function parseAge(cells) {
+  for (const cell of cells) {
+    const templates = [...cell.matchAll(/\{\{\s*(?:birth date and age2?|birth date)\s*\|([^{}]+)\}\}/gi)];
+    for (const template of templates) {
+      const args = template[1].split("|").map(value => value.trim());
+      const dates = [];
+      for (let index = 0; index <= args.length - 3; index++) {
+        const year = Number(args[index]), month = Number(args[index + 1]), day = Number(args[index + 2]);
+        if (year >= 1900 && year <= 2026 && month >= 1 && month <= 12 && day >= 1 && day <= 31) {
+          dates.push({ year, month, day });
+        }
+      }
+      const birth = dates.at(-1);
+      if (birth) {
+        let age = 2026 - birth.year;
+        if (birth.month > 12 || (birth.month === 12 && birth.day > 29)) age--;
+        if (age >= 15 && age <= 50) return age;
+      }
+    }
+    const iso = cell.match(/\b((?:19|20)\d{2})-(\d{1,2})-(\d{1,2})\b/);
+    if (iso) {
+      let age = 2026 - Number(iso[1]);
+      if (Number(iso[2]) > 12 || (Number(iso[2]) === 12 && Number(iso[3]) > 29)) age--;
+      if (age >= 15 && age <= 50) return age;
+    }
+  }
+  return null;
+}
+
 function parsePlayerName(cell) {
   const match = cell.match(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/);
   const value = match ? (match[2] ?? match[1]) : cell;
@@ -212,7 +241,7 @@ function parseSquad(wikitext) {
     const name = parsePlayerName(cells[nameIndex]);
     const position = parsePosition(cells[positionIndex]);
     if (!name || !position || name.length > 80) continue;
-    players.push({ name, position });
+    players.push({ name, position, age: parseAge(cells) });
   }
   const seen = new Set();
   return players.filter(player => {
@@ -291,6 +320,7 @@ for (let index = 0; index < matches.length; index += 20) {
           id: item.club.id + "-" + normalize(player.name).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
           name: player.name,
           position: player.position,
+          ...(player.age ? { age: player.age } : {}),
           sourceUrl,
           sourcePage: page.title,
           sourceRevision: String(revision.revid),
