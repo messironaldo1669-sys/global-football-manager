@@ -116,7 +116,7 @@ function squadFrom(c){
   });
  }
  const players=[...c.players,...(EXTRA_SQUAD[c.id]||[])];
- return players.map((p,i)=>({id:c.id+'p'+i,name:p[0],pos:p[1],rating:p[2],baseRating:p[2],baseValue:PLAYER_MARKET_VALUES[p[0]]??p[3],baseAge:p[4]??PLAYER_AGES[p[0]]??(i<11?26:22),fitness:100,form:70,morale:70,stats:{apps:0,goals:0,avgRating:0},injuryMatches:0,suspensionMatches:0,yellowCards:0,age:p[4]??PLAYER_AGES[p[0]]??(i<11?26:22),value:PLAYER_MARKET_VALUES[p[0]]??p[3],wage:Math.max(0.08,+(p[2]*0.012).toFixed(2)),contractYears:2+(i%3),potential:Math.min(94,p[2]+(i%3===0?7:i%3===1?4:2)}));
+ return players.map((p,i)=>({id:c.id+'p'+i,name:p[0],pos:p[1],rating:p[2],baseRating:p[2],baseValue:PLAYER_MARKET_VALUES[p[0]]??p[3],baseAge:p[4]??PLAYER_AGES[p[0]]??(i<11?26:22),fitness:100,form:70,morale:70,stats:{apps:0,goals:0,avgRating:0},injuryMatches:0,suspensionMatches:0,yellowCards:0,age:p[4]??PLAYER_AGES[p[0]]??(i<11?26:22),value:PLAYER_MARKET_VALUES[p[0]]??p[3],wage:Math.max(0.08,+(p[2]*0.012).toFixed(2)),contractYears:2+(i%3),potential:Math.min(94,p[2]+(i%3===0?7:i%3===1?4:2))}));
 }
 function defaultLineup(squad){
  const slots=["GK","LB","CB","CB","RB","DM","CM","CM","LW","RW","ST"];
