@@ -1,17 +1,365 @@
 {
   "schemaVersion": 1,
   "season": "2026/27",
-  "status": "pending_import",
-  "sourcePolicy": "Free datasets only; no paid APIs and no restricted-site scraping.",
+  "status": "partial_import",
+  "sourcePolicy": "Free public sources only. Wikipedia-derived squad text is CC BY-SA 4.0 and must retain attribution and ShareAlike terms.",
   "sources": [
-    "openfootballbase-squads",
-    "openfootball-players"
+    "wikipedia-squad-pages"
   ],
-  "clubs": [],
+  "clubs": [
+    {
+      "id": "gs",
+      "name": "Galatasaray",
+      "league": "Süper Lig",
+      "season": "2026/27",
+      "completeness": "reconstructed",
+      "source": {
+        "url": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Galatasaray%20S.K.%20season&oldid=1393286234",
+        "page": "2026–27 Galatasaray S.K. season",
+        "revision": "1393286234",
+        "license": "CC-BY-SA-4.0"
+      },
+      "players": [
+        {
+          "id": "gs-ugurcan-cak-r",
+          "name": "Uğurcan Çakır",
+          "position": "GK",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Galatasaray%20S.K.%20season&oldid=1393286234",
+          "sourcePage": "2026–27 Galatasaray S.K. season",
+          "sourceRevision": "1393286234",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "gs-gunay-guvenc",
+          "name": "Günay Güvenç",
+          "position": "GK",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Galatasaray%20S.K.%20season&oldid=1393286234",
+          "sourcePage": "2026–27 Galatasaray S.K. season",
+          "sourceRevision": "1393286234",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "gs-jankat-y-lmaz",
+          "name": "Jankat Yılmaz",
+          "position": "GK",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Galatasaray%20S.K.%20season&oldid=1393286234",
+          "sourcePage": "2026–27 Galatasaray S.K. season",
+          "sourceRevision": "1393286234",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "gs-enes-emre-buyuk",
+          "name": "Enes Emre Büyük",
+          "position": "GK",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Galatasaray%20S.K.%20season&oldid=1393286234",
+          "sourcePage": "2026–27 Galatasaray S.K. season",
+          "sourceRevision": "1393286234",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "gs-el-chadaille-bitshiabu",
+          "name": "El Chadaille Bitshiabu",
+          "position": "CB",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Galatasaray%20S.K.%20season&oldid=1393286234",
+          "sourcePage": "2026–27 Galatasaray S.K. season",
+          "sourceRevision": "1393286234",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "gs-ismail-jakobs",
+          "name": "Ismail Jakobs",
+          "position": "LB",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Galatasaray%20S.K.%20season&oldid=1393286234",
+          "sourcePage": "2026–27 Galatasaray S.K. season",
+          "sourceRevision": "1393286234",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "gs-davinson-sanchez",
+          "name": "Davinson Sánchez",
+          "position": "CB",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Galatasaray%20S.K.%20season&oldid=1393286234",
+          "sourcePage": "2026–27 Galatasaray S.K. season",
+          "sourceRevision": "1393286234",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "gs-eren-elmal",
+          "name": "Eren Elmalı",
+          "position": "LB",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Galatasaray%20S.K.%20season&oldid=1393286234",
+          "sourcePage": "2026–27 Galatasaray S.K. season",
+          "sourceRevision": "1393286234",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "gs-kaan-ayhan",
+          "name": "Kaan Ayhan",
+          "position": "CB",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Galatasaray%20S.K.%20season&oldid=1393286234",
+          "sourcePage": "2026–27 Galatasaray S.K. season",
+          "sourceRevision": "1393286234",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "gs-abdulkerim-bardakc",
+          "name": "Abdülkerim Bardakcı",
+          "position": "CB",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Galatasaray%20S.K.%20season&oldid=1393286234",
+          "sourcePage": "2026–27 Galatasaray S.K. season",
+          "sourceRevision": "1393286234",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "gs-kaz-mcan-karatas",
+          "name": "Kazımcan Karataş",
+          "position": "LB",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Galatasaray%20S.K.%20season&oldid=1393286234",
+          "sourcePage": "2026–27 Galatasaray S.K. season",
+          "sourceRevision": "1393286234",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "gs-wilfried-singo",
+          "name": "Wilfried Singo",
+          "position": "RB",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Galatasaray%20S.K.%20season&oldid=1393286234",
+          "sourcePage": "2026–27 Galatasaray S.K. season",
+          "sourceRevision": "1393286234",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "gs-arda-unyay",
+          "name": "Arda Ünyay",
+          "position": "CB",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Galatasaray%20S.K.%20season&oldid=1393286234",
+          "sourcePage": "2026–27 Galatasaray S.K. season",
+          "sourceRevision": "1393286234",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "gs-eyup-ayd-n",
+          "name": "Eyüp Aydın",
+          "position": "DM",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Galatasaray%20S.K.%20season&oldid=1393286234",
+          "sourcePage": "2026–27 Galatasaray S.K. season",
+          "sourceRevision": "1393286234",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "gs-roland-sallai",
+          "name": "Roland Sallai",
+          "position": "RW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Galatasaray%20S.K.%20season&oldid=1393286234",
+          "sourcePage": "2026–27 Galatasaray S.K. season",
+          "sourceRevision": "1393286234",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "gs-gabriel-sara",
+          "name": "Gabriel Sara",
+          "position": "CM",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Galatasaray%20S.K.%20season&oldid=1393286234",
+          "sourcePage": "2026–27 Galatasaray S.K. season",
+          "sourceRevision": "1393286234",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "gs-leroy-sane",
+          "name": "Leroy Sané",
+          "position": "RW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Galatasaray%20S.K.%20season&oldid=1393286234",
+          "sourcePage": "2026–27 Galatasaray S.K. season",
+          "sourceRevision": "1393286234",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "gs-yunus-akgun",
+          "name": "Yunus Akgün",
+          "position": "RW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Galatasaray%20S.K.%20season&oldid=1393286234",
+          "sourcePage": "2026–27 Galatasaray S.K. season",
+          "sourceRevision": "1393286234",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "gs-lesley-ugochukwu",
+          "name": "Lesley Ugochukwu",
+          "position": "DM",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Galatasaray%20S.K.%20season&oldid=1393286234",
+          "sourcePage": "2026–27 Galatasaray S.K. season",
+          "sourceRevision": "1393286234",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "gs-ilkay-gundogan",
+          "name": "İlkay Gündoğan",
+          "position": "CM",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Galatasaray%20S.K.%20season&oldid=1393286234",
+          "sourcePage": "2026–27 Galatasaray S.K. season",
+          "sourceRevision": "1393286234",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "gs-rafael-leao",
+          "name": "Rafael Leão",
+          "position": "LW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Galatasaray%20S.K.%20season&oldid=1393286234",
+          "sourcePage": "2026–27 Galatasaray S.K. season",
+          "sourceRevision": "1393286234",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "gs-armando-guner",
+          "name": "Armando Güner",
+          "position": "RW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Galatasaray%20S.K.%20season&oldid=1393286234",
+          "sourcePage": "2026–27 Galatasaray S.K. season",
+          "sourceRevision": "1393286234",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "gs-lucas-torreira",
+          "name": "Lucas Torreira",
+          "position": "DM",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Galatasaray%20S.K.%20season&oldid=1393286234",
+          "sourcePage": "2026–27 Galatasaray S.K. season",
+          "sourceRevision": "1393286234",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "gs-bar-s-alper-y-lmaz",
+          "name": "Barış Alper Yılmaz",
+          "position": "LW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Galatasaray%20S.K.%20season&oldid=1393286234",
+          "sourcePage": "2026–27 Galatasaray S.K. season",
+          "sourceRevision": "1393286234",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "gs-berat-lus",
+          "name": "Berat Luş",
+          "position": "LW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Galatasaray%20S.K.%20season&oldid=1393286234",
+          "sourcePage": "2026–27 Galatasaray S.K. season",
+          "sourceRevision": "1393286234",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "gs-renato-nhaga",
+          "name": "Renato Nhaga",
+          "position": "CM",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Galatasaray%20S.K.%20season&oldid=1393286234",
+          "sourcePage": "2026–27 Galatasaray S.K. season",
+          "sourceRevision": "1393286234",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "gs-aleksey-batrakov",
+          "name": "Aleksey Batrakov",
+          "position": "AM",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Galatasaray%20S.K.%20season&oldid=1393286234",
+          "sourcePage": "2026–27 Galatasaray S.K. season",
+          "sourceRevision": "1393286234",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "gs-mario-lemina",
+          "name": "Mario Lemina",
+          "position": "DM",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Galatasaray%20S.K.%20season&oldid=1393286234",
+          "sourcePage": "2026–27 Galatasaray S.K. season",
+          "sourceRevision": "1393286234",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "gs-deniz-gul",
+          "name": "Deniz Gül",
+          "position": "CF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Galatasaray%20S.K.%20season&oldid=1393286234",
+          "sourcePage": "2026–27 Galatasaray S.K. season",
+          "sourceRevision": "1393286234",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "gs-victor-osimhen",
+          "name": "Victor Osimhen",
+          "position": "CF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Galatasaray%20S.K.%20season&oldid=1393286234",
+          "sourcePage": "2026–27 Galatasaray S.K. season",
+          "sourceRevision": "1393286234",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "gs-ada-yuzgec",
+          "name": "Ada Yüzgeç",
+          "position": "CF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Galatasaray%20S.K.%20season&oldid=1393286234",
+          "sourcePage": "2026–27 Galatasaray S.K. season",
+          "sourceRevision": "1393286234",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "gs-metehan-baltac",
+          "name": "Metehan Baltacı",
+          "position": "CB",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Galatasaray%20S.K.%20season&oldid=1393286234",
+          "sourcePage": "2026–27 Galatasaray S.K. season",
+          "sourceRevision": "1393286234",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "gs-ahmed-kutucu",
+          "name": "Ahmed Kutucu",
+          "position": "CF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Galatasaray%20S.K.%20season&oldid=1393286234",
+          "sourcePage": "2026–27 Galatasaray S.K. season",
+          "sourceRevision": "1393286234",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "gs-elias-jelert",
+          "name": "Elias Jelert",
+          "position": "RB",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Galatasaray%20S.K.%20season&oldid=1393286234",
+          "sourcePage": "2026–27 Galatasaray S.K. season",
+          "sourceRevision": "1393286234",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "gs-carlos-cuesta",
+          "name": "Carlos Cuesta",
+          "position": "CB",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Galatasaray%20S.K.%20season&oldid=1393286234",
+          "sourcePage": "2026–27 Galatasaray S.K. season",
+          "sourceRevision": "1393286234",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "gs-ali-yesilyurt",
+          "name": "Ali Yeşilyurt",
+          "position": "CB",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Galatasaray%20S.K.%20season&oldid=1393286234",
+          "sourcePage": "2026–27 Galatasaray S.K. season",
+          "sourceRevision": "1393286234",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "gs-halil-dervisoglu",
+          "name": "Halil Dervişoğlu",
+          "position": "CF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Galatasaray%20S.K.%20season&oldid=1393286234",
+          "sourcePage": "2026–27 Galatasaray S.K. season",
+          "sourceRevision": "1393286234",
+          "license": "CC-BY-SA-4.0"
+        }
+      ]
+    }
+  ],
   "notes": [
-    "No club squads have been imported yet.",
-    "OpenFootball Players is country-grouped and must not be used to guess current club membership.",
-    "Only source-attested club-season squads may be labelled complete.",
-    "Every imported player row must preserve its own source page and revision."
+    "Wikipedia contributors are credited through each source page and revision URL.",
+    "Names and positions are imported from the cited first-team table; the squad is reconstructed, not independently attested as complete.",
+    "Every player row preserves its own source URL, page, revision and CC BY-SA 4.0 licence.",
+    "Changes are limited to parsing and name normalisation; no player-club links are inferred from country-only datasets."
   ]
 }
