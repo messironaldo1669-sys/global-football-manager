@@ -230,10 +230,10 @@ function parseSquad(wikitext) {
     break;
   }
   const source = section || wikitext;
-  const allTables = [...source.matchAll(/\\{\\|[\\s\\S]*?\\n\\|\\}/g)].map(match => match[0]);
+  const allTables = [...source.matchAll(/\{\|[\s\S]*?\n\|\}/g)].map(match => match[0]);
   const tables = section
     ? allTables
-    : allTables.filter(table => /player/i.test(table) && /position|\\bpos\\b/i.test(table));
+    : allTables.filter(table => /player/i.test(table) && /position|\bpos\b/i.test(table));
   if (!tables.length) return [];
   const players = [];
   for (const cells of tables.flatMap(tableRows)) {
