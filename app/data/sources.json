@@ -128,5 +128,5 @@
     "Player photographs unless a separate asset-specific licence is verified.",
     "Third-party ratings and market values unless their reuse licence is verified."
   ],
-  "currentGameDataWarning": "Only 18 of 180 clubs currently have reconstructed, revision-attributed 2026/27 squad tables (563 player-name/position rows). These are not independently attested as complete. 9 clubs still use unverified legacy player lists and 153 clubs remain simulation-only. Game ratings, ages, potential, wages and market values are estimates."
+  "currentGameDataWarning": "Only 18 of 180 clubs currently have reconstructed, revision-attributed 2026/27 squad tables (563 sourced player-name/position rows; 514 birth-date-derived ages). These are not independently attested as complete. 9 clubs still use unverified legacy player lists and 153 clubs remain simulation-only. Player ratings, potential, wages and market values are game estimates; ages without a sourced date of birth are estimates."
 }
