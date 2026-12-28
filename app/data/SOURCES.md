@@ -21,8 +21,14 @@ If we import squad rows, we must:
 3. State when we changed or normalised imported data.
 4. Apply the same or a compatible ShareAlike licence to any adapted squad database we publicly redistribute, where required by CC BY-SA 4.0.
 5. Check the source coverage report and never label a club's squad complete when the source marks it incomplete.
+6. Only mark a club-season as `attested` if the source's own coverage says it is attested; the source documents the minimum invariant as 11 players including a goalkeeper.
+7. Keep the season and the exact source page/revision with the imported rows.
 
 This source is free to access, but it is **not** a no-conditions public-domain dataset. The ShareAlike obligation must be respected.
+
+## Fixtures and results
+
+[OpenFootball football.json](https://github.com/openfootball/football.json) is CC0 and provides public-domain fixture/result JSON for several leagues and seasons. It is a separate source from the squad database: it must never be used to infer current player-club membership. Check the requested season/league file exists and inspect its contents before importing it.
 
 ## Assets and other data
 
@@ -41,3 +47,5 @@ The current game still contains legacy hard-coded player lists and game ratings.
 - [OpenFootball Leagues README and public-domain licence](https://github.com/openfootball/leagues)
 - [OpenFootballBase data import guide and licence notes](https://github.com/florentfougeres/OpenFootballBase-Data/blob/main/docs/en/getting-started.md)
 - [OpenFootballBase data model and source provenance](https://github.com/florentfougeres/OpenFootballBase-Data/blob/main/docs/en/data-model.md)
+- [OpenFootballBase coverage and squad attestation rules](https://github.com/florentfougeres/OpenFootballBase-Data/blob/main/docs/en/adding-clubs-and-seasons.md)
+- [OpenFootball football.json fixtures/results (CC0)](https://github.com/openfootball/football.json)
