@@ -1,4 +1,5 @@
 import { setup } from "../src/logic.js";
+import { appendFile } from "node:fs/promises";
 
 const SOURCES = {
   "Süper Lig": { url: "https://raw.githubusercontent.com/openfootball/europe/master/turkey/2026-27_tr1.txt", format: "football-txt" },
@@ -144,6 +145,29 @@ for (const [leagueName, source] of Object.entries(SOURCES)) {
 const uncoveredLeagues = state.leagues
   .map((league) => league.name)
   .filter((name) => !Object.hasOwn(SOURCES, name));
+
+const summary = [
+  "## 2026/27 club participation audit",
+  "",
+  "| League | Game clubs | Matched | Unmatched | Source-only |",
+  "|---|---:|---:|---:|---:|",
+  ...report.map((row) => `| ${row.league} | ${row.gameTeams} | ${row.matched} | ${row.unmatchedGameTeams.length} | ${row.sourceTeamsMissingFromGame.length} |`),
+  "",
+  `**Total:** ${checked} game clubs checked; ${matched} matched; ${checked - matched} unmatched.`,
+  "",
+  "This checks league participation only, not current player-club membership or squad completeness.",
+  "",
+  ...report.filter((row) => row.unmatchedGameTeams.length || row.sourceTeamsMissingFromGame.length).flatMap((row) => [
+    `### ${row.league} name differences`,
+    `- Not matched in game: ${row.unmatchedGameTeams.join(", ") || "none"}`,
+    `- Source clubs absent from game: ${row.sourceTeamsMissingFromGame.join(", ") || "none"}`,
+    ""
+  ])
+].join("\\n") + "\\n";
+
+if (process.env.GITHUB_STEP_SUMMARY) {
+  await appendFile(process.env.GITHUB_STEP_SUMMARY, summary);
+}
 
 console.log(JSON.stringify({
   season: "2026/27",
