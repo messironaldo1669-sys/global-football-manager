@@ -103,9 +103,9 @@ function excludedPage(title) {
 
 async function apiJson(params) {
   const url = new URL("https://en.wikipedia.org/w/api.php");
-  url.search = new URLSearchParams(params);
+  url.search = new URLSearchParams({ maxlag: "5", ...params });
   let lastError;
-  for (let attempt = 1; attempt <= 4; attempt++) {
+  for (let attempt = 1; attempt <= 5; attempt++) {
     try {
       const response = await fetch(url, {
         headers: { "user-agent": "GlobalFootballManager/1.0 (open squad data import)" },
@@ -114,10 +114,17 @@ async function apiJson(params) {
       if (response.ok) return await response.json();
       lastError = new Error("Wikipedia API HTTP " + response.status);
       if (![429, 500, 502, 503, 504].includes(response.status)) break;
+      const retryAfter = Number(response.headers.get("retry-after"));
+      const backoff = Number.isFinite(retryAfter) && retryAfter > 0
+        ? Math.min(120000, retryAfter * 1000 + 1000)
+        : Math.min(60000, 5000 * 2 ** (attempt - 1));
+      if (attempt < 5) await new Promise(resolve => setTimeout(resolve, backoff));
     } catch (error) {
       lastError = error;
     }
-    if (attempt < 4) await new Promise(resolve => setTimeout(resolve, 700 * 2 ** (attempt - 1)));
+    if (attempt < 5 && !lastError?.message?.includes("HTTP 429")) {
+      await new Promise(resolve => setTimeout(resolve, Math.min(60000, 5000 * 2 ** (attempt - 1))));
+    }
   }
   throw lastError ?? new Error("Wikipedia API request failed");
 }
@@ -370,7 +377,7 @@ for (let index = 0; index < matches.length; index += 20) {
       errors.push({ club: item.club.name, reason: String(error), page: item.title });
     }
   }
-  if (index + 20 < matches.length) await new Promise(resolve => setTimeout(resolve, 1600));
+  if (index + 20 < matches.length) await new Promise(resolve => setTimeout(resolve, 2500));
 }
 
 const completeImportedIds = new Set(imported
@@ -400,7 +407,7 @@ for (let index = 0; index < fallbackTargets.length; index += 10) {
     }
   }
   console.log(`Current-club page search: ${Math.min(index + batch.length, fallbackTargets.length)}/${fallbackTargets.length}`);
-  if (index + 10 < fallbackTargets.length) await new Promise(resolve => setTimeout(resolve, 1500));
+  if (index + 10 < fallbackTargets.length) await new Promise(resolve => setTimeout(resolve, 5000));
 }
 
 let fallbackImported = 0;
