@@ -128,5 +128,5 @@
     "Player photographs unless a separate asset-specific licence is verified.",
     "Third-party ratings and market values unless their reuse licence is verified."
   ],
-  "currentGameDataWarning": "25 of 180 clubs are currently career-selectable: 18 reconstructed, revision-attributed 2026/27 squads (563 sourced player-name/position rows; 514 birth-date-derived ages) and 7 unverified legacy lists. The remaining 155 clubs are simulation-only and are not selectable. Reconstructed squads are not independently attested as complete. Player ratings, potential, wages and market values are game estimates; ages without a sourced date of birth are estimates."
+  "currentGameDataWarning": "39 of 180 clubs are currently career-selectable: 32 reconstructed, revision-attributed 2026/27 squads (47 imported club pages total; 1,245 sourced player-name/position rows, 646 birth-date-derived ages) and 7 legacy player lists. 15 imported squads are incomplete and not selectable; 127 clubs remain simulation-only. Reconstructed squads are not independently attested as complete. Player ratings, potential, wages and market values are game estimates; ages without a sourced date of birth are estimates."
 }
