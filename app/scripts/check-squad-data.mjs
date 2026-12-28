@@ -6,6 +6,8 @@ import assert from "node:assert/strict";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const file = JSON.parse(await readFile(resolve(root, "data/squads.json"), "utf8"));
 const allowedLicences = new Set(["CC0-1.0", "CC-BY-SA-4.0", "public-domain"]);
+const allowedLanguages = new Set(["en", "tr", "es", "de", "it", "fr", "nl", "pt"]);
+const allowedSourceTypes = new Set(["season-page", "current-club-page-fallback"]);
 
 assert.equal(file.schemaVersion, 1, "unsupported squad data schema");
 assert.equal(file.season, "2026/27", "unexpected squad season");
@@ -22,6 +24,8 @@ for (const club of file.clubs) {
   assert.ok(club.source && club.source.url && club.source.page && club.source.revision && club.source.license,
     key + ": source URL, page, revision and licence are required");
   assert.ok(allowedLicences.has(club.source.license), key + ": unapproved or undocumented source licence");
+  if (club.source.language !== undefined) assert.ok(allowedLanguages.has(club.source.language), key + ": unsupported source language");
+  if (club.source.type !== undefined) assert.ok(allowedSourceTypes.has(club.source.type), key + ": unsupported source type");
   assert.ok(Array.isArray(club.players), key + ": players must be an array");
 
   const playerKeys = new Set();
@@ -30,6 +34,8 @@ for (const club of file.clubs) {
     assert.ok(player.sourceUrl && player.sourcePage && player.sourceRevision && player.license,
       key + "/" + player.name + ": row-level source URL, page, revision and licence are required");
     assert.ok(allowedLicences.has(player.license), key + "/" + player.name + ": unapproved or undocumented source licence");
+    if (player.sourceLanguage !== undefined) assert.ok(allowedLanguages.has(player.sourceLanguage),
+      key + "/" + player.name + ": unsupported player source language");
     if (player.age !== undefined) {
       assert.ok(Number.isInteger(player.age) && player.age >= 15 && player.age <= 50,
         key + "/" + player.name + ": sourced age must be an integer between 15 and 50");
