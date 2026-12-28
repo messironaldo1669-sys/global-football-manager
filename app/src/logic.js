@@ -298,10 +298,10 @@ function matchReport({homeName,awayName,homeGoals,awayGoals,home,seed,squad,line
 }
 export function applyAction(s,id,a,importedSquads = []){
  const n=clone(s);if(n.club&&(n.gameDataVersion||0)<2){const currentClub=CLUBS.find(c=>c.id===n.club.id);if(currentClub){n.club={...n.club,rating:currentClub.rating};const freshLeagues=LEAGUES.map(name=>({name,table:buildLeague(name, importedSquads)}));n.leagues=n.leagues.map(old=>{const fresh=freshLeagues.find(l=>l.name===old.name);return fresh?{...old,table:old.table.map(row=>{const v=fresh.table.find(x=>x.id===row.id)||fresh.table.find(x=>x.name===row.name);return v?{...row,rating:v.rating,value:v.value,valueSource:v.valueSource,hasDetailedSquad:v.hasDetailedSquad}:row;})}:old;});const baseSquad=squadFrom(currentClub);n.squad=n.squad.map(player=>{if(!player.id.startsWith(currentClub.id+'p'))return player;const fresh=baseSquad.find(x=>x.id===player.id);if(!fresh)return player;const development=(player.rating||fresh.rating)-(player.baseRating||player.rating||fresh.rating);return{...fresh,...player,name:fresh.name,pos:fresh.pos,baseRating:fresh.baseRating,baseValue:fresh.baseValue,baseAge:fresh.baseAge,rating:Math.max(40,Math.min(99,fresh.rating+development)),age:fresh.age,value:fresh.value};});n.europe=buildEuropeanState(n.club,n.leagues);n.market=marketFor(n.season,n.squad);n.gameDataVersion=2;n.message='2026/27 veri güncellemesi uygulandı: kadro, piyasa değerleri ve UEFA formatı yenilendi.';}}
- if(n.club&&(n.gameDataVersion||0)<4){
-  const currentClub=selectableClubs(importedSquads).find(club=>club.id===n.club.id);
+ if((n.gameDataVersion||0)<4){
+  n.availableClubs=selectableClubs(importedSquads).map(({id,name,league,country,rating,budget,squadStatus})=>({id,name,league,country,rating,budget,squadStatus}));
+  const currentClub=n.club?selectableClubs(importedSquads).find(club=>club.id===n.club.id):null;
   if(currentClub){
-   n.availableClubs=selectableClubs(importedSquads).map(({id,name,league,country,rating,budget,squadStatus})=>({id,name,league,country,rating,budget,squadStatus}));
    const metadata=squadMetadata(currentClub.id, importedSquads),imported=importedSquadFor(currentClub.id, importedSquads);
    n.club={...n.club,rating:currentClub.rating,...metadata};
    const freshLeagues=LEAGUES.map(name=>({name,table:buildLeague(name)}));
