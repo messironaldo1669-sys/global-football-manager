@@ -6,6 +6,7 @@ const errors = [];
 let clubs = 0;
 let legacySquads = 0;
 let reconstructedSquads = 0;
+let incompleteSquads = 0;
 let simulationOnly = 0;
 let fixtures = 0;
 const globalIds = new Set();
@@ -35,6 +36,11 @@ for (const league of state.leagues ?? []) {
       reconstructedSquads++;
       if (club.hasDetailedSquad !== true || !club.squadSourcePage || !club.squadSourceRevision || !club.squadSourceUrl) {
         errors.push(`${league.name} / ${club.name}: reconstructed squad provenance or flag missing.`);
+      }
+    } else if (club.squadStatus === "incomplete") {
+      incompleteSquads++;
+      if (club.hasDetailedSquad !== false || !club.squadSourcePage || !club.squadSourceRevision || !club.squadSourceUrl) {
+        errors.push(`${league.name} / ${club.name}: incomplete squad must be flagged and retain provenance.`);
       }
     } else if (club.squadStatus === "simulation_only") {
       simulationOnly++;
