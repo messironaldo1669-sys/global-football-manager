@@ -1,12 +1,16 @@
 import { setup } from "../src/logic.js";
 
 const SOURCES = {
-  "Premier League": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/en.1.json",
-  "Bundesliga": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/de.1.json",
-  "La Liga": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/es.1.json",
-  "Serie A": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/it.1.json",
-  "Ligue 1": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/fr.1.json",
-  "Primeira Liga": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/pt.1.json"
+  "Süper Lig": { url: "https://raw.githubusercontent.com/openfootball/europe/master/turkey/2026-27_tr1.txt", format: "football-txt" },
+  "Premier League": { url: "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/en.1.json", format: "json" },
+  "La Liga": { url: "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/es.1.json", format: "json" },
+  "Bundesliga": { url: "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/de.1.json", format: "json" },
+  "Serie A": { url: "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/it.1.json", format: "json" },
+  "Ligue 1": { url: "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/fr.1.json", format: "json" },
+  "Eredivisie": { url: "https://raw.githubusercontent.com/openfootball/europe/master/netherlands/2026-27_nl1.txt", format: "football-txt" },
+  "Primeira Liga": { url: "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/pt.1.json", format: "json" },
+  "Belgian Pro League": { url: "https://raw.githubusercontent.com/openfootball/belgium/master/2026-27/be1.txt", format: "football-txt" },
+  "Scottish Premiership": { url: "https://raw.githubusercontent.com/openfootball/europe/master/scotland/2026-27_sco1.txt", format: "football-txt" }
 };
 
 const SOURCE_ALIASES = {
@@ -26,7 +30,15 @@ const SOURCE_ALIASES = {
   "nacional": "cd nacional",
   "alverca": "fc alverca",
   "famalicao": "fc famalicao",
-  "estoril": "gd estoril praia"
+  "estoril": "gd estoril praia",
+  "konyaspor": "atiker konyaspor",
+  "alanyaspor": "aytemiz alanyaspor",
+  "istanbul basaksehir": "istanbul basaksehir",
+  "basaksehir": "istanbul basaksehir",
+  "goztepe": "goztepe",
+  "kasimpasa": "kasimpasa",
+  "st johnstone": "saint johnstone fc",
+  "st mirren": "st mirren"
 };
 
 const normalize = (value) => value
@@ -37,24 +49,71 @@ const normalize = (value) => value
   .trim()
   .replace(/\\s+/g, " ");
 
+function teamsFromFootballTxt(text) {
+  const teams = new Set();
+  for (const rawLine of text.split(/\\r?\\n/)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith("#") || line.startsWith("=") || line.startsWith("▪") || line.startsWith("(")) continue;
+    let home;
+    let away;
+    if (/\\s+v\\s+/i.test(line)) {
+      const parts = line.split(/\\s+v\\s+/i);
+      if (parts.length !== 2) continue;
+      home = parts[0].replace(/^\\d{1,2}:\\d{2}\\s+/, "").trim();
+      away = parts[1].replace(/\\s+\\d+-\\d+(?:\\s+\\([^)]*\\))?\\s*$/, "").trim();
+    } else {
+      const scored = line.match(/^(.*?)\\s+\\d+-\\d+\\s+\\([^)]*\\)\\s+(.*?)\\s*$/);
+      if (!scored) continue;
+      home = scored[1].replace(/^\\d{1,2}:\\d{2}\\s+/, "").trim();
+      away = scored[2].trim();
+    }
+    if (home && away && home.length > 1 && away.length > 1) {
+      teams.add(normalize(home));
+      teams.add(normalize(away));
+    }
+  }
+  return teams;
+}
+
+function teamsFromJson(dataset) {
+  if (!Array.isArray(dataset.matches)) throw new Error("JSON fixture source has no matches array.");
+  const teams = new Set();
+  for (const match of dataset.matches) {
+    if (match.team1) teams.add(normalize(match.team1));
+    if (match.team2) teams.add(normalize(match.team2));
+  }
+  return teams;
+}
+
+function isMatch(gameName, sourceName) {
+  const gameKey = normalize(gameName);
+  const sourceKey = normalize(sourceName);
+  const expected = SOURCE_ALIASES[gameKey] ?? gameKey;
+  const sourceExpected = SOURCE_ALIASES[sourceKey] ?? sourceKey;
+  return sourceKey === expected || sourceKey.includes(expected) || expected.includes(sourceKey)
+    || gameKey === sourceExpected || gameKey.includes(sourceExpected) || sourceExpected.includes(gameKey);
+}
+
 const state = setup(["club-source-audit"]);
 const report = [];
 let checked = 0;
 let matched = 0;
 
-for (const [leagueName, url] of Object.entries(SOURCES)) {
-  const response = await fetch(url, { headers: { "user-agent": "GlobalFootballManager/1.0 (open-data audit)" } });
+for (const [leagueName, source] of Object.entries(SOURCES)) {
+  const response = await fetch(source.url, { headers: { "user-agent": "GlobalFootballManager/1.0 (open-data audit)" } });
   if (!response.ok) throw new Error(`Could not fetch ${leagueName} source: HTTP ${response.status}`);
-  const dataset = await response.json();
-  if (!Array.isArray(dataset.matches) || dataset.matches.length === 0) {
-    throw new Error(`No fixtures found in ${leagueName} source.`);
+  const body = await response.text();
+  let sourceTeams;
+  let sourceName = leagueName;
+  if (source.format === "json") {
+    const dataset = JSON.parse(body);
+    sourceName = dataset.name ?? leagueName;
+    sourceTeams = teamsFromJson(dataset);
+  } else {
+    sourceName = body.split(/\\r?\\n/, 1)[0].replace(/^=\\s*/, "").trim() || leagueName;
+    sourceTeams = teamsFromFootballTxt(body);
   }
-
-  const sourceTeams = new Set();
-  for (const match of dataset.matches) {
-    if (match.team1) sourceTeams.add(normalize(match.team1));
-    if (match.team2) sourceTeams.add(normalize(match.team2));
-  }
+  if (sourceTeams.size === 0) throw new Error(`No teams found in ${leagueName} source.`);
 
   const gameLeague = state.leagues.find((league) => league.name === leagueName);
   if (!gameLeague) throw new Error(`Game league missing: ${leagueName}`);
@@ -62,27 +121,18 @@ for (const [leagueName, url] of Object.entries(SOURCES)) {
   const unmatched = [];
   for (const club of gameLeague.table) {
     checked++;
-    const key = normalize(club.name);
-    const expected = SOURCE_ALIASES[key] ?? key;
-    const found = [...sourceTeams].some((sourceName) =>
-      sourceName === expected || sourceName.includes(expected) || expected.includes(sourceName)
-    );
-    if (found) matched++;
+    if (isMatch(club.name, [...sourceTeams].find((name) => isMatch(club.name, name)) ?? "")) matched++;
     else unmatched.push(club.name);
   }
 
-  const gameNames = gameLeague.table.map((club) => normalize(club.name));
-  const sourceOnly = [...sourceTeams].filter((sourceName) =>
-    !gameNames.some((gameName) => {
-      const expected = SOURCE_ALIASES[gameName] ?? gameName;
-      return sourceName === expected || sourceName.includes(expected) || expected.includes(sourceName);
-    })
+  const sourceOnly = [...sourceTeams].filter((sourceTeam) =>
+    !gameLeague.table.some((club) => isMatch(club.name, sourceTeam))
   );
 
   report.push({
     league: leagueName,
-    source: url,
-    sourceName: dataset.name,
+    source: source.url,
+    sourceName,
     sourceTeams: sourceTeams.size,
     gameTeams: gameLeague.table.length,
     matched: gameLeague.table.length - unmatched.length,
