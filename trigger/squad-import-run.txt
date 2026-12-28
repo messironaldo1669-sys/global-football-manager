@@ -14,3 +14,4 @@ Template parser run: 2026-12-29.
 Batched club-page search run: 2026-12-29.
 Fix batched fallback target initialization.
 Retry-After-aware import run: 2026-12-29.
+Multilingual season-page import: 2026-12-29.
