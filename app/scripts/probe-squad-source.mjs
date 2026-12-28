@@ -3,6 +3,7 @@ const clubLookupQuery = `SELECT ?club ?clubLabel WHERE {
   ?club rdfs:label ?clubLabel.
   ?club wdt:P31/wdt:P279* wd:Q476028.
 } LIMIT 20`;
+const seasonSearchQuery = 'intitle:"2026–27" (Galatasaray OR Fenerbahçe OR Beşiktaş OR Trabzonspor) season';
 const playerLookupQuery = `SELECT ?club ?clubLabel ?player ?playerLabel ?start ?end WHERE {
   ?club rdfs:label "Galatasaray"@en.
   ?player p:P54 ?statement.
@@ -41,7 +42,7 @@ const endpoints = [
   },
   {
     label: "Wikipedia 2026/27 season page index",
-    url: "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%222026%E2%80%9327%22%20season&srnamespace=0&srlimit=500&format=json",
+    url: `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(seasonSearchQuery)}&srnamespace=0&srlimit=50&format=json`,
     kind: "wikipediaSearch"
   }
 ];
