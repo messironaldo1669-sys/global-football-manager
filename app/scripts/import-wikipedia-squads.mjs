@@ -210,6 +210,39 @@ function tableRows(table) {
   });
 }
 
+function parseTemplateSquad(wikitext) {
+  const players = [];
+  const templateNames = new Set(["football squad player", "football squad player2", "fb squad player", "squad player"]);
+  let cursor = 0;
+  while ((cursor = wikitext.indexOf("{{", cursor)) >= 0) {
+    let depth = 0, end = cursor;
+    for (; end < wikitext.length - 1; end++) {
+      if (wikitext.slice(end, end + 2) === "{{") { depth++; end++; continue; }
+      if (wikitext.slice(end, end + 2) === "}}") {
+        depth--; end++;
+        if (depth === 0) break;
+      }
+    }
+    if (depth !== 0) break;
+    const body = wikitext.slice(cursor + 2, end - 1);
+    const split = body.indexOf("|");
+    const templateName = (split < 0 ? body : body.slice(0, split)).trim().toLowerCase();
+    if (templateNames.has(templateName)) {
+      const args = split < 0 ? "" : body.slice(split + 1);
+      const positionMatch = args.match(/(?:^|\|)\s*(?:pos|position)\s*=\s*([A-Z]{1,3})\b/i)
+        ?? args.match(/(?:^|\|)\s*(GK|CB|LB|RB|WB|DM|CM|AM|LW|RW|CF|ST|DF|MF|FW)\s*(?:\||$)/i);
+      const linkMatch = args.match(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/);
+      if (positionMatch && linkMatch) {
+        const name = (linkMatch[2] ?? linkMatch[1]).replace(/<[^>]+>/g, "").trim();
+        const position = parsePosition(positionMatch[1]);
+        if (name && position) players.push({ name, position, age: parseAge([args]) });
+      }
+    }
+    cursor = end + 1;
+  }
+  return players;
+}
+
 function parseSquad(wikitext) {
   const headings = [
     /^={2,3}\s*First[- ]team squad\s*={2,3}\s*$/im,
@@ -237,7 +270,7 @@ function parseSquad(wikitext) {
   const pageTables = [...wikitext.matchAll(tablePattern)].map(match => match[0]);
   const tables = [...new Set([...sectionTables, ...pageTables])];
   if (!tables.length) return [];
-  const players = [];
+  const players = parseTemplateSquad(wikitext);
   for (const cells of tables.flatMap(tableRows)) {
     if (cells.length < 3) continue;
     const positionIndex = cells.findIndex(cell => parsePosition(cell));
