@@ -16,7 +16,7 @@ const PREFERRED_LANGUAGE = {
   "Belgian Pro League":"nl","Scottish Premiership":"en"
 };
 const STOPWORDS = new Set([
-  "2026", "2027", "27", "season", "saison", "temporada", "stagione", "seizoen", "sezonu", "sezon", "du", "del", "della", "fc", "f", "c", "afc", "ssc", "as", "ac", "rcd", "rc", "cd",
+  "2026", "2027", "27", "season", "saison", "temporada", "stagione", "seizoen", "sezonu", "sezon", "du", "del", "della", "dell", "des", "le", "la", "les", "l", "van", "von", "cf", "vfl", "04", "fc", "f", "c", "afc", "ssc", "as", "ac", "rcd", "rc", "cd",
   "ca", "ud", "us", "acf", "rsc", "krc", "kvc", "kv", "sv", "sc", "tsg", "vfb",
   "kaa", "fsv", "1", "club", "calcio", "cfc", "bc", "osc", "srl", "football", "futbol",
   "balompie", "1901", "1907", "1909", "1913", "65", "rotterdam", "tilburg", "leeuwarden",
