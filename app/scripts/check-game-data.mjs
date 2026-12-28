@@ -77,6 +77,12 @@ for (const league of state.leagues ?? []) {
   }
 }
 
+const availableIds = new Set((state.availableClubs ?? []).map(club => club.id));
+if (availableIds.size !== (state.availableClubs ?? []).length) errors.push("Duplicate selectable club IDs.");
+if ((state.availableClubs ?? []).length !== legacySquads + reconstructedSquads) {
+  errors.push("Selectable club count does not match clubs with an individual roster.");
+}
+
 if (errors.length) {
   console.error("Game data audit failed:");
   for (const error of errors) console.error(`- ${error}`);
@@ -85,6 +91,6 @@ if (errors.length) {
 
 console.log(
   `Game data audit passed: ${state.leagues.length} leagues, ${clubs} clubs, ` +
-  `${legacySquads} unverified legacy squads, ${simulationOnly} simulation-only clubs, ` +
-  `${fixtures} league fixtures. Squad counts are not a claim of roster completeness.`
+  `${reconstructedSquads} reconstructed sourced squads, ${legacySquads} unverified legacy squads, ${simulationOnly} simulation-only clubs, ` +
+  `${state.availableClubs.length} selectable clubs, ${fixtures} league fixtures. Reconstructed squads are not a claim of source attestation or completeness.`
 );
