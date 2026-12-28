@@ -14,7 +14,7 @@ const STOPWORDS = new Set([
   "balompie", "1901", "1907", "1909", "1913", "65", "rotterdam", "tilburg", "leeuwarden",
   "almelo", "de", "da", "do", "e", "the", "of", "real", "royal", "atiker", "aytemiz",
   "caykur", "istanbul", "stade", "gd", "cs", "ogc", "aj", "sco", "es", "1963", "29",
-  "ss", "sbv", "svv", "hsc", "vv", "jk", "sk", "k", "olympique", "racing", "deportivo",
+  "ss", "sbv", "svv", "hsc", "vv", "jk", "sk", "k", "s", "j", "rkc", "uc", "olympique", "racing", "deportivo",
   "sporting", "clube", "royale", "sport"
 ]);
 const ALIASES = {
@@ -67,7 +67,13 @@ const ALIASES = {
   "konyaspor": "konyaspor",
   "alanyaspor": "alanyaspor",
   "rizespor": "rizespor",
-  "brighton hove albion": "brighton"
+  "brighton hove albion": "brighton",
+  "psv eindhoven": "psv",
+  "amedspor": "amed",
+  "sampdoria": "sampdoria",
+  "hellas verona": "verona",
+  "wolverhampton wanderers": "wolverhampton",
+  "brighton and hove albion": "brighton"
 };
 
 function normalize(value) {
