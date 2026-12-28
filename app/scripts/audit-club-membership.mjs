@@ -43,28 +43,28 @@ const SOURCE_ALIASES = {
 
 const normalize = (value) => value
   .normalize("NFKD")
-  .replace(/[\\u0300-\\u036f]/g, "")
+  .replace(/[\u0300-\u036f]/g, "")
   .toLowerCase()
   .replace(/[^a-z0-9]+/g, " ")
   .trim()
-  .replace(/\\s+/g, " ");
+  .replace(/\s+/g, " ");
 
 function teamsFromFootballTxt(text) {
   const teams = new Set();
-  for (const rawLine of text.split(/\\r?\\n/)) {
+  for (const rawLine of text.split(/\r?\n/)) {
     const line = rawLine.trim();
     if (!line || line.startsWith("#") || line.startsWith("=") || line.startsWith("▪") || line.startsWith("(")) continue;
     let home;
     let away;
-    if (/\\s+v\\s+/i.test(line)) {
-      const parts = line.split(/\\s+v\\s+/i);
+    if (/\s+v\s+/i.test(line)) {
+      const parts = line.split(/\s+v\s+/i);
       if (parts.length !== 2) continue;
-      home = parts[0].replace(/^\\d{1,2}:\\d{2}\\s+/, "").trim();
-      away = parts[1].replace(/\\s+\\d+-\\d+(?:\\s+\\([^)]*\\))?\\s*$/, "").trim();
+      home = parts[0].replace(/^\d{1,2}:\d{2}\s+/, "").trim();
+      away = parts[1].replace(/\s+\d+-\d+(?:\s+\([^)]*\))?\s*$/, "").trim();
     } else {
-      const scored = line.match(/^(.*?)\\s+\\d+-\\d+\\s+\\([^)]*\\)\\s+(.*?)\\s*$/);
+      const scored = line.match(/^(.*?)\s+\d+-\d+\s+\([^)]*\)\s+(.*?)\s*$/);
       if (!scored) continue;
-      home = scored[1].replace(/^\\d{1,2}:\\d{2}\\s+/, "").trim();
+      home = scored[1].replace(/^\d{1,2}:\d{2}\s+/, "").trim();
       away = scored[2].trim();
     }
     if (home && away && home.length > 1 && away.length > 1) {
@@ -110,7 +110,7 @@ for (const [leagueName, source] of Object.entries(SOURCES)) {
     sourceName = dataset.name ?? leagueName;
     sourceTeams = teamsFromJson(dataset);
   } else {
-    sourceName = body.split(/\\r?\\n/, 1)[0].replace(/^=\\s*/, "").trim() || leagueName;
+    sourceName = body.split(/\r?\n/, 1)[0].replace(/^=\s*/, "").trim() || leagueName;
     sourceTeams = teamsFromFootballTxt(body);
   }
   if (sourceTeams.size === 0) throw new Error(`No teams found in ${leagueName} source.`);
