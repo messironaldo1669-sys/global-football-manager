@@ -102,6 +102,25 @@
       "limitations": [
         "Fixtures and results only; not a player roster source. Verify season and league coverage before importing."
       ]
+    },
+    {
+      "id": "wikipedia-squad-pages",
+      "name": "English Wikipedia 2026/27 club-season squad pages",
+      "url": "https://en.wikipedia.org/wiki/",
+      "license": "CC-BY-SA-4.0",
+      "status": "approved_with_conditions",
+      "intendedUse": [
+        "2026/27 first-team player names",
+        "positions",
+        "club-season squad membership"
+      ],
+      "attribution": "Wikipedia contributors. Every imported player row stores the exact page revision URL, page title and revision ID. Parsing and name normalisation are modifications; redistributed adapted squad data must comply with CC BY-SA 4.0 ShareAlike.",
+      "limitations": [
+        "Only the 18 imported club-season pages currently represented in squads.json are in use.",
+        "The first-team table may not prove roster completeness; imported squads are reconstructed, not source-attested.",
+        "Player ratings, ages, potential, wages and market values are game estimates, not Wikipedia-sourced facts.",
+        "No photographs, crests or other non-text assets are imported."
+      ]
     }
   ],
   "excludedAssets": [
@@ -109,5 +128,5 @@
     "Player photographs unless a separate asset-specific licence is verified.",
     "Third-party ratings and market values unless their reuse licence is verified."
   ],
-  "currentGameDataWarning": "Existing hard-coded player lists, ratings and market values are legacy seed data and have not been replaced by a verified import. Do not treat them as sourced or complete."
+  "currentGameDataWarning": "Only 18 of 180 clubs currently have reconstructed, revision-attributed 2026/27 squad tables (563 player-name/position rows). These are not independently attested as complete. 9 clubs still use unverified legacy player lists and 153 clubs remain simulation-only. Game ratings, ages, potential, wages and market values are estimates."
 }
