@@ -1,0 +1,56 @@
+name: Probe OpenFootballBase data archive
+
+on:
+  push:
+    branches: [openfootballbase-probe]
+    paths:
+      - trigger/openfootballbase-probe.txt
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download latest public OpenFootballBase data release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/openfootballbase
+          gh --version
+          gh release download --repo florentfougeres/OpenFootballBase-Data --pattern "*-data.tar.gz" --dir /tmp/openfootballbase
+          ls -lh /tmp/openfootballbase
+          tar -xzf /tmp/openfootballbase/*.tar.gz -C /tmp/openfootballbase
+          find /tmp/openfootballbase -maxdepth 3 -type f | head -100
+      - name: Inspect manifest, parquet tables and coverage
+        run: |
+          python3 -m pip install --quiet duckdb
+          python3 - <<'PY'
+          import glob, json, os
+          import duckdb
+
+          root = "/tmp/openfootballbase"
+          manifests = glob.glob(root + "/**/manifest.json", recursive=True)
+          print("MANIFEST_FILES", manifests)
+          if manifests:
+              manifest = json.load(open(manifests[0], encoding="utf-8"))
+              print("MANIFEST_KEYS", list(manifest))
+              print("MANIFEST_PREVIEW", json.dumps(manifest, ensure_ascii=False)[:6000])
+
+          files = glob.glob(root + "/**/*.parquet", recursive=True)
+          print("PARQUET_FILE_COUNT", len(files))
+          con = duckdb.connect()
+          for path in files:
+              name = os.path.relpath(path, root)
+              if any(word in name.lower() for word in ("squad", "player", "club", "season", "source", "coverage")):
+                  try:
+                      count = con.execute("SELECT count(*) FROM read_parquet(?)", [path]).fetchone()[0]
+                      schema = con.execute("DESCRIBE SELECT * FROM read_parquet(?)", [path]).fetchall()
+                      print("TABLE", name, "ROWS", count, "COLUMNS", [row[0] for row in schema])
+                  except Exception as exc:
+                      print("TABLE_ERROR", name, str(exc))
+          PY
