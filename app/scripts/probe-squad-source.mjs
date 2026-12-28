@@ -70,7 +70,10 @@ for (const endpoint of endpoints) {
           result.pageId = page?.pageid ?? null;
           result.pageTitle = page?.title ?? null;
           result.revisionId = revision?.revid ?? null;
-          result.wikitextPreview = revision?.slots?.main?.content?.slice(0, 1800) ?? null;
+          const wikitext = revision?.slots?.main?.content ?? "";
+          result.sectionHeadings = [...wikitext.matchAll(/^={2,4}[^\\n]*?(?:squad|players|team)[^\\n]*?=+$/gim)].map(match => match[0]);
+          const squadIndex = wikitext.search(/^={2,4}[^\\n]*?(?:squad|players|team)[^\\n]*?=+$/im);
+          result.squadSectionPreview = squadIndex >= 0 ? wikitext.slice(squadIndex, squadIndex + 6500) : wikitext.slice(-3000);
         } else if (endpoint.kind === "wikidata") {
           result.bindingCount = data.results?.bindings?.length ?? 0;
           result.sample = (data.results?.bindings ?? []).slice(0, 5);
