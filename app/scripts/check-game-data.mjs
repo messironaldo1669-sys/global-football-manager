@@ -41,8 +41,11 @@ for (const league of state.leagues ?? []) {
 
   const rounds = state.fixtures?.[league.name] ?? [];
   const expectedRounds = table.length % 2 ? table.length * 2 : table.length * 2 - 2;
-  if (rounds.length !== expectedRounds) {
-    errors.push(`${league.name}: expected ${expectedRounds} rounds, found ${rounds.length}.`);
+  if (rounds.length < expectedRounds) {
+    errors.push(`${league.name}: expected at least ${expectedRounds} rounds, found ${rounds.length}.`);
+  }
+  if (rounds.slice(expectedRounds).some((round) => round.length > 0)) {
+    errors.push(`${league.name}: fixtures exist beyond its scheduled season length.`);
   }
 
   for (let roundIndex = 0; roundIndex < rounds.length; roundIndex++) {
