@@ -284,9 +284,49 @@ function matchReport({homeName,awayName,homeGoals,awayGoals,home,seed,squad,line
  return {week,homeName,awayName,homeGoals,awayGoals,home,stats:{possession:[possession,100-possession],shots:[homeShots,awayShots],shotsOnTarget:[homeSot,awaySot],corners:[homeCorners,awayCorners],fouls:[homeFouls,awayFouls],xg:[expectedGoals(homeShots,homeSot,homeGoals),expectedGoals(awayShots,awaySot,awayGoals)]},events,playerRatings};
 }
 export function applyAction(s,id,a){
- const n=clone(s);if(n.club&&(n.gameDataVersion||0)<2){const currentClub=CLUBS.find(c=>c.id===n.club.id);if(currentClub){n.club={...n.club,rating:currentClub.rating};const freshLeagues=LEAGUES.map(name=>({name,table:buildLeague(name)}));n.leagues=n.leagues.map(old=>{const fresh=freshLeagues.find(l=>l.name===old.name);return fresh?{...old,table:old.table.map(row=>{const v=fresh.table.find(x=>x.id===row.id)||fresh.table.find(x=>x.name===row.name);return v?{...row,rating:v.rating,value:v.value,valueSource:v.valueSource,hasDetailedSquad:v.hasDetailedSquad}:row;})}:old;});const baseSquad=squadFrom(currentClub);n.squad=n.squad.map(player=>{if(!player.id.startsWith(currentClub.id+'p'))return player;const fresh=baseSquad.find(x=>x.id===player.id);if(!fresh)return player;const development=(player.rating||fresh.rating)-(player.baseRating||player.rating||fresh.rating);return{...fresh,...player,name:fresh.name,pos:fresh.pos,baseRating:fresh.baseRating,baseValue:fresh.baseValue,baseAge:fresh.baseAge,rating:Math.max(40,Math.min(99,fresh.rating+development)),age:fresh.age,value:fresh.value};});n.europe=buildEuropeanState(n.club,n.leagues);n.market=marketFor(n.season,n.squad);n.gameDataVersion=2;n.message='2026/27 veri güncellemesi uygulandı: kadro, piyasa değerleri ve UEFA formatı yenilendi.';}}if(!n.training)n.training='Dengeli';if(!n.pressing)n.pressing='Orta';if(!n.tempo)n.tempo='Normal';if(!n.width)n.width='Dengeli';if(!n.defensiveLine)n.defensiveLine='Normal';if(!n.finance)n.finance={matchRevenue:0,sponsorRevenue:0,wageExpense:0,transferSpend:0,transferIncome:0,investmentSpend:0,lastNet:0};if(!n.loanedOut)n.loanedOut=[];
+ const n=clone(s);if(n.club&&(n.gameDataVersion||0)<2){const currentClub=CLUBS.find(c=>c.id===n.club.id);if(currentClub){n.club={...n.club,rating:currentClub.rating};const freshLeagues=LEAGUES.map(name=>({name,table:buildLeague(name)}));n.leagues=n.leagues.map(old=>{const fresh=freshLeagues.find(l=>l.name===old.name);return fresh?{...old,table:old.table.map(row=>{const v=fresh.table.find(x=>x.id===row.id)||fresh.table.find(x=>x.name===row.name);return v?{...row,rating:v.rating,value:v.value,valueSource:v.valueSource,hasDetailedSquad:v.hasDetailedSquad}:row;})}:old;});const baseSquad=squadFrom(currentClub);n.squad=n.squad.map(player=>{if(!player.id.startsWith(currentClub.id+'p'))return player;const fresh=baseSquad.find(x=>x.id===player.id);if(!fresh)return player;const development=(player.rating||fresh.rating)-(player.baseRating||player.rating||fresh.rating);return{...fresh,...player,name:fresh.name,pos:fresh.pos,baseRating:fresh.baseRating,baseValue:fresh.baseValue,baseAge:fresh.baseAge,rating:Math.max(40,Math.min(99,fresh.rating+development)),age:fresh.age,value:fresh.value};});n.europe=buildEuropeanState(n.club,n.leagues);n.market=marketFor(n.season,n.squad);n.gameDataVersion=2;n.message='2026/27 veri güncellemesi uygulandı: kadro, piyasa değerleri ve UEFA formatı yenilendi.';}}
+ if(n.club&&(n.gameDataVersion||0)<3){
+  const currentClub=CLUBS.find(club=>club.id===n.club.id);
+  if(currentClub){
+   const metadata=squadMetadata(currentClub.id),imported=importedSquadFor(currentClub.id);
+   n.club={...n.club,rating:currentClub.rating,...metadata};
+   const freshLeagues=LEAGUES.map(name=>({name,table:buildLeague(name)}));
+   n.leagues=n.leagues.map(oldLeague=>{
+    const fresh=freshLeagues.find(league=>league.name===oldLeague.name);
+    return fresh?{...oldLeague,table:oldLeague.table.map(row=>{
+     const value=fresh.table.find(item=>item.id===row.id);
+     return value?{...row,rating:value.rating,value:value.value,valueSource:value.valueSource,hasDetailedSquad:value.hasDetailedSquad,squadStatus:value.squadStatus,squadSourcePage:value.squadSourcePage,squadSourceRevision:value.squadSourceRevision,squadSourceUrl:value.squadSourceUrl,squadSourceLicense:value.squadSourceLicense}:row;
+    })}:oldLeague;
+   });
+   if(imported){
+    const oldSquad=n.squad||[],oldByName=new Map(oldSquad.map(player=>[player.name,player]));
+    const oldLineupNames=(n.lineup||[]).map(id=>oldSquad.find(player=>player.id===id)?.name).filter(Boolean);
+    const oldCaptainName=oldSquad.find(player=>player.id===n.captain)?.name;
+    n.squad=squadFrom(currentClub).map(fresh=>{
+     const old=oldByName.get(fresh.name);
+     return old?{...fresh,fitness:old.fitness??fresh.fitness,form:old.form??fresh.form,morale:old.morale??fresh.morale,stats:old.stats??fresh.stats,injuryMatches:old.injuryMatches??fresh.injuryMatches,suspensionMatches:old.suspensionMatches??fresh.suspensionMatches,yellowCards:old.yellowCards??fresh.yellowCards,rating:old.rating??fresh.rating,age:old.age??fresh.age,value:old.value??fresh.value,contractYears:old.contractYears??fresh.contractYears,potential:old.potential??fresh.potential}:fresh;
+    });
+    const byName=new Map(n.squad.map(player=>[player.name,player]));
+    n.lineup=oldLineupNames.map(name=>byName.get(name)?.id).filter(Boolean);
+    if(n.lineup.length!==11)n.lineup=defaultLineup(n.squad);
+    n.captain=byName.get(oldCaptainName)?.id??n.squad.filter(player=>n.lineup.includes(player.id)).sort((a,b)=>b.rating-a.rating)[0]?.id??n.lineup[0]??null;
+    n.market=marketFor(n.season,n.squad);
+    n.message='2026/27 kaynaklı kadro verisi uygulandı. Oyuncu adları ve mevkileri kaynaklı; reyting, yaş ve piyasa değerleri oyun tahminidir.';
+   }
+  }
+  n.gameDataVersion=3;
+ }
+ if(!n.training)n.training='Dengeli';if(!n.pressing)n.pressing='Orta';if(!n.tempo)n.tempo='Normal';if(!n.width)n.width='Dengeli';if(!n.defensiveLine)n.defensiveLine='Normal';if(!n.finance)n.finance={matchRevenue:0,sponsorRevenue:0,wageExpense:0,transferSpend:0,transferIncome:0,investmentSpend:0,lastNet:0};if(!n.loanedOut)n.loanedOut=[];
  if(a.type==='choose'){
-  const c=CLUBS.find(x=>x.id===a.club);n.club={id:c.id,name:c.name,league:c.league,country:c.country,rating:c.rating};n.europe=buildEuropeanState(n.club,n.leagues);n.domesticCup=buildDomesticCup(n.club,n.leagues);n.squad=squadFrom(c);n.academy=academyFor(c.id,n.season,c.rating);n.lineup=n.squad.slice(0,11).map(p=>p.id);n.captain=n.lineup[0]||null;n.manager={id:'manager_default',name:'Kulüp teknik direktörü',rating:Math.max(60,c.rating-4),wage:0.1,contractYears:1};n.budget=c.budget;n.initialBudget=c.budget;n.message=c.name+' ile kariyer başladı. Hedef: lig, kupa ve Avrupa başarısı!';return n;
+  const c=CLUBS.find(x=>x.id===a.club),metadata=squadMetadata(c.id);
+  n.club={id:c.id,name:c.name,league:c.league,country:c.country,rating:c.rating,...metadata};
+  n.europe=buildEuropeanState(n.club,n.leagues);n.domesticCup=buildDomesticCup(n.club,n.leagues);
+  n.squad=squadFrom(c);n.academy=academyFor(c.id,n.season,c.rating);n.lineup=defaultLineup(n.squad);
+  n.captain=n.squad.filter(p=>n.lineup.includes(p.id)).sort((a,b)=>b.rating-a.rating)[0]?.id??n.lineup[0]??null;
+  n.manager={id:'manager_default',name:'Kulüp teknik direktörü',rating:Math.max(60,c.rating-4),wage:0.1,contractYears:1};
+  n.budget=c.budget;n.initialBudget=c.budget;n.gameDataVersion=3;
+  n.message=importedSquadFor(c.id)?c.name+' kariyeri başladı. Oyuncu adları ve mevkileri kaynaklı; reyting, yaş ve değerler oyun tahminidir.':' '+c.name+' ile kariyer başladı. Hedef: lig, kupa ve Avrupa başarısı!';
+  return n;
  }
  if(a.type==='tab'){n.tab=a.tab;return n;}
  if(a.type==='stadiumUpgrade'){const m=n.management,cost=+(5*m.stadiumLevel).toFixed(1);n.budget-=cost;n.finance.investmentSpend+=cost;m.stadiumLevel++;m.capacity+=10000;n.message='Stadyum yenilendi! Kapasite '+m.capacity.toLocaleString('tr-TR')+' oldu.';return n;}
