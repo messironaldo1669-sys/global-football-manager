@@ -373,43 +373,30 @@ for (let index = 0; index < matches.length; index += 20) {
   if (index + 20 < matches.length) await new Promise(resolve => setTimeout(resolve, 1600));
 }
 
-async function findCurrentClubPage(club) {
+const fallbackMatches = [];
+const matchedFallbackIds = new Set();
+for (let index = 0; index < fallbackTargets.length; index += 10) {
+  const batch = fallbackTargets.slice(index, index + 10);
+  const query = batch.map(club => `"${club.name}"`).join(" OR ") + " football club";
   const data = await apiJson({
     action: "query",
     list: "search",
-    srsearch: club.name + " football club",
+    srsearch: query,
     srnamespace: "0",
-    srlimit: "10",
+    srlimit: "100",
     format: "json"
   });
-  const key = canonicalName(club.name);
-  const candidates = (data.query?.search ?? [])
-    .map(page => page.title)
-    .filter(title => !excludedPage(title) && !/^2026[–-]27\s+.+\s+season$/i.test(title))
-    .filter(title => canonicalName(title) === key);
-  candidates.sort((a, b) => {
-    const score = title => (/\bF\.?C\.?\b|\bS\.?K\.?\b|\bA\.?F\.?C\.?\b/i.test(title) ? 0 : 1) * 100 + title.length;
-    return score(a) - score(b);
-  });
-  return candidates[0] ?? null;
-}
-
-const completeImportedIds = new Set(imported
-  .filter(club => club.completeness === "reconstructed")
-  .map(club => club.id));
-const fallbackTargets = gameClubs.filter(club => !completeImportedIds.has(club.id));
-const fallbackMatches = [];
-for (let index = 0; index < fallbackTargets.length; index++) {
-  const club = fallbackTargets[index];
-  try {
-    const title = await findCurrentClubPage(club);
-    if (title) fallbackMatches.push({ club, title });
-  } catch (error) {
-    errors.push({ club: club.name, reason: "club_page_search_failed: " + String(error) });
+  for (const page of data.query?.search ?? []) {
+    if (excludedPage(page.title) || /^2026[–-]27\s+.+\s+season$/i.test(page.title)) continue;
+    const key = canonicalName(page.title);
+    const club = batch.find(candidate => canonicalName(candidate.name) === key);
+    if (club && !matchedFallbackIds.has(club.id)) {
+      fallbackMatches.push({ club, title: page.title });
+      matchedFallbackIds.add(club.id);
+    }
   }
-  if (index + 1 < fallbackTargets.length) {
-    await new Promise(resolve => setTimeout(resolve, 450));
-  }
+  console.log(`Current-club page search: ${Math.min(index + batch.length, fallbackTargets.length)}/${fallbackTargets.length}`);
+  if (index + 10 < fallbackTargets.length) await new Promise(resolve => setTimeout(resolve, 1500));
 }
 
 let fallbackImported = 0;
