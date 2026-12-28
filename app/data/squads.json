@@ -29222,6 +29222,1212 @@
           "license": "CC-BY-SA-4.0"
         }
       ]
+    },
+    {
+      "id": "l2x1",
+      "name": "Athletic Club",
+      "league": "La Liga",
+      "season": "2026/27",
+      "completeness": "incomplete",
+      "source": {
+        "url": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Athletic%20Bilbao%20season&oldid=1392956833",
+        "page": "2026–27 Athletic Bilbao season",
+        "revision": "1392956833",
+        "license": "CC-BY-SA-4.0"
+      },
+      "players": [
+        {
+          "id": "l2x1-al-gharafa",
+          "name": "Al Gharafa",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Athletic%20Bilbao%20season&oldid=1392956833",
+          "sourcePage": "2026–27 Athletic Bilbao season",
+          "sourceRevision": "1392956833",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x1-girona",
+          "name": "Girona",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Athletic%20Bilbao%20season&oldid=1392956833",
+          "sourcePage": "2026–27 Athletic Bilbao season",
+          "sourceRevision": "1392956833",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x1-racing-santander",
+          "name": "Racing Santander",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Athletic%20Bilbao%20season&oldid=1392956833",
+          "sourcePage": "2026–27 Athletic Bilbao season",
+          "sourceRevision": "1392956833",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x1-castellon",
+          "name": "Castellón",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Athletic%20Bilbao%20season&oldid=1392956833",
+          "sourcePage": "2026–27 Athletic Bilbao season",
+          "sourceRevision": "1392956833",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x1-cadiz",
+          "name": "Cádiz",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Athletic%20Bilbao%20season&oldid=1392956833",
+          "sourcePage": "2026–27 Athletic Bilbao season",
+          "sourceRevision": "1392956833",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x1-cordoba",
+          "name": "Cordoba",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Athletic%20Bilbao%20season&oldid=1392956833",
+          "sourcePage": "2026–27 Athletic Bilbao season",
+          "sourceRevision": "1392956833",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x1-udinese",
+          "name": "Udinese",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Athletic%20Bilbao%20season&oldid=1392956833",
+          "sourcePage": "2026–27 Athletic Bilbao season",
+          "sourceRevision": "1392956833",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x1-almeria",
+          "name": "Almería",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Athletic%20Bilbao%20season&oldid=1392956833",
+          "sourcePage": "2026–27 Athletic Bilbao season",
+          "sourceRevision": "1392956833",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x1-espanyol",
+          "name": "Espanyol",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Athletic%20Bilbao%20season&oldid=1392956833",
+          "sourcePage": "2026–27 Athletic Bilbao season",
+          "sourceRevision": "1392956833",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x1-west-ham",
+          "name": "West Ham",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Athletic%20Bilbao%20season&oldid=1392956833",
+          "sourcePage": "2026–27 Athletic Bilbao season",
+          "sourceRevision": "1392956833",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x1-burgos",
+          "name": "Burgos",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Athletic%20Bilbao%20season&oldid=1392956833",
+          "sourcePage": "2026–27 Athletic Bilbao season",
+          "sourceRevision": "1392956833",
+          "license": "CC-BY-SA-4.0"
+        }
+      ]
+    },
+    {
+      "id": "l3x1",
+      "name": "Bayer Leverkusen",
+      "league": "Bundesliga",
+      "season": "2026/27",
+      "completeness": "reconstructed",
+      "source": {
+        "url": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Bayer%2004%20Leverkusen%20season&oldid=1392970532",
+        "page": "2026–27 Bayer 04 Leverkusen season",
+        "revision": "1392970532",
+        "license": "CC-BY-SA-4.0"
+      },
+      "players": [
+        {
+          "id": "l3x1-hertha-bsc",
+          "name": "Hertha BSC",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Bayer%2004%20Leverkusen%20season&oldid=1392970532",
+          "sourcePage": "2026–27 Bayer 04 Leverkusen season",
+          "sourceRevision": "1392970532",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l3x1-red-bull-salzburg",
+          "name": "Red Bull Salzburg",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Bayer%2004%20Leverkusen%20season&oldid=1392970532",
+          "sourcePage": "2026–27 Bayer 04 Leverkusen season",
+          "sourceRevision": "1392970532",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l3x1-lyon",
+          "name": "Lyon",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Bayer%2004%20Leverkusen%20season&oldid=1392970532",
+          "sourcePage": "2026–27 Bayer 04 Leverkusen season",
+          "sourceRevision": "1392970532",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l3x1-tsg-hoffenheim",
+          "name": "TSG Hoffenheim",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Bayer%2004%20Leverkusen%20season&oldid=1392970532",
+          "sourcePage": "2026–27 Bayer 04 Leverkusen season",
+          "sourceRevision": "1392970532",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l3x1-napoli",
+          "name": "Napoli",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Bayer%2004%20Leverkusen%20season&oldid=1392970532",
+          "sourcePage": "2026–27 Bayer 04 Leverkusen season",
+          "sourceRevision": "1392970532",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l3x1-lens",
+          "name": "Lens",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Bayer%2004%20Leverkusen%20season&oldid=1392970532",
+          "sourcePage": "2026–27 Bayer 04 Leverkusen season",
+          "sourceRevision": "1392970532",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l3x1-strasbourg",
+          "name": "Strasbourg",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Bayer%2004%20Leverkusen%20season&oldid=1392970532",
+          "sourcePage": "2026–27 Bayer 04 Leverkusen season",
+          "sourceRevision": "1392970532",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l3x1-al-ittihad",
+          "name": "Al-Ittihad",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Bayer%2004%20Leverkusen%20season&oldid=1392970532",
+          "sourcePage": "2026–27 Bayer 04 Leverkusen season",
+          "sourceRevision": "1392970532",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l3x1-psv-eindhoven",
+          "name": "PSV Eindhoven",
+          "position": "GK",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Bayer%2004%20Leverkusen%20season&oldid=1392970532",
+          "sourcePage": "2026–27 Bayer 04 Leverkusen season",
+          "sourceRevision": "1392970532",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l3x1-atletico-madrid",
+          "name": "Atlético Madrid",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Bayer%2004%20Leverkusen%20season&oldid=1392970532",
+          "sourcePage": "2026–27 Bayer 04 Leverkusen season",
+          "sourceRevision": "1392970532",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l3x1-arsenal",
+          "name": "Arsenal",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Bayer%2004%20Leverkusen%20season&oldid=1392970532",
+          "sourcePage": "2026–27 Bayer 04 Leverkusen season",
+          "sourceRevision": "1392970532",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l3x1-sv-elversberg",
+          "name": "SV Elversberg",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Bayer%2004%20Leverkusen%20season&oldid=1392970532",
+          "sourcePage": "2026–27 Bayer 04 Leverkusen season",
+          "sourceRevision": "1392970532",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l3x1-trencin",
+          "name": "Trenčín",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Bayer%2004%20Leverkusen%20season&oldid=1392970532",
+          "sourcePage": "2026–27 Bayer 04 Leverkusen season",
+          "sourceRevision": "1392970532",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l3x1-alemannia-aachen",
+          "name": "Alemannia Aachen",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Bayer%2004%20Leverkusen%20season&oldid=1392970532",
+          "sourcePage": "2026–27 Bayer 04 Leverkusen season",
+          "sourceRevision": "1392970532",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l3x1-sporting-gijon",
+          "name": "Sporting Gijón",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Bayer%2004%20Leverkusen%20season&oldid=1392970532",
+          "sourcePage": "2026–27 Bayer 04 Leverkusen season",
+          "sourceRevision": "1392970532",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l3x1-energie-cottbus",
+          "name": "Energie Cottbus",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Bayer%2004%20Leverkusen%20season&oldid=1392970532",
+          "sourcePage": "2026–27 Bayer 04 Leverkusen season",
+          "sourceRevision": "1392970532",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l3x1-juventus",
+          "name": "Juventus",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Bayer%2004%20Leverkusen%20season&oldid=1392970532",
+          "sourcePage": "2026–27 Bayer 04 Leverkusen season",
+          "sourceRevision": "1392970532",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l3x1-celta-vigo",
+          "name": "Celta Vigo",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Bayer%2004%20Leverkusen%20season&oldid=1392970532",
+          "sourcePage": "2026–27 Bayer 04 Leverkusen season",
+          "sourceRevision": "1392970532",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l3x1-lorient",
+          "name": "Lorient",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Bayer%2004%20Leverkusen%20season&oldid=1392970532",
+          "sourcePage": "2026–27 Bayer 04 Leverkusen season",
+          "sourceRevision": "1392970532",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l3x1-roda-jc",
+          "name": "Roda JC",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Bayer%2004%20Leverkusen%20season&oldid=1392970532",
+          "sourcePage": "2026–27 Bayer 04 Leverkusen season",
+          "sourceRevision": "1392970532",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l3x1-ipswich-town",
+          "name": "Ipswich Town",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Bayer%2004%20Leverkusen%20season&oldid=1392970532",
+          "sourcePage": "2026–27 Bayer 04 Leverkusen season",
+          "sourceRevision": "1392970532",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l3x1-besiktas",
+          "name": "Beşiktaş",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Bayer%2004%20Leverkusen%20season&oldid=1392970532",
+          "sourcePage": "2026–27 Bayer 04 Leverkusen season",
+          "sourceRevision": "1392970532",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l3x1-levante",
+          "name": "Levante",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Bayer%2004%20Leverkusen%20season&oldid=1392970532",
+          "sourcePage": "2026–27 Bayer 04 Leverkusen season",
+          "sourceRevision": "1392970532",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l3x1-werder-bremen",
+          "name": "Werder Bremen",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Bayer%2004%20Leverkusen%20season&oldid=1392970532",
+          "sourcePage": "2026–27 Bayer 04 Leverkusen season",
+          "sourceRevision": "1392970532",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l3x1-racing-santander",
+          "name": "Racing Santander",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Bayer%2004%20Leverkusen%20season&oldid=1392970532",
+          "sourcePage": "2026–27 Bayer 04 Leverkusen season",
+          "sourceRevision": "1392970532",
+          "license": "CC-BY-SA-4.0"
+        }
+      ]
+    },
+    {
+      "id": "l4x1",
+      "name": "Juventus",
+      "league": "Serie A",
+      "season": "2026/27",
+      "completeness": "reconstructed",
+      "source": {
+        "url": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+        "page": "2026–27 Juventus FC season",
+        "revision": "1393735576",
+        "license": "CC-BY-SA-4.0"
+      },
+      "players": [
+        {
+          "id": "l4x1-kamil-grabara",
+          "name": "Kamil Grabara",
+          "position": "GK",
+          "age": 27,
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-carlo-pinsoglio",
+          "name": "Carlo Pinsoglio",
+          "position": "GK",
+          "age": 36,
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-guglielmo-vicario",
+          "name": "Guglielmo Vicario",
+          "position": "GK",
+          "age": 30,
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-neto",
+          "name": "Neto",
+          "position": "GK",
+          "age": 37,
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-zeki-celik",
+          "name": "Zeki Çelik",
+          "position": "RB/RWB/LB/LWB/CB",
+          "age": 29,
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-bremer",
+          "name": "Bremer",
+          "position": "CB",
+          "age": 29,
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-federico-gatti",
+          "name": "Federico Gatti",
+          "position": "CB",
+          "age": 28,
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-lloyd-kelly",
+          "name": "Lloyd Kelly",
+          "position": "CB/LB",
+          "age": 28,
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-pierre-kalulu",
+          "name": "Pierre Kalulu",
+          "position": "CB/RB",
+          "age": 26,
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-andrea-cambiaso",
+          "name": "Andrea Cambiaso",
+          "position": "RB/RWB/LB/LWB",
+          "age": 26,
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-daniele-rugani",
+          "name": "Daniele Rugani",
+          "position": "CB",
+          "age": 32,
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-jhon-lucumi",
+          "name": "Jhon Lucumí",
+          "position": "CB",
+          "age": 28,
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-juan-cabal",
+          "name": "Juan Cabal",
+          "position": "CB/LB",
+          "age": 25,
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-youth-sector",
+          "name": "Youth Sector",
+          "position": "LB/LWB",
+          "age": 20,
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-manuel-locatelli",
+          "name": "Manuel Locatelli",
+          "position": "CM/DM",
+          "age": 28,
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-teun-koopmeiners",
+          "name": "Teun Koopmeiners",
+          "position": "CM/DM/AM",
+          "age": 28,
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-douglas-luiz",
+          "name": "Douglas Luiz",
+          "position": "CM",
+          "age": 28,
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-kerim-alajbegovic",
+          "name": "Kerim Alajbegović",
+          "position": "AM/LW",
+          "age": 19,
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-khephren-thuram",
+          "name": "Khéphren Thuram",
+          "position": "CM",
+          "age": 25,
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-weston-mckennie",
+          "name": "Weston McKennie",
+          "position": "CM/RB/RWB",
+          "age": 28,
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-pape-matar-sarr",
+          "name": "Pape Matar Sarr",
+          "position": "CM/AM",
+          "age": 24,
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-nico-gonzalez",
+          "name": "Nico González",
+          "position": "AM/RW/LW",
+          "age": 28,
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-augusto-owusu",
+          "name": "Augusto Owusu",
+          "position": "CM/DM",
+          "age": 21,
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-francisco-conceicao",
+          "name": "Francisco Conceição",
+          "position": "RW/LW",
+          "age": 24,
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-randal-kolo-muani",
+          "name": "Randal Kolo Muani",
+          "position": "ST",
+          "age": 28,
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-kenan-yildiz",
+          "name": "Kenan Yıldız",
+          "position": "AM",
+          "age": 21,
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-edon-zhegrova",
+          "name": "Edon Zhegrova",
+          "position": "RW/LW",
+          "age": 27,
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-jeremie-boga",
+          "name": "Jérémie Boga",
+          "position": "LW/AM",
+          "age": 29,
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-arkadiusz-milik",
+          "name": "Arkadiusz Milik",
+          "position": "ST",
+          "age": 32,
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-jeff-ekhator",
+          "name": "Jeff Ekhator",
+          "position": "ST/RW",
+          "age": 20,
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-nick-woltemade",
+          "name": "Nick Woltemade",
+          "position": "ST/AM",
+          "age": 24,
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-justin-oboavwoduo",
+          "name": "Justin Oboavwoduo",
+          "position": "ST",
+          "age": 20,
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-mattia-perin",
+          "name": "Mattia Perin",
+          "position": "GK",
+          "age": 34,
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-michele-di-gregorio",
+          "name": "Michele Di Gregorio",
+          "position": "GK",
+          "age": 29,
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-fabio-miretti",
+          "name": "Fabio Miretti",
+          "position": "CM/AM",
+          "age": 23,
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-jonathan-david",
+          "name": "Jonathan David",
+          "position": "ST",
+          "age": 26,
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-fiorentina",
+          "name": "Fiorentina",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-aston-villa",
+          "name": "Aston Villa",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-atletico-madrid",
+          "name": "Atlético Madrid",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-genoa",
+          "name": "Genoa",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-roma",
+          "name": "Roma",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-bayer-leverkusen",
+          "name": "Bayer Leverkusen",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-paris-saint-germain",
+          "name": "Paris Saint Germain",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-bologna",
+          "name": "Bologna",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-tottenham-hotspur",
+          "name": "Tottenham Hotspur",
+          "position": "GK",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-vfl-wolfsburg",
+          "name": "VfL Wolfsburg",
+          "position": "GK",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-newcastle-united",
+          "name": "Newcastle United",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-botafogo-fr",
+          "name": "Botafogo FR",
+          "position": "GK",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-lyon",
+          "name": "Lyon",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-sassuolo",
+          "name": "Sassuolo",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-psv-eindhoven",
+          "name": "PSV Eindhoven",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-besiktas",
+          "name": "Beşiktaş",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-palermo",
+          "name": "Palermo",
+          "position": "GK",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-bournemouth",
+          "name": "Bournemouth",
+          "position": "GK",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-nice",
+          "name": "Nice",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-lecce",
+          "name": "Lecce",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-avellino",
+          "name": "Avellino",
+          "position": "GK",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-rb-leipzig",
+          "name": "RB Leipzig",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-juventus-next-gen",
+          "name": "Juventus Next Gen",
+          "position": "GK",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-toulouse",
+          "name": "Toulouse",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-forli",
+          "name": "Forlì",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-triestina",
+          "name": "Triestina",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-empoli",
+          "name": "Empoli",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-hellas-verona",
+          "name": "Hellas Verona",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-club-brugge",
+          "name": "Club Brugge",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-carrarese-calcio",
+          "name": "Carrarese Calcio",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-racing-santander",
+          "name": "Racing Santander",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-sion",
+          "name": "Sion",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-venezia",
+          "name": "Venezia",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-modena",
+          "name": "Modena",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-marseille",
+          "name": "Marseille",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-parma",
+          "name": "Parma",
+          "position": "GK",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-acassuso",
+          "name": "Acassuso",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-lr-vicenza",
+          "name": "LR Vicenza",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-crawley-town",
+          "name": "Crawley Town",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-ajax",
+          "name": "Ajax",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-folgore-caratese",
+          "name": "Folgore Caratese",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-carrarese",
+          "name": "Carrarese",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-grenoble",
+          "name": "Grenoble",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-crotone",
+          "name": "Crotone",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-padova",
+          "name": "Padova",
+          "position": "GK",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-livorno",
+          "name": "Livorno",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-catanzaro",
+          "name": "Catanzaro",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-volendam",
+          "name": "Volendam",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-cremonese",
+          "name": "Cremonese",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-foggia",
+          "name": "Foggia",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-santos",
+          "name": "Santos",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-ucam-murcia",
+          "name": "UCAM Murcia",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x1-sudtirol",
+          "name": "Südtirol",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
+          "sourcePage": "2026–27 Juventus FC season",
+          "sourceRevision": "1393735576",
+          "license": "CC-BY-SA-4.0"
+        }
+      ]
     }
   ],
   "notes": [
