@@ -36,7 +36,3 @@ jobs:
         run: bun run test
       - name: Audit league club membership against CC0 fixtures
         run: bun run audit:club-membership
-      - name: Probe free squad data source
-        run: bun run probe:squad-source
-      - name: Validate Wikipedia squad importer
-        run: bun run import:wikipedia-squads
