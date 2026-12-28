@@ -5,7 +5,8 @@ const SOURCES = {
   "Bundesliga": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/de.1.json",
   "La Liga": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/es.1.json",
   "Serie A": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/it.1.json",
-  "Ligue 1": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/fr.1.json"
+  "Ligue 1": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/fr.1.json",
+  "Primeira Liga": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/pt.1.json"
 };
 
 const SOURCE_ALIASES = {
@@ -15,7 +16,17 @@ const SOURCE_ALIASES = {
   "racing santander": "real racing club de santander",
   "alaves": "deportivo alaves",
   "inter": "fc internazionale milano",
-  "rennes": "stade rennais fc 1901"
+  "rennes": "stade rennais fc 1901",
+  "benfica": "sport lisboa e benfica",
+  "porto": "fc porto",
+  "sporting cp": "sporting clube de portugal",
+  "braga": "sporting clube de braga",
+  "vitoria sc": "vitoria guimaraes",
+  "santa clara": "cd santa clara",
+  "nacional": "cd nacional",
+  "alverca": "fc alverca",
+  "famalicao": "fc famalicao",
+  "estoril": "gd estoril praia"
 };
 
 const normalize = (value) => value
