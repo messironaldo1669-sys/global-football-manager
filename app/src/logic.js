@@ -160,7 +160,7 @@ function selectableClubs(importedSquads = []){
 function buildLeague(league, importedSquads = []){
  const known=CLUBS.filter(c=>c.league===league).map(c=>({
   id:c.id,name:c.name,rating:c.rating,value:estimatedClubValue(league,c.rating,c.id),
-  valueSource:VERIFIED_CLUB_VALUES[c.id]?'Kaynaklı':'Tahmini',hasDetailedSquad:true,...squadMetadata(c.id, importedSquads)
+  valueSource:VERIFIED_CLUB_VALUES[c.id]?'Kaynaklı':'Tahmini',hasDetailedSquad:importedSquadFor(c.id, importedSquads)?.completeness === 'incomplete' ? false : true,...squadMetadata(c.id, importedSquads)
  }));
  const extra=(LEAGUE_TEAMS[league]||[]).map((x,i)=>{
   const id='l'+LEAGUES.indexOf(league).toString(36)+'x'+i,source=importedSquadFor(id, importedSquads);
