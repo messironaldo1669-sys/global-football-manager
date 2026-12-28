@@ -5,147 +5,318 @@ import { setup } from "../src/logic.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SEASON = "2026/27";
-const PAGE_TITLES = {
-  Galatasaray: "2026–27 Galatasaray S.K. season"
-};
+const SEASON_SEARCH = 'intitle:"2026–27" intitle:season';
 const LICENSE = "CC-BY-SA-4.0";
+const STOPWORDS = new Set([
+  "2026", "27", "season", "fc", "f", "c", "afc", "ssc", "as", "ac", "rcd", "rc", "cd",
+  "ca", "ud", "us", "acf", "rsc", "krc", "kvc", "kv", "sv", "sc", "tsg", "vfb",
+  "kaa", "fsv", "1", "club", "calcio", "cfc", "bc", "osc", "srl", "football", "futbol",
+  "balompie", "1901", "1907", "1909", "1913", "65", "rotterdam", "tilburg", "leeuwarden",
+  "almelo", "de", "da", "do", "e", "the", "of", "real", "royal", "atiker", "aytemiz",
+  "caykur", "istanbul", "stade", "gd", "cs", "ogc", "aj", "sco", "es", "1963", "29",
+  "ss", "sbv", "svv", "hsc", "vv", "jk", "sk", "k", "olympique", "racing", "deportivo",
+  "sporting", "clube", "royale", "sport"
+]);
+const ALIASES = {
+  "inter milan": "inter",
+  "internazionale milano": "inter",
+  "atletico madrid": "atletico madrid",
+  "club atletico madrid": "atletico madrid",
+  "deportivo alaves": "alaves",
+  "racing santander": "racing santander",
+  "real racing santander": "racing santander",
+  "celta vigo": "celta vigo",
+  "rayo vallecano madrid": "rayo vallecano",
+  "espanyol barcelona": "espanyol",
+  "rennais": "rennes",
+  "stade rennais": "rennes",
+  "lyonnais": "lyon",
+  "marseille": "marseille",
+  "lens": "lens",
+  "brestois": "brest",
+  "strasbourg alsace": "strasbourg",
+  "heart midlothian": "hearts",
+  "saint johnstone": "st johnstone",
+  "sport lisboa benfica": "benfica",
+  "lisboa benfica": "benfica",
+  "cp": "sporting cp",
+  "portugal": "sporting cp",
+  "sporting cp": "sporting cp",
+  "braga": "braga",
+  "vitoria guimaraes": "vitoria sc",
+  "estoril praia": "estoril",
+  "cambuur": "cambuur",
+  "nec nijmegen": "nec",
+  "az alkmaar": "az",
+  "heracles almelo": "heracles",
+  "willem ii": "willem ii",
+  "telstar": "telstar",
+  "union saint gilloise": "union sg",
+  "union sg": "union sg",
+  "sint truidense": "sint truiden",
+  "sint truiden": "sint truiden",
+  "standard liege": "standard liege",
+  "charleroi": "charleroi",
+  "bayern munchen": "bayern munich",
+  "bayern munich": "bayern munich",
+  "paderborn": "paderborn",
+  "bayer leverkusen": "bayer leverkusen",
+  "elversberg": "elversberg",
+  "hoffenheim": "hoffenheim",
+  "basaksehir": "basaksehir",
+  "konyaspor": "konyaspor",
+  "alanyaspor": "alanyaspor",
+  "rizespor": "rizespor",
+  "brighton hove albion": "brighton"
+};
 
-function stripMarkup(value) {
-  return value
-    .replace(/<ref[^>]*>[\s\S]*?<\/ref>/gi, "")
-    .replace(/<[^>]+>/g, "")
-    .replace(/\{\{[^{}]*\}\}/g, "")
-    .replace(/'''?/g, "")
-    .trim();
+function normalize(value) {
+  return value.normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/ı/g, "i")
+    .toLowerCase()
+    .replace(/\bf\s+c\b/g, "fc")
+    .replace(/\bs\s+k\b/g, "sk")
+    .replace(/\bj\s+k\b/g, "jk")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()
+    .replace(/\s+/g, " ");
 }
 
-function linkedName(value) {
-  const match = value.match(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/);
-  if (!match) return stripMarkup(value);
-  return stripMarkup(match[2] ?? match[1]).replace(/\s*\([^)]*\)\s*$/, "").trim();
+function canonicalName(value) {
+  const key = normalize(value).split(" ").filter(part => !STOPWORDS.has(part)).join(" ");
+  return ALIASES[key] ?? key;
 }
 
-function positionCode(value) {
-  const labels = [...value.matchAll(/\|([A-Z]{1,3})\]\]/g)].map(match => match[1]);
-  const allowed = new Set(["GK", "CB", "LB", "RB", "WB", "LWB", "RWB", "DM", "CM", "AM", "LM", "RM", "LW", "RW", "CF", "ST"]);
-  const found = [...new Set(labels.filter(label => allowed.has(label)))];
+function excludedPage(title) {
+  return /women|basketball|volleyball|handball|hockey|rugby|cricket|baseball|futsal|baloncesto|youth|academy|reserve|\bU(?:17|18|19|20|21|23)\b|\bB team\b/i.test(title);
+}
+
+async function apiJson(params) {
+  const url = new URL("https://en.wikipedia.org/w/api.php");
+  url.search = new URLSearchParams(params);
+  const response = await fetch(url, {
+    headers: { "user-agent": "GlobalFootballManager/1.0 (open squad data import)" },
+    signal: AbortSignal.timeout(25000)
+  });
+  if (!response.ok) throw new Error("Wikipedia API HTTP " + response.status);
+  return response.json();
+}
+
+async function findSeasonPages() {
+  const titles = [];
+  for (const offset of [0, 500]) {
+    const data = await apiJson({
+      action: "query",
+      list: "search",
+      srsearch: SEASON_SEARCH,
+      srnamespace: "0",
+      srlimit: "500",
+      sroffset: String(offset),
+      format: "json"
+    });
+    titles.push(...(data.query?.search ?? []).map(page => page.title));
+    if ((data.query?.search ?? []).length < 500) break;
+  }
+  return [...new Set(titles)].filter(title =>
+    /^2026[–-]27\s+.+\s+season$/i.test(title) && !excludedPage(title)
+  );
+}
+
+function parsePosition(cell) {
+  const codes = [...cell.matchAll(/\|([A-Z]{1,3})\]\]/g)].map(match => match[1]);
+  const allowed = new Set(["GK", "G", "CB", "LB", "RB", "WB", "LWB", "RWB", "DM", "CM", "AM", "LM", "RM", "LW", "RW", "CF", "ST", "DF", "MF", "FW"]);
+  const found = [...new Set(codes.filter(code => allowed.has(code)))];
   if (found.length) return found.join("/");
-  const plain = stripMarkup(value).toLowerCase();
+  const plain = cell.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, "$2").toLowerCase();
   if (plain.includes("goalkeeper")) return "GK";
   if (plain.includes("defender")) return "DF";
   if (plain.includes("midfielder")) return "MF";
   if (plain.includes("forward") || plain.includes("striker")) return "FW";
-  return "UNK";
+  return "";
 }
 
-function parseFirstTeam(wikitext) {
-  const firstTeamMatch = wikitext.match(/===\s*First team\s*===([\s\S]*?)(?=\n===|$)/i);
-  if (!firstTeamMatch) throw new Error("First team section not found.");
-  const tableMatch = firstTeamMatch[1].match(/\{\|[\s\S]*?\n\|\}/);
-  if (!tableMatch) throw new Error("First team roster table not found.");
-  const rows = tableMatch[0].split(/\n\|-[^\n]*\n/).slice(1);
+function parsePlayerName(cell) {
+  const match = cell.match(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/);
+  const value = match ? (match[2] ?? match[1]) : cell;
+  return value.replace(/<ref[^>]*>[\s\S]*?<\/ref>/gi, "")
+    .replace(/<[^>]+>/g, "")
+    .replace(/\{\{[^{}]*\}\}/g, "")
+    .replace(/'''?/g, "")
+    .replace(/\s*\([^)]*\)\s*$/, "")
+    .trim();
+}
+
+function tableRows(table) {
+  return table.split(/\n\|-[^\n]*\n/).slice(1).map(row => {
+    const cells = [];
+    for (const line of row.split(/\r?\n/)) {
+      if (!/^[|!]/.test(line)) continue;
+      if (line.startsWith("!")) continue;
+      const content = line.slice(1).trim();
+      cells.push(...content.split(/\s*\|\|\s*/).map(cell => cell.trim()));
+    }
+    return cells;
+  });
+}
+
+function parseSquad(wikitext) {
+  const headings = [
+    /^={3}\s*First team\s*={3}\s*$/im,
+    /^={2}\s*Squad\s*={2}\s*$/im,
+    /^={2}\s*Players\s*={2}\s*$/im,
+    /^={3}\s*Squad\s*={3}\s*$/im
+  ];
+  let section = "";
+  for (const headingPattern of headings) {
+    const match = headingPattern.exec(wikitext);
+    if (!match) continue;
+    const level = match[0].match(/^=+/)[0].length;
+    const rest = wikitext.slice(match.index + match[0].length);
+    const nextHeading = new RegExp("^={2," + level + "}[^\\n]*?={2," + level + "}\\s*$", "m").exec(rest);
+    section = nextHeading ? rest.slice(0, nextHeading.index) : rest;
+    break;
+  }
+  if (!section) return [];
+  const tableMatch = section.match(/\{\|[\s\S]*?\n\|\}/);
+  if (!tableMatch) return [];
   const players = [];
-  for (const row of rows) {
-    const cells = row.split(/\n(?=[|!])/).map(cell => cell.replace(/^[|!]\s*/, "").trim());
-    if (cells.length < 4 || !cells[1].includes("[[")) continue;
-    const name = linkedName(cells[1]);
-    const position = positionCode(cells[3]);
-    if (!name || !position || position === "UNK") continue;
-    players.push({
-      id: name.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
-      name,
-      position
-    });
+  for (const cells of tableRows(tableMatch[0])) {
+    if (cells.length < 3) continue;
+    const positionIndex = cells.findIndex((cell, index) => index > 1 && parsePosition(cell));
+    if (positionIndex < 0) continue;
+    const nameIndex = cells.findIndex((cell, index) => index > 0 && index < positionIndex && cell.includes("[[") && !/flagicon/i.test(cell));
+    if (nameIndex < 0) continue;
+    const name = parsePlayerName(cells[nameIndex]);
+    const position = parsePosition(cells[positionIndex]);
+    if (!name || !position || name.length > 80) continue;
+    players.push({ name, position });
   }
   const seen = new Set();
   return players.filter(player => {
-    const key = player.name.toLowerCase();
+    const key = normalize(player.name);
     if (seen.has(key)) return false;
     seen.add(key);
     return true;
   });
 }
 
-async function fetchPage(title) {
-  const url = new URL("https://en.wikipedia.org/w/api.php");
-  url.search = new URLSearchParams({
+const state = setup(["wiki-squad-import"]);
+const gameClubs = state.leagues.flatMap(league =>
+  league.table.map(team => ({ ...team, league: league.name }))
+);
+const pageTitles = await findSeasonPages();
+const pageByKey = new Map();
+for (const title of pageTitles) {
+  const base = title.replace(/^2026[–-]27\s+/i, "").replace(/\s+season$/i, "");
+  const key = canonicalName(base);
+  if (!key) continue;
+  const list = pageByKey.get(key) ?? [];
+  list.push(title);
+  pageByKey.set(key, list);
+}
+
+const matches = [];
+const missingClubs = [];
+for (const club of gameClubs) {
+  const key = canonicalName(club.name);
+  const candidates = pageByKey.get(key) ?? [];
+  if (candidates.length === 1) matches.push({ club, title: candidates[0] });
+  else if (candidates.length > 1) {
+    const exact = candidates.find(title => canonicalName(title.replace(/^2026[–-]27\s+/i, "").replace(/\s+season$/i, "")) === key);
+    if (exact) matches.push({ club, title: exact });
+    else missingClubs.push({ club: club.name, reason: "ambiguous_page", candidates });
+  } else missingClubs.push({ club: club.name, reason: "no_season_page" });
+}
+
+const imported = [];
+const errors = [];
+for (let index = 0; index < matches.length; index += 20) {
+  const batch = matches.slice(index, index + 20);
+  const data = await apiJson({
     action: "query",
     prop: "revisions",
     rvprop: "ids|content",
     rvslots: "main",
-    titles: title,
+    titles: batch.map(item => item.title).join("|"),
     format: "json",
     formatversion: "2"
   });
-  const response = await fetch(url, {
-    headers: { "user-agent": "GlobalFootballManager/1.0 (open squad data import)" },
-    signal: AbortSignal.timeout(20000)
-  });
-  if (!response.ok) throw new Error("Wikipedia API HTTP " + response.status);
-  const data = await response.json();
-  const page = data.query?.pages?.[0];
-  const revision = page?.revisions?.[0];
-  if (!revision?.slots?.main?.content) throw new Error("Wikipedia page or revision not found: " + title);
-  return { title: page.title, revision: String(revision.revid), wikitext: revision.slots.main.content };
+  const pages = data.query?.pages ?? [];
+  for (const item of batch) {
+    const page = pages.find(entry => entry.title === item.title);
+    const revision = page?.revisions?.[0];
+    const wikitext = revision?.slots?.main?.content;
+    if (!wikitext || page.missing) {
+      errors.push({ club: item.club.name, reason: "page_content_missing", page: item.title });
+      continue;
+    }
+    try {
+      const players = parseSquad(wikitext);
+      if (!players.length) {
+        errors.push({ club: item.club.name, reason: "squad_table_not_parsed", page: item.title });
+        continue;
+      }
+      const sourceUrl = "https://en.wikipedia.org/w/index.php?title=" + encodeURIComponent(page.title) + "&oldid=" + revision.revid;
+      imported.push({
+        id: item.club.id,
+        name: item.club.name,
+        league: item.club.league,
+        season: SEASON,
+        completeness: players.length >= 11 && players.some(player => ["GK", "G"].includes(player.position)) ? "reconstructed" : "incomplete",
+        source: { url: sourceUrl, page: page.title, revision: String(revision.revid), license: LICENSE },
+        players: players.map(player => ({
+          id: item.club.id + "-" + normalize(player.name).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+          name: player.name,
+          position: player.position,
+          sourceUrl,
+          sourcePage: page.title,
+          sourceRevision: String(revision.revid),
+          license: LICENSE
+        }))
+      });
+    } catch (error) {
+      errors.push({ club: item.club.name, reason: String(error), page: item.title });
+    }
+  }
+  if (index + 20 < matches.length) await new Promise(resolve => setTimeout(resolve, 500));
 }
 
-const state = setup(["wiki-squad-import"]);
-const club = state.leagues.flatMap(league => league.table.map(team => ({ ...team, league: league.name })))
-  .find(team => team.name === "Galatasaray");
-if (!club) throw new Error("Galatasaray not found in game league data.");
-
-const pageTitle = PAGE_TITLES[club.name];
-const page = await fetchPage(pageTitle);
-const players = parseFirstTeam(page.wikitext);
-const sourceUrl = "https://en.wikipedia.org/w/index.php?title=" + encodeURIComponent(page.title) + "&oldid=" + page.revision;
-const imported = {
-  id: club.id,
-  name: club.name,
-  league: club.league,
+const report = {
+  mode: process.argv.includes("--write") ? "write" : "dry-run",
   season: SEASON,
-  completeness: players.length >= 11 && players.some(player => player.position === "GK") ? "reconstructed" : "incomplete",
-  source: { url: sourceUrl, page: page.title, revision: page.revision, license: LICENSE },
-  players: players.map(player => ({
-    ...player,
-    id: club.id + "-" + player.id,
-    sourceUrl,
-    sourcePage: page.title,
-    sourceRevision: page.revision,
-    license: LICENSE
-  }))
+  gameClubs: gameClubs.length,
+  seasonPagesFound: pageTitles.length,
+  pageMatches: matches.length,
+  clubsImported: imported.length,
+  playerRowsImported: imported.reduce((sum, club) => sum + club.players.length, 0),
+  reconstructedClubs: imported.filter(club => club.completeness === "reconstructed").length,
+  incompleteClubs: imported.filter(club => club.completeness === "incomplete").length,
+  missingClubs,
+  errors,
+  clubs: imported.map(club => ({ name: club.name, league: club.league, page: club.source.page, players: club.players.length, completeness: club.completeness }))
 };
 
-const output = {
-  schemaVersion: 1,
-  season: SEASON,
-  status: "partial_import",
-  sourcePolicy: "Free public sources only; Wikipedia-derived squad text is CC BY-SA 4.0.",
-  sources: ["wikipedia-squad-pages"],
-  clubs: [imported],
-  notes: [
-    "Wikipedia-derived rows are attributed by page and revision; changes and name normalisation must be disclosed.",
-    "Imported squads are reconstructed, not source-attested; do not label them complete.",
-    "Every player row preserves its own source URL, page, revision and licence."
-  ]
-};
-
-const path = resolve(root, "data/squads.json");
 if (process.argv.includes("--write")) {
+  const path = resolve(root, "data/squads.json");
   const existing = JSON.parse(await readFile(path, "utf8"));
-  const clubs = existing.clubs.filter(item => item.id !== imported.id || item.season !== SEASON);
-  clubs.push(imported);
-  output.clubs = clubs;
+  const map = new Map(existing.clubs.map(club => [club.id + ":" + club.season, club]));
+  for (const club of imported) map.set(club.id + ":" + club.season, club);
+  const output = {
+    schemaVersion: 1,
+    season: SEASON,
+    status: "partial_import",
+    sourcePolicy: "Free public sources only. Wikipedia-derived squad text is CC BY-SA 4.0 and must retain attribution and ShareAlike terms.",
+    sources: ["wikipedia-squad-pages"],
+    clubs: [...map.values()],
+    notes: [
+      "Wikipedia contributors are credited through each source page and revision URL.",
+      "Squads are reconstructed from cited first-team tables, not independently attested as complete.",
+      "Every player row preserves its own source URL, page, revision and CC BY-SA 4.0 licence.",
+      "Changes are limited to table parsing and name normalisation; no club membership is guessed from country-only datasets."
+    ]
+  };
   await writeFile(path, JSON.stringify(output, null, 2) + "\n");
 }
 
-console.log(JSON.stringify({
-  mode: process.argv.includes("--write") ? "write" : "dry-run",
-  club: imported.name,
-  league: imported.league,
-  sourcePage: page.title,
-  sourceRevision: page.revision,
-  playerCount: players.length,
-  goalkeeperCount: players.filter(player => player.position === "GK").length,
-  completeness: imported.completeness,
-  players: imported.players
-}, null, 2));
+console.log(JSON.stringify(report, null, 2));
