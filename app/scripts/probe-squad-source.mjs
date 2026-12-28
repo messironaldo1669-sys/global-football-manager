@@ -41,6 +41,16 @@ const endpoints = [
     kind: "wikipedia"
   },
   {
+    label: "Wikipedia 2026/27 Arsenal season page",
+    url: "https://en.wikipedia.org/w/api.php?action=query&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&titles=2026%E2%80%9327%20Arsenal%20F.C.%20season&format=json&formatversion=2",
+    kind: "wikipedia"
+  },
+  {
+    label: "Wikipedia 2026/27 Manchester City season page",
+    url: "https://en.wikipedia.org/w/api.php?action=query&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&titles=2026%E2%80%9327%20Manchester%20City%20F.C.%20season&format=json&formatversion=2",
+    kind: "wikipedia"
+  },
+  {
     label: "Wikipedia 2026/27 season page index",
     url: `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(seasonSearchQuery)}&srnamespace=0&srlimit=500&format=json`,
     kind: "wikipediaSearch"
