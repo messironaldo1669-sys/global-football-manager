@@ -22,7 +22,7 @@ If we import squad rows, we must:
 4. Apply the same or a compatible ShareAlike licence to any adapted squad database we publicly redistribute, where required by CC BY-SA 4.0.
 5. Check the source coverage report and never label a club's squad complete when the source marks it incomplete.
 6. Only mark a club-season as `attested` if the source's own coverage says it is attested; the source documents the minimum invariant as 11 players including a goalkeeper.
-7. Keep the season and the exact source page/revision with the imported rows.
+7. Keep the season and the exact source page/revision with the imported rows. Each player row must also store its source URL and licence; the import validator rejects missing provenance or undocumented licences.
 
 This source is free to access, but it is **not** a no-conditions public-domain dataset. The ShareAlike obligation must be respected.
 
