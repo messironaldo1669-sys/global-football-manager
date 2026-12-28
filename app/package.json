@@ -11,7 +11,8 @@
     "check:europe": "node scripts/check-europe.mjs",
     "check:youth": "node scripts/check-youth.mjs",
     "check:squads": "node scripts/check-squad-data.mjs",
-    "check:game-data": "node scripts/check-game-data.mjs"
+    "check:game-data": "node scripts/check-game-data.mjs",
+    "audit:club-membership": "node scripts/audit-club-membership.mjs"
   },
   "devDependencies": {
     "@cloudflare/vitest-pool-workers": "0.20.1",
