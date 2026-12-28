@@ -4,3 +4,4 @@ Age extraction run: 2026-12-29.
 Import refresh: 2026-12-29T00:15Z.
 Squad statistics parser run: 2026-12-29.
 Parser fallback refresh 2026-12-29.
+Fix wikitext regex and import broader squad tables.
