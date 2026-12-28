@@ -8,3 +8,4 @@ Fix wikitext regex and import broader squad tables.
 Corrected parser regex refresh.
 Page-level squad table fallback run.
 Merge all page squad tables refresh.
+Retry import after main branch advanced.
