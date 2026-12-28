@@ -3,14 +3,15 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "bun run check:logic && bun run check:europe && bun run check:youth && bun run check:squads && tsc --noEmit && bun run scripts/build.mjs",
+    "build": "bun run check:logic && bun run check:europe && bun run check:youth && bun run check:squads && bun run check:game-data && tsc --noEmit && bun run scripts/build.mjs",
     "dev": "wrangler dev",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "check:logic": "bun run scripts/check-logic.mjs",
     "check:europe": "node scripts/check-europe.mjs",
     "check:youth": "node scripts/check-youth.mjs",
-    "check:squads": "node scripts/check-squad-data.mjs"
+    "check:squads": "node scripts/check-squad-data.mjs",
+    "check:game-data": "node scripts/check-game-data.mjs"
   },
   "devDependencies": {
     "@cloudflare/vitest-pool-workers": "0.20.1",
