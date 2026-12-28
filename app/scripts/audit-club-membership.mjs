@@ -15,7 +15,25 @@ const SOURCES = {
 };
 
 const SOURCE_ALIASES = {
-  "atletico madrid": "club atletico de madrid",
+  "atletico madrid": "atletico",
+  "club atletico de madrid": "atletico",
+  "basaksehir": "istanbul basaksehir",
+  "rizespor": "caykur rizespor",
+  "konyaspor": "konyaspor",
+  "aytemiz alanyaspor": "alanyaspor",
+  "wolverhampton": "wolverhampton wanderers",
+  "nec": "nec nijmegen",
+  "az": "az alkmaar",
+  "hearts": "heart of midlothian",
+  "heart of midlothian fc": "heart of midlothian",
+  "st johnstone": "saint johnstone",
+  "saint johnstone fc": "saint johnstone",
+  "union sg": "royale union saint gilloise",
+  "sint truiden": "stvv",
+  "standard liege": "standard de liege",
+  "sporting charleroi": "charleroi",
+  "atletico madrid": "atletico",
+
   "celta vigo": "rc celta de vigo",
   "deportivo de la coruna": "rc deportivo la coruna",
   "racing santander": "real racing club de santander",
@@ -70,6 +88,7 @@ const SOURCE_ALIASES = {
 const normalize = (value) => value
   .normalize("NFKD")
   .replace(/[\u0300-\u036f]/g, "")
+  .replace(/ı/g, "i")
   .toLowerCase()
   .replace(/[^a-z0-9]+/g, " ")
   .trim()
@@ -112,7 +131,14 @@ function teamsFromJson(dataset) {
 }
 
 function canonicalName(value) {
-  const key = normalize(value);
+  let key = normalize(value);
+  const prefixes = /^(?:afc|fc|ssc|as|ac|rcd|rc|cd|ca|ud|us|acf|rsc|krc|kvc|kv|sv|sc|tsg|vfb|kaa|1 fc|1 fsv|royal) /;
+  const suffixes = / (?:fc|cf|afc|calcio|football club|club|de futbol|futbol|1901|1907|1909|1913|65|rotterdam|tilburg|leeuwarden|de madrid)$/;
+  let previous;
+  do {
+    previous = key;
+    key = key.replace(prefixes, "").replace(suffixes, "");
+  } while (key !== previous);
   return SOURCE_ALIASES[key] ?? key;
 }
 
