@@ -163,7 +163,7 @@ const summary = [
     `- Source clubs absent from game: ${row.sourceTeamsMissingFromGame.join(", ") || "none"}`,
     ""
   ])
-].join("\\n") + "\\n";
+].join("\n") + "\n";
 
 if (process.env.GITHUB_STEP_SUMMARY) {
   await appendFile(process.env.GITHUB_STEP_SUMMARY, summary);
