@@ -373,6 +373,10 @@ for (let index = 0; index < matches.length; index += 20) {
   if (index + 20 < matches.length) await new Promise(resolve => setTimeout(resolve, 1600));
 }
 
+const completeImportedIds = new Set(imported
+  .filter(club => club.completeness === "reconstructed")
+  .map(club => club.id));
+const fallbackTargets = gameClubs.filter(club => !completeImportedIds.has(club.id));
 const fallbackMatches = [];
 const matchedFallbackIds = new Set();
 for (let index = 0; index < fallbackTargets.length; index += 10) {
