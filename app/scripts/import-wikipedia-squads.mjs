@@ -291,9 +291,9 @@ function parseSquad(wikitext) {
   const tablePattern = /\{\|[\s\S]*?\n\|\}/g;
   const sectionTables = section ? [...section.matchAll(tablePattern)].map(match => match[0]) : [];
   const pageTables = [...wikitext.matchAll(tablePattern)].map(match => match[0]);
-  const tables = [...new Set([...sectionTables, ...pageTables])];
+  const tables = sectionTables.length ? sectionTables : pageTables;
   if (!tables.length) return [];
-  const players = parseTemplateSquad(wikitext);
+  const players = parseTemplateSquad(section || wikitext);
   for (const cells of tables.flatMap(tableRows)) {
     if (cells.length < 3) continue;
     const positionIndex = cells.findIndex(cell => parsePosition(cell));
@@ -377,7 +377,7 @@ for (const language of matchLanguages) {
           name: item.club.name,
           league: item.club.league,
           season: SEASON,
-          completeness: players.length >= 11 && players.some(player => ["GK", "G"].includes(player.position)) ? "reconstructed" : "incomplete",
+          completeness: players.length >= 11 && players.length <= 50 && players.some(player => ["GK", "G"].includes(player.position)) ? "reconstructed" : "incomplete",
           source: { url: sourceUrl, page: page.title, revision: String(revision.revid), license: LICENSE, language, type: "season-page" },
           players: players.map(player => ({
             id: item.club.id + "-" + normalize(player.name).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
