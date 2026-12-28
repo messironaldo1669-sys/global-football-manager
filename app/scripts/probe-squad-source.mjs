@@ -38,6 +38,11 @@ const endpoints = [
     label: "Wikipedia 2026/27 Galatasaray season page",
     url: "https://en.wikipedia.org/w/api.php?action=query&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&titles=2026%E2%80%9327%20Galatasaray%20S.K.%20season&format=json&formatversion=2",
     kind: "wikipedia"
+  },
+  {
+    label: "Wikipedia 2026/27 season page index",
+    url: "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=%222026%E2%80%9327%22%20season&srnamespace=0&srlimit=500&format=json",
+    kind: "wikipediaSearch"
   }
 ];
 
@@ -64,6 +69,9 @@ for (const endpoint of endpoints) {
           result.schemaVersion = data.schema_version ?? data.schemaVersion ?? null;
           result.fileCount = Array.isArray(data.files) ? data.files.length : Object.keys(data.files ?? {}).length;
           result.manifestKeys = Object.keys(data);
+        } else if (endpoint.kind === "wikipediaSearch") {
+          result.totalHits = data.query?.searchinfo?.totalhits ?? null;
+          result.titles = (data.query?.search ?? []).slice(0, 100).map(page => page.title);
         } else if (endpoint.kind === "wikipedia") {
           const page = data.query?.pages?.[0];
           const revision = page?.revisions?.[0];
