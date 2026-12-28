@@ -133,6 +133,7 @@ async function findSeasonPages() {
     });
     titles.push(...(data.query?.search ?? []).map(page => page.title));
     if ((data.query?.search ?? []).length < 500) break;
+    await new Promise(resolve => setTimeout(resolve, 1200));
   }
   return [...new Set(titles)].filter(title =>
     /^2026[–-]27\s+.+\s+season$/i.test(title) && !excludedPage(title)
@@ -161,7 +162,6 @@ function parsePlayerName(cell) {
     .replace(/<[^>]+>/g, "")
     .replace(/\{\{[^{}]*\}\}/g, "")
     .replace(/'''?/g, "")
-    .replace(/\s*\([^)]*\)\s*$/, "")
     .trim();
 }
 
@@ -182,6 +182,8 @@ function parseSquad(wikitext) {
   const headings = [
     /^={2,3}\s*First[- ]team squad\s*={2,3}\s*$/im,
     /^={2,3}\s*First[- ]team\s*={2,3}\s*$/im,
+    /^={2,3}\s*Current squad\s*={2,3}\s*$/im,
+    /^={2,3}\s*Current team\s*={2,3}\s*$/im,
     /^={2}\s*Squad\s*={2}\s*$/im,
     /^={2}\s*Players\s*={2}\s*$/im,
     /^={3}\s*Squad\s*={3}\s*$/im
@@ -202,9 +204,9 @@ function parseSquad(wikitext) {
   const players = [];
   for (const cells of tableRows(tableMatch[0])) {
     if (cells.length < 3) continue;
-    const positionIndex = cells.findIndex((cell, index) => index > 1 && parsePosition(cell));
+    const positionIndex = cells.findIndex(cell => parsePosition(cell));
     if (positionIndex < 0) continue;
-    const nameIndex = cells.findIndex((cell, index) => index > 0 && index < positionIndex && cell.includes("[[") && !/flagicon/i.test(cell));
+    const nameIndex = cells.findIndex((cell, index) => index !== positionIndex && cell.includes("[[") && !/flagicon/i.test(cell));
     if (nameIndex < 0) continue;
     const name = parsePlayerName(cells[nameIndex]);
     const position = parsePosition(cells[positionIndex]);
@@ -298,7 +300,7 @@ for (let index = 0; index < matches.length; index += 20) {
       errors.push({ club: item.club.name, reason: String(error), page: item.title });
     }
   }
-  if (index + 20 < matches.length) await new Promise(resolve => setTimeout(resolve, 500));
+  if (index + 20 < matches.length) await new Promise(resolve => setTimeout(resolve, 1600));
 }
 
 const report = {
