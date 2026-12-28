@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "policy": {
+    "paidApis": false,
+    "scrapingRestrictedSites": false,
+    "inventedPlayerAffiliations": false,
+    "requireProvenanceForImportedRows": true
+  },
+  "sources": [
+    {
+      "id": "openfootball-clubs",
+      "name": "OpenFootball Clubs",
+      "url": "https://github.com/openfootball/clubs",
+      "license": "CC0-1.0",
+      "status": "approved",
+      "intendedUse": [
+        "club names",
+        "stadiums"
+      ],
+      "attribution": "OpenFootball Clubs (CC0-1.0)",
+      "limitations": [
+        "Does not provide current player rosters or official crest permissions."
+      ]
+    },
+    {
+      "id": "openfootball-leagues",
+      "name": "OpenFootball Leagues & Cups",
+      "url": "https://github.com/openfootball/leagues",
+      "license": "CC0-1.0",
+      "status": "approved",
+      "intendedUse": [
+        "competition names",
+        "domestic cups",
+        "international cups"
+      ],
+      "attribution": "OpenFootball Leagues & Cups (CC0-1.0)",
+      "limitations": [
+        "Coverage and season freshness vary by competition."
+      ]
+    },
+    {
+      "id": "openfootball-europe",
+      "name": "OpenFootball Europe",
+      "url": "https://github.com/openfootball/europe",
+      "license": "CC0-1.0",
+      "status": "approved",
+      "intendedUse": [
+        "European league fixtures",
+        "results"
+      ],
+      "attribution": "OpenFootball Europe (CC0-1.0)",
+      "limitations": [
+        "Fixture data is not a current club-roster source."
+      ]
+    },
+    {
+      "id": "openfootball-players",
+      "name": "OpenFootball Players",
+      "url": "https://github.com/openfootball/players",
+      "license": "CC0-1.0",
+      "status": "approved",
+      "intendedUse": [
+        "player names",
+        "positions",
+        "birth details",
+        "height where present"
+      ],
+      "attribution": "OpenFootball Players (CC0-1.0)",
+      "limitations": [
+        "Players are grouped by country, not current club; do not infer club affiliation from this dataset."
+      ]
+    },
+    {
+      "id": "openfootballbase-squads",
+      "name": "OpenFootballBase-Data",
+      "url": "https://github.com/florentfougeres/OpenFootballBase-Data",
+      "license": "CC-BY-SA-4.0 for Wikipedia-derived squad content; Wikidata-derived fields CC0",
+      "status": "conditional",
+      "intendedUse": [
+        "club-season squad membership",
+        "shirt number",
+        "position",
+        "player identity"
+      ],
+      "attribution": "Squads: Wikipedia contributors (CC BY-SA 4.0) via OpenFootballBase; player identity fields from Wikidata (CC0). Preserve each row's source page and revision, identify modifications, and apply the required ShareAlike terms to any adapted squad database that is publicly redistributed.",
+      "limitations": [
+        "Not public domain. Must retain row-level provenance and satisfy CC BY-SA 4.0 attribution and ShareAlike requirements. Coverage page must be checked; incomplete squads must remain marked incomplete."
+      ]
+    }
+  ],
+  "excludedAssets": [
+    "Club crests and logos unless a separate asset-specific licence is verified.",
+    "Player photographs unless a separate asset-specific licence is verified.",
+    "Third-party ratings and market values unless their reuse licence is verified."
+  ],
+  "currentGameDataWarning": "The existing hard-coded squads, ratings and market values are legacy seed data. They have not yet been replaced by a verified import from these sources."
+}
