@@ -1,2 +1,3 @@
 Trigger the first sourced 2026/27 squad import.
 Parser update run: 2026-12-29.
+Age extraction run: 2026-12-29.
