@@ -105,20 +105,20 @@
     },
     {
       "id": "wikipedia-squad-pages",
-      "name": "English Wikipedia club-season and current-club squad pages",
+      "name": "Wikipedia club-season squad pages (English, Turkish, Spanish, German, Italian, French, Dutch and Portuguese)",
       "url": "https://en.wikipedia.org/wiki/",
       "license": "CC-BY-SA-4.0",
       "status": "approved_with_conditions",
       "intendedUse": [
         "2026/27 club-season first-team player names",
-        "current-club first-team player names when no season page is available",
         "positions",
+        "birth dates where available",
         "club-season squad reconstruction"
       ],
       "attribution": "Wikipedia contributors. Every imported player row stores the exact page revision URL, page title and revision ID. Parsing and name normalisation are modifications; redistributed adapted squad data must comply with CC BY-SA 4.0 ShareAlike.",
       "limitations": [
+        "Season-specific pages from the club's main Wikipedia language are preferred; English is used where that is the available season page.",
         "Only imported club pages represented in squads.json are in use.",
-        "Current-club-page fallback entries do not independently prove that every listed player was registered for the 2026/27 season; the game UI labels this source type explicitly.",
         "A reconstructed squad is not necessarily complete or independently attested.",
         "Player ratings, potential, wages and market values are game estimates.",
         "Ages are derived from sourced dates of birth where available; missing ages are estimates.",
