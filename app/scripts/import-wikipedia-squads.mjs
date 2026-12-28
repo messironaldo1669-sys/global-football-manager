@@ -194,15 +194,16 @@ function parseSquad(wikitext) {
     if (!match) continue;
     const level = match[0].match(/^=+/)[0].length;
     const rest = wikitext.slice(match.index + match[0].length);
-    const nextHeading = new RegExp("^={2," + level + "}[^\\n]*?={2," + level + "}\\s*$", "m").exec(rest);
+    const stopLevel = level === 3 ? 2 : level;
+    const nextHeading = new RegExp("^={" + stopLevel + "}[^\\n]*?={" + stopLevel + "}\\s*$", "m").exec(rest);
     section = nextHeading ? rest.slice(0, nextHeading.index) : rest;
     break;
   }
   if (!section) return [];
-  const tableMatch = section.match(/\{\|[\s\S]*?\n\|\}/);
-  if (!tableMatch) return [];
+  const tables = [...section.matchAll(/\{\|[\s\S]*?\n\|\}/g)].map(match => match[0]);
+  if (!tables.length) return [];
   const players = [];
-  for (const cells of tableRows(tableMatch[0])) {
+  for (const cells of tables.flatMap(tableRows)) {
     if (cells.length < 3) continue;
     const positionIndex = cells.findIndex(cell => parsePosition(cell));
     if (positionIndex < 0) continue;
