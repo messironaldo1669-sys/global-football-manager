@@ -7,8 +7,16 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SEASON = "2026/27";
 const SEASON_SEARCH = 'intitle:"2026–27" intitle:season';
 const LICENSE = "CC-BY-SA-4.0";
+const API_BY_LANG = Object.fromEntries(["en","tr","es","de","it","fr","nl","pt"].map(language =>
+  [language, `https://${language}.wikipedia.org/w/api.php`]
+));
+const PREFERRED_LANGUAGE = {
+  "Süper Lig":"tr","Premier League":"en","La Liga":"es","Bundesliga":"de",
+  "Serie A":"it","Ligue 1":"fr","Eredivisie":"nl","Primeira Liga":"pt",
+  "Belgian Pro League":"nl","Scottish Premiership":"en"
+};
 const STOPWORDS = new Set([
-  "2026", "27", "season", "fc", "f", "c", "afc", "ssc", "as", "ac", "rcd", "rc", "cd",
+  "2026", "2027", "27", "season", "saison", "temporada", "stagione", "seizoen", "sezonu", "sezon", "du", "del", "della", "fc", "f", "c", "afc", "ssc", "as", "ac", "rcd", "rc", "cd",
   "ca", "ud", "us", "acf", "rsc", "krc", "kvc", "kv", "sv", "sc", "tsg", "vfb",
   "kaa", "fsv", "1", "club", "calcio", "cfc", "bc", "osc", "srl", "football", "futbol",
   "balompie", "1901", "1907", "1909", "1913", "65", "rotterdam", "tilburg", "leeuwarden",
@@ -101,8 +109,8 @@ function excludedPage(title) {
   return /women|basketball|volleyball|handball|hockey|rugby|cricket|baseball|futsal|baloncesto|youth|academy|reserve|\bU(?:17|18|19|20|21|23)\b|\bB team\b/i.test(title);
 }
 
-async function apiJson(params) {
-  const url = new URL("https://en.wikipedia.org/w/api.php");
+async function apiJson(params, apiUrl = API_BY_LANG.en) {
+  const url = new URL(apiUrl);
   url.search = new URLSearchParams({ maxlag: "5", ...params });
   let lastError;
   for (let attempt = 1; attempt <= 5; attempt++) {
@@ -129,25 +137,33 @@ async function apiJson(params) {
   throw lastError ?? new Error("Wikipedia API request failed");
 }
 
+function isSeasonTitle(title) {
+  return /2026\s*[–—-]\s*(?:2027|27)\b|2026\s*\/\s*(?:2027|27)\b/i.test(title);
+}
+
 async function findSeasonPages() {
-  const titles = [];
-  for (const offset of [0, 500]) {
-    const data = await apiJson({
-      action: "query",
-      list: "search",
-      srsearch: SEASON_SEARCH,
-      srnamespace: "0",
-      srlimit: "500",
-      sroffset: String(offset),
-      format: "json"
-    });
-    titles.push(...(data.query?.search ?? []).map(page => page.title));
-    if ((data.query?.search ?? []).length < 500) break;
-    await new Promise(resolve => setTimeout(resolve, 1200));
+  const pages = [];
+  for (const language of Object.keys(API_BY_LANG)) {
+    const query = language === "en" ? SEASON_SEARCH : 'intitle:"2026"';
+    for (const offset of [0, 500]) {
+      const data = await apiJson({
+        action: "query",
+        list: "search",
+        srsearch: query,
+        srnamespace: "0",
+        srlimit: "500",
+        sroffset: String(offset),
+        format: "json"
+      }, API_BY_LANG[language]);
+      for (const page of data.query?.search ?? []) {
+        if (isSeasonTitle(page.title) && !excludedPage(page.title)) pages.push({ title: page.title, language });
+      }
+      if ((data.query?.search ?? []).length < 500) break;
+      await new Promise(resolve => setTimeout(resolve, 2500));
+    }
+    await new Promise(resolve => setTimeout(resolve, 2500));
   }
-  return [...new Set(titles)].filter(title =>
-    /^2026[–-]27\s+.+\s+season$/i.test(title) && !excludedPage(title)
-  );
+  return [...new Map(pages.map(page => [page.language + ":" + page.title, page])).values()];
 }
 
 function parsePosition(cell) {
@@ -304,80 +320,83 @@ const gameClubs = state.leagues.flatMap(league =>
 );
 const pageTitles = await findSeasonPages();
 const pageByKey = new Map();
-for (const title of pageTitles) {
-  const base = title.replace(/^2026[–-]27\s+/i, "").replace(/\s+season$/i, "");
-  const key = canonicalName(base);
+for (const page of pageTitles) {
+  const key = canonicalName(page.title);
   if (!key) continue;
   const list = pageByKey.get(key) ?? [];
-  list.push(title);
+  list.push(page);
   pageByKey.set(key, list);
 }
-
 const matches = [];
 const missingClubs = [];
 for (const club of gameClubs) {
   const key = canonicalName(club.name);
   const candidates = pageByKey.get(key) ?? [];
-  if (candidates.length === 1) matches.push({ club, title: candidates[0] });
-  else if (candidates.length > 1) {
-    const exact = candidates.find(title => canonicalName(title.replace(/^2026[–-]27\s+/i, "").replace(/\s+season$/i, "")) === key);
-    if (exact) matches.push({ club, title: exact });
-    else missingClubs.push({ club: club.name, reason: "ambiguous_page", candidates });
+  if (candidates.length) {
+    const preferred = PREFERRED_LANGUAGE[club.league] ?? "en";
+    const selected = candidates.find(page => page.language === preferred)
+      ?? candidates.find(page => page.language === "en")
+      ?? candidates[0];
+    matches.push({ club, title: selected.title, language: selected.language });
   } else missingClubs.push({ club: club.name, reason: "no_season_page" });
 }
-
 const imported = [];
 const errors = [];
-for (let index = 0; index < matches.length; index += 20) {
-  const batch = matches.slice(index, index + 20);
-  const data = await apiJson({
-    action: "query",
-    prop: "revisions",
-    rvprop: "ids|content",
-    rvslots: "main",
-    titles: batch.map(item => item.title).join("|"),
-    format: "json",
-    formatversion: "2"
-  });
-  const pages = data.query?.pages ?? [];
-  for (const item of batch) {
-    const page = pages.find(entry => entry.title === item.title);
-    const revision = page?.revisions?.[0];
-    const wikitext = revision?.slots?.main?.content;
-    if (!wikitext || page.missing) {
-      errors.push({ club: item.club.name, reason: "page_content_missing", page: item.title });
-      continue;
-    }
-    try {
-      const players = parseSquad(wikitext);
-      if (!players.length) {
-        errors.push({ club: item.club.name, reason: "squad_table_not_parsed", page: item.title });
+const matchLanguages = [...new Set(matches.map(item => item.language))];
+for (const language of matchLanguages) {
+  const languageMatches = matches.filter(item => item.language === language);
+  for (let index = 0; index < languageMatches.length; index += 20) {
+    const batch = languageMatches.slice(index, index + 20);
+    const data = await apiJson({
+      action: "query",
+      prop: "revisions",
+      rvprop: "ids|content",
+      rvslots: "main",
+      titles: batch.map(item => item.title).join("|"),
+      format: "json",
+      formatversion: "2"
+    }, API_BY_LANG[language]);
+    const pages = data.query?.pages ?? [];
+    for (const item of batch) {
+      const page = pages.find(entry => entry.title === item.title);
+      const revision = page?.revisions?.[0];
+      const wikitext = revision?.slots?.main?.content;
+      if (!wikitext || page.missing) {
+        errors.push({ club: item.club.name, reason: "page_content_missing", page: item.title, language });
         continue;
       }
-      const sourceUrl = "https://en.wikipedia.org/w/index.php?title=" + encodeURIComponent(page.title) + "&oldid=" + revision.revid;
-      imported.push({
-        id: item.club.id,
-        name: item.club.name,
-        league: item.club.league,
-        season: SEASON,
-        completeness: players.length >= 11 && players.some(player => ["GK", "G"].includes(player.position)) ? "reconstructed" : "incomplete",
-        source: { url: sourceUrl, page: page.title, revision: String(revision.revid), license: LICENSE },
-        players: players.map(player => ({
-          id: item.club.id + "-" + normalize(player.name).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
-          name: player.name,
-          position: player.position,
-          ...(player.age ? { age: player.age } : {}),
-          sourceUrl,
-          sourcePage: page.title,
-          sourceRevision: String(revision.revid),
-          license: LICENSE
-        }))
-      });
-    } catch (error) {
-      errors.push({ club: item.club.name, reason: String(error), page: item.title });
+      try {
+        const players = parseSquad(wikitext);
+        if (!players.length) {
+          errors.push({ club: item.club.name, reason: "squad_table_not_parsed", page: item.title, language });
+          continue;
+        }
+        const sourceUrl = `https://${language}.wikipedia.org/w/index.php?title=` + encodeURIComponent(page.title) + "&oldid=" + revision.revid;
+        imported.push({
+          id: item.club.id,
+          name: item.club.name,
+          league: item.club.league,
+          season: SEASON,
+          completeness: players.length >= 11 && players.some(player => ["GK", "G"].includes(player.position)) ? "reconstructed" : "incomplete",
+          source: { url: sourceUrl, page: page.title, revision: String(revision.revid), license: LICENSE, language, type: "season-page" },
+          players: players.map(player => ({
+            id: item.club.id + "-" + normalize(player.name).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+            name: player.name,
+            position: player.position,
+            ...(player.age ? { age: player.age } : {}),
+            sourceUrl,
+            sourcePage: page.title,
+            sourceRevision: String(revision.revid),
+            sourceLanguage: language,
+            license: LICENSE
+          }))
+        });
+      } catch (error) {
+        errors.push({ club: item.club.name, reason: String(error), page: item.title, language });
+      }
     }
+    if (index + 20 < languageMatches.length) await new Promise(resolve => setTimeout(resolve, 2500));
   }
-  if (index + 20 < matches.length) await new Promise(resolve => setTimeout(resolve, 2500));
 }
 
 const completeImportedIds = new Set(imported
