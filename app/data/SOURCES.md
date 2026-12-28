@@ -46,7 +46,9 @@ Player ratings and market values are not supplied by the CC0 player list. Do not
 
 ## Current implementation status
 
-The current game still contains legacy hard-coded player lists and game ratings. They have **not yet** been replaced by a verified full-squad import. In the game UI, these legacy lists are now explicitly labelled `Kontrol bekliyor` (verification pending), and the squad screen warns that they are not verified current rosters. Clubs with no individual roster remain labelled `Simülasyon`. These labels describe data quality only; they do not certify a squad. The source registry in `sources.json` records the licence and intended use of each dataset; it is not proof that the import is already complete.
+The current game still contains legacy hard-coded player lists and game ratings. They have **not yet** been replaced by a verified full-squad import. The latest automated audit found 10 leagues and 180 clubs: 12 clubs have legacy player lists marked `unverified_legacy`, while 168 clubs are `simulation_only` and have no individual squad. No current roster is certified as complete. In the game UI, legacy lists are labelled `Kontrol bekliyor` (verification pending), and the squad screen warns that they are not verified current rosters. Clubs with no individual roster remain labelled `Simülasyon`. These labels describe data quality only; they do not certify a squad. The source registry in `sources.json` records the licence and intended use of each dataset; it is not proof that the import is already complete.
+
+A GitHub Actions workflow now runs the build checks and the game-specific room tests on pushes and pull requests. The latest run for the football-career test suite passed (build and 20 tests). This verifies the current code path, not the accuracy or completeness of player data.
 
 ## Source references
 
