@@ -22,7 +22,7 @@ export const meta: {
 };
 
 /** Build the initial state for these seated players (in join order). */
-export function setup(players: string[]): unknown;
+export function setup(players: string[], importedSquads?: unknown[]): unknown;
 
 /**
  * May `playerId` play `action` against `state`? Called BEFORE any mutation, and
@@ -40,7 +40,7 @@ export function validateAction(
  * Apply an already-validated action and return the NEW state. Treat `state` as
  * immutable — copy what you change.
  */
-export function applyAction(state: unknown, playerId: string, action: unknown): unknown;
+export function applyAction(state: unknown, playerId: string, action: unknown, importedSquads?: unknown[]): unknown;
 
 /** Has the game ended? Anything extra returned is echoed to clients as `result`. */
 export function isGameOver(
