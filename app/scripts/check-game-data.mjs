@@ -1,0 +1,80 @@
+import { setup } from "../src/logic.js";
+
+const state = setup(["game-data-audit"]);
+const errors = [];
+let clubs = 0;
+let legacySquads = 0;
+let simulationOnly = 0;
+let fixtures = 0;
+const globalIds = new Set();
+
+if (!Array.isArray(state.leagues) || state.leagues.length === 0) {
+  errors.push("No leagues are configured.");
+}
+
+for (const league of state.leagues ?? []) {
+  const table = league.table ?? [];
+  const ids = new Set(table.map((club) => club.id));
+  clubs += table.length;
+
+  if (table.length < 8) errors.push(`${league.name}: fewer than 8 clubs.`);
+  if (ids.size !== table.length) errors.push(`${league.name}: duplicate club IDs.`);
+
+  for (const club of table) {
+    if (globalIds.has(club.id)) errors.push(`Duplicate global club ID: ${club.id}`);
+    globalIds.add(club.id);
+
+    if (club.squadStatus === "unverified_legacy") {
+      legacySquads++;
+      if (club.hasDetailedSquad !== true) {
+        errors.push(`${league.name} / ${club.name}: legacy squad flag mismatch.`);
+      }
+    } else if (club.squadStatus === "simulation_only") {
+      simulationOnly++;
+      if (club.hasDetailedSquad !== false) {
+        errors.push(`${league.name} / ${club.name}: simulation-only flag mismatch.`);
+      }
+    } else {
+      errors.push(`${league.name} / ${club.name}: missing or unknown squad status.`);
+    }
+  }
+
+  const rounds = state.fixtures?.[league.name] ?? [];
+  const expectedRounds = table.length % 2 ? table.length * 2 : table.length * 2 - 2;
+  if (rounds.length !== expectedRounds) {
+    errors.push(`${league.name}: expected ${expectedRounds} rounds, found ${rounds.length}.`);
+  }
+
+  for (let roundIndex = 0; roundIndex < rounds.length; roundIndex++) {
+    const seen = new Set();
+    for (const fixture of rounds[roundIndex]) {
+      fixtures++;
+      if (!ids.has(fixture.home) || !ids.has(fixture.away) || fixture.home === fixture.away) {
+        errors.push(`${league.name}, round ${roundIndex + 1}: invalid fixture.`);
+      }
+      if (seen.has(fixture.home) || seen.has(fixture.away)) {
+        errors.push(`${league.name}, round ${roundIndex + 1}: a club plays more than once.`);
+      }
+      seen.add(fixture.home);
+      seen.add(fixture.away);
+    }
+  }
+
+  const expectedGames = table.length * (table.length - 1);
+  const actualGames = rounds.reduce((sum, round) => sum + round.length, 0);
+  if (actualGames !== expectedGames) {
+    errors.push(`${league.name}: expected ${expectedGames} fixtures, found ${actualGames}.`);
+  }
+}
+
+if (errors.length) {
+  console.error("Game data audit failed:");
+  for (const error of errors) console.error(`- ${error}`);
+  process.exit(1);
+}
+
+console.log(
+  `Game data audit passed: ${state.leagues.length} leagues, ${clubs} clubs, ` +
+  `${legacySquads} unverified legacy squads, ${simulationOnly} simulation-only clubs, ` +
+  `${fixtures} league fixtures. Squad counts are not a claim of roster completeness.`
+);
