@@ -154,7 +154,7 @@ export class Room extends DurableObject<Env> {
         seats: game.seats,
         you: playerId,
         connected,
-        view: game.state ? logic.viewFor(game.state, playerId) : null,
+        view: game.state ? logic.viewFor(game.state, playerId, squadData.clubs) : null,
         result: game.result,
         meta: META,
       },
@@ -270,7 +270,7 @@ export class Room extends DurableObject<Env> {
       if (!game.seats.includes(playerId)) return this.error(connId, "spectators cannot act");
       // logic.js is the authority on whether an action is legal, and it is
       // consulted BEFORE any state is written.
-      const verdict = logic.validateAction(game.state, playerId, msg.action);
+      const verdict = logic.validateAction(game.state, playerId, msg.action, squadData.clubs);
       if (!verdict.ok) return this.error(connId, verdict.error ?? "invalid action");
       game.state = logic.applyAction(game.state, playerId, msg.action, squadData.clubs);
       const end = logic.isGameOver(game.state);
