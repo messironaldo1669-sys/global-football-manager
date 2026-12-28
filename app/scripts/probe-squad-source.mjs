@@ -33,6 +33,11 @@ const endpoints = [
     label: "Wikidata Galatasaray player statements",
     url: `https://query.wikidata.org/sparql?query=${encodeURIComponent(playerLookupQuery)}&format=json`,
     kind: "wikidata"
+  },
+  {
+    label: "Wikipedia 2026/27 Galatasaray season page",
+    url: "https://en.wikipedia.org/w/api.php?action=query&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&titles=2026%E2%80%9327%20Galatasaray%20S.K.%20season&format=json&formatversion=2",
+    kind: "wikipedia"
   }
 ];
 
@@ -59,6 +64,13 @@ for (const endpoint of endpoints) {
           result.schemaVersion = data.schema_version ?? data.schemaVersion ?? null;
           result.fileCount = Array.isArray(data.files) ? data.files.length : Object.keys(data.files ?? {}).length;
           result.manifestKeys = Object.keys(data);
+        } else if (endpoint.kind === "wikipedia") {
+          const page = data.query?.pages?.[0];
+          const revision = page?.revisions?.[0];
+          result.pageId = page?.pageid ?? null;
+          result.pageTitle = page?.title ?? null;
+          result.revisionId = revision?.revid ?? null;
+          result.wikitextPreview = revision?.slots?.main?.content?.slice(0, 1800) ?? null;
         } else if (endpoint.kind === "wikidata") {
           result.bindingCount = data.results?.bindings?.length ?? 0;
           result.sample = (data.results?.bindings ?? []).slice(0, 5);
