@@ -26,6 +26,14 @@ If we import squad rows, we must:
 
 This source is free to access, but it is **not** a no-conditions public-domain dataset. The ShareAlike obligation must be respected.
 
+## Official Turkish squad lists: verification only
+
+The Turkish Football Federation (TFF) published the 2026/27 professional clubs' official A-team registration lists on 16 September 2026, including Süper Lig clubs. The TFF page links to club-specific PDF lists. Its page states that all rights belong to TFF.
+
+We may consult this source to check whether a proposed Turkish club/player association is plausible, but **do not bulk-copy or redistribute its PDFs, lists, logos or page content** into the game. It is not an approved open licence source. Use a separately licensed source for any imported squad rows.
+
+Reference: [TFF — 2026/27 professional clubs' official A-team lists](https://www.tff.org/default.aspx?2707pg=48&ftxtID=51360&pageID=204).
+
 ## Fixtures and results
 
 [OpenFootball football.json](https://github.com/openfootball/football.json) is CC0 and provides public-domain fixture/result JSON for several leagues and seasons. It is a separate source from the squad database: it must never be used to infer current player-club membership. Check the requested season/league file exists and inspect its contents before importing it.
