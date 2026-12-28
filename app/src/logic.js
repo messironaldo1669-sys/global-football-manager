@@ -5,7 +5,7 @@ function importedSquadFor(clubId, importedSquads = []) {
 function squadMetadata(clubId, importedSquads = []) {
  const imported = importedSquadFor(clubId, importedSquads);
  return imported ? {
-  squadStatus: "reconstructed",
+  squadStatus: imported.completeness === "incomplete" ? "incomplete" : "reconstructed",
   squadSourcePage: imported.source.page,
   squadSourceRevision: imported.source.revision,
   squadSourceUrl: imported.source.url,
@@ -92,7 +92,7 @@ function estimatedClubValue(league,rating,id){return VERIFIED_CLUB_VALUES[id]??+
 function clone(x){return JSON.parse(JSON.stringify(x));}
 function squadFrom(c, importedSquads = []){
  const imported=importedSquadFor(c.id, importedSquads);
- if(imported){
+ if(imported && imported.completeness !== "incomplete"){
   const legacy=[...c.players,...(EXTRA_SQUAD[c.id]||[])];
   const legacyByName=new Map(legacy.map(player=>[player[0],player]));
   return imported.players.map((player,i)=>{
@@ -141,14 +141,21 @@ const CLUB_COUNTRIES={
  "Belgian Pro League":"Belgium","Scottish Premiership":"Scotland"
 };
 function selectableClubs(importedSquads = []){
- const extras=importedSquads.filter(entry=>!CLUBS.some(club=>club.id===entry.id)).map(entry=>{
+ const base=CLUBS.map(club=>{
+  const imported=importedSquadFor(club.id,importedSquads);
+  const metadata=imported && imported.completeness!=="incomplete"
+   ? squadMetadata(club.id,importedSquads)
+   : {squadStatus:"unverified_legacy"};
+  return {...club,...metadata};
+ });
+ const extras=importedSquads.filter(entry=>!CLUBS.some(club=>club.id===entry.id)&&entry.completeness!=="incomplete").map(entry=>{
   const team=(LEAGUE_TEAMS[entry.league]||[]).find(item=>item[0]===entry.name);
   const rating=team?.[1]??70;
   const leagueFactor=entry.league==="Premier League"?1.7:entry.league==="Süper Lig"?1.25:1;
   const budget=Math.max(5,Math.round((rating-55)*1.8*leagueFactor+8));
-  return {id:entry.id,name:entry.name,league:entry.league,country:CLUB_COUNTRIES[entry.league]??"",rating,budget,players:[]};
+  return {id:entry.id,name:entry.name,league:entry.league,country:CLUB_COUNTRIES[entry.league]??"",rating,budget,players:[],...squadMetadata(entry.id,importedSquads)};
  });
- return [...CLUBS,...extras].map(club=>({...club,...squadMetadata(club.id,importedSquads)}));
+ return [...base,...extras];
 }
 function buildLeague(league, importedSquads = []){
  const known=CLUBS.filter(c=>c.league===league).map(c=>({
