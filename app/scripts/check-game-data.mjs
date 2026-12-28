@@ -1,6 +1,7 @@
+import squadData from "../data/squads.json" with { type: "json" };
 import { setup } from "../src/logic.js";
 
-const state = setup(["game-data-audit"]);
+const state = setup(["game-data-audit"], squadData.clubs);
 const errors = [];
 let clubs = 0;
 let legacySquads = 0;
