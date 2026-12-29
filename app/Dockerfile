@@ -3,8 +3,8 @@ WORKDIR /app
 COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile
 COPY . .
-# Preserve maintained files: the legacy restore archive contains stale copies.
-RUN mkdir -p /tmp/current-source && cp /app/src/logic.js /tmp/current-source/logic.js && cp /app/data/squads.json /tmp/current-source/squads.json && cat /app/restore-payload/chunk-*.bin | tar -xz -C /app && cp /tmp/current-source/logic.js /app/src/logic.js && cp /tmp/current-source/squads.json /app/data/squads.json && rm -rf /tmp/current-source /app/restore-payload
+# Restore legacy assets without overwriting the maintained match engine and squads.
+RUN cat restore-payload/chunk-*.bin | tar -xz -C /app --exclude='src/logic.js' --exclude='data/squads.json' && rm -rf restore-payload
 RUN sed -i 's/tableHTML(m)/tableHTML(t)/' public/client.js
 RUN bun run build
 ENV NODE_ENV=production
