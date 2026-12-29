@@ -61,18 +61,17 @@ function stripTemplates(value) {
 
 function parsePlayerName(cell) {
   const cleaned = stripTemplates(cell)
-    .replace(/<ref[^>]*>[\\s\\S]*?<\\/ref>/gi, "")
+    .replace(/<ref[^>]*>[\s\S]*?<\/ref>/gi, "")
     .replace(/<[^>]+>/g, "")
     .replace(/'''?/g, "")
     .replace(/&nbsp;|&#160;/gi, " ")
     .replace(/&amp;/gi, "&");
-  const links = [...cleaned.matchAll(/\\[\\[([^\\]|]+)(?:\\|([^\\]]+))?\\]\\]/g)];
+  const links = [...cleaned.matchAll(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g)];
   const match = links.find(item => !/^(?:file|image|category):/i.test(item[1].trim()));
-  const value = match ? (match[2] ?? match[1]) : cleaned.replace(/\\[\\[|\\]\\]/g, " ");
-  return value.replace(/\\s*\\([^)]*(?:captain|vice-captain|loan)[^)]*\\)\\s*/gi, " ")
-    .replace(/\\s+/g, " ").trim();
+  const value = match ? (match[2] ?? match[1]) : cleaned.replace(/\[\[|\]\]/g, " ");
+  return value.replace(/\s*\([^)]*(?:captain|vice-captain|loan)[^)]*\)\s*/gi, " ")
+    .replace(/\s+/g, " ").trim();
 }
-
 function cleanTableCell(value) {
   return value.replace(/^[^|]*\|\s*(?=[^|])/,"").trim();
 }
