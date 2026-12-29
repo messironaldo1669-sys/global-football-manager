@@ -97,7 +97,12 @@ function squadFrom(c, importedSquads = []){
  if(imported && imported.completeness !== "incomplete"){
   const legacy=[...c.players,...(EXTRA_SQUAD[c.id]||[])];
   const legacyByName=new Map(legacy.map(player=>[player[0],player]));
-  return imported.players.map((player,i)=>{
+  const importedNames=new Set(imported.players.map(player=>player.name));
+  const canonicalFallback=c.players.filter(player=>!importedNames.has(player[0])).map((player,i)=>({
+   id:c.id+'-legacy-'+i,name:player[0],position:player[1],age:player[4],sourceUrl:null,sourcePage:'legacy game roster',sourceRevision:null,license:null
+  }));
+  const roster=[...imported.players,...canonicalFallback];
+  return roster.map((player,i)=>{
    const old=legacyByName.get(player.name);
    const rating=old?.[2]??Math.max(55,Math.min(91,Math.round(c.rating-(i<11?1:5)+((i*7)%5)-2)));
    const age=player.age??old?.[4]??PLAYER_AGES[player.name]??(i<11?26:22);
@@ -299,8 +304,12 @@ function matchReport({homeName,awayName,homeGoals,awayGoals,home,seed,squad,line
   const defensive=['GK','CB','LB','RB','LWB','RWB','DM'].includes(p.pos),keeper=p.pos==='GK';
   const cleanSheet=opponentGoals===0&&defensive?0.35:0,concededPenalty=defensive?Math.min(0.65,opponentGoals*0.13):0;
   const fitnessPenalty=Math.max(0,75-(p.fitness??100))*0.012,subImpact=isStarter?0:(roll()%7)/10-0.1;
-  const performance=(roll()%15)/10-0.3+(p.rating-75)*0.012+((p.form??70)-70)*0.008;
-  const rating=resultBase+performance+goals*0.85+assists*0.45+cleanSheet-concededPenalty-fitnessPenalty+subImpact-(card?0.35:0)-(red?1.1:0)-(injured?0.25:0)+(keeper&&opponentGoals===0?0.25:0);
+  const performance=(roll()%19)/10-0.9+(p.rating-75)*0.025+((p.form??70)-70)*0.012;
+  const attackingRole=['ST','CF','LW','RW','AM'].includes(p.pos);
+  const defensiveRole=['GK','CB','LB','RB','LWB','RWB','DM'].includes(p.pos);
+  const attackingImpact=attackingRole?(goals*1.05+assists*0.62):goals*0.82+assists*0.48;
+  const keeperImpact=keeper?Math.max(-1.1,0.35-opponentGoals*0.24):0;
+  const rating=resultBase+performance+attackingImpact+cleanSheet-concededPenalty-fitnessPenalty+subImpact-(card?0.35:0)-(red?1.1:0)-(injured?0.25:0)+keeperImpact+(defensiveRole&&opponentGoals===0?0.12:0);
   return {id:p.id,name:p.name,rating:+Math.max(4.5,Math.min(10,rating)).toFixed(1),goals,assists,started:isStarter};
  });
  return {week,homeName,awayName,homeGoals,awayGoals,home,stats:{possession:[possession,100-possession],shots:[homeShots,awayShots],shotsOnTarget:[homeSot,awaySot],corners:[homeCorners,awayCorners],fouls:[homeFouls,awayFouls],xg:[expectedGoals(homeShots,homeSot,homeGoals),expectedGoals(awayShots,awaySot,awayGoals)]},events,playerRatings};
@@ -317,12 +326,17 @@ function simulateWorldTransfers(state) {
  const roll=()=>{seed=(seed*48271)%2147483647;return seed%1000;};
  const count=2+(roll()%2);
  for(let i=0;i<count&&candidates.length;i++){
-  const eligible=teams.filter(team=>!((state.aiSquads||{})[team.id]||[]).length||((state.aiSquads||{})[team.id]||[]).length<3);
-  if(!eligible.length)break;
-  const team=eligible[roll()%eligible.length],budget=Math.max(12,team.rating*1.65);
-  const affordable=candidates.filter(player=>player.value<=budget);
-  if(!affordable.length)break;
-  const player=affordable[roll()%affordable.length],fee=+(player.value*(0.92+(roll()%16)/100)).toFixed(1);
+  const eligible=teams.filter(team=>(!((state.aiSquads||{})[team.id]||[]).length||((state.aiSquads||{})[team.id]||[]).length<3));
+  const pairs=eligible.flatMap(team=>{
+   const budget=Math.max(12,team.rating*1.65);
+   return candidates.filter(player=>player.value<=budget
+    &&(player.rating<85||team.rating>=78)
+    &&(player.rating<88||team.rating>=84)
+    &&(player.rating<90||team.rating>=87)
+   ).map(player=>({team,player}));
+  });
+  if(!pairs.length)break;
+  const pair=pairs[roll()%pairs.length],team=pair.team,player=pair.player,fee=+(player.value*(0.92+(roll()%16)/100)).toFixed(1);
   state.aiSquads=state.aiSquads||{};
   state.aiSquads[team.id]=[...(state.aiSquads[team.id]||[]),player.name].slice(-5);
   state.worldTransfers=state.worldTransfers||[];
@@ -336,8 +350,26 @@ function simulateWorldTransfers(state) {
  }
 }
 
+function teamsForTransferCheck(leagues,clubName){
+ return (leagues||[]).flatMap(league=>league.table||[]).find(team=>team.name===clubName)||null;
+}
 export function applyAction(s,id,a,importedSquads = []){
- const n=clone(s);if(n.club&&(n.gameDataVersion||0)<2){const currentClub=CLUBS.find(c=>c.id===n.club.id);if(currentClub){n.club={...n.club,rating:currentClub.rating};const freshLeagues=LEAGUES.map(name=>({name,table:buildLeague(name, importedSquads)}));n.leagues=n.leagues.map(old=>{const fresh=freshLeagues.find(l=>l.name===old.name);return fresh?{...old,table:old.table.map(row=>{const v=fresh.table.find(x=>x.id===row.id)||fresh.table.find(x=>x.name===row.name);return v?{...row,rating:v.rating,value:v.value,valueSource:v.valueSource,hasDetailedSquad:v.hasDetailedSquad}:row;})}:old;});const baseSquad=squadFrom(currentClub);n.squad=n.squad.map(player=>{if(!player.id.startsWith(currentClub.id+'p'))return player;const fresh=baseSquad.find(x=>x.id===player.id);if(!fresh)return player;const development=(player.rating||fresh.rating)-(player.baseRating||player.rating||fresh.rating);return{...fresh,...player,name:fresh.name,pos:fresh.pos,baseRating:fresh.baseRating,baseValue:fresh.baseValue,baseAge:fresh.baseAge,rating:Math.max(40,Math.min(99,fresh.rating+development)),age:fresh.age,value:fresh.value};});n.europe=buildEuropeanState(n.club,n.leagues);n.market=marketFor(n.season,n.squad);n.gameDataVersion=2;n.message='2026/27 veri güncellemesi uygulandı: kadro, piyasa değerleri ve UEFA formatı yenilendi.';}}
+ const n=clone(s);
+ if(n.aiSquads&&n.worldTransfers){
+  const canonicalMarket=marketFor(n.season,[]);
+  const invalidTransfers=n.worldTransfers.filter(transfer=>{
+   const team=teamsForTransferCheck(n.leagues,transfer.club);
+   return team&&transfer.rating>=90&&team.rating<87;
+  });
+  for(const transfer of invalidTransfers){
+   n.aiSquads[Object.keys(n.aiSquads).find(teamId=>n.leagues.some(league=>league.table.some(team=>team.id===teamId&&team.name===transfer.club)))||'']=
+    (n.aiSquads[Object.keys(n.aiSquads).find(teamId=>n.leagues.some(league=>league.table.some(team=>team.id===teamId&&team.name===transfer.club)))||'']||[]).filter(name=>name!==transfer.player);
+   const restored=canonicalMarket.find(player=>player.name===transfer.player);
+   if(restored&&!n.market?.some(player=>player.name===restored.name))n.market=[...(n.market||[]),{...restored,id:'restored_'+restored.name.toLowerCase().replace(/[^a-z0-9]+/g,'_')}];
+  }
+  n.worldTransfers=n.worldTransfers.filter(transfer=>!invalidTransfers.includes(transfer));
+ }
+ if(n.club&&(n.gameDataVersion||0)<2){const currentClub=CLUBS.find(c=>c.id===n.club.id);if(currentClub){n.club={...n.club,rating:currentClub.rating};const freshLeagues=LEAGUES.map(name=>({name,table:buildLeague(name, importedSquads)}));n.leagues=n.leagues.map(old=>{const fresh=freshLeagues.find(l=>l.name===old.name);return fresh?{...old,table:old.table.map(row=>{const v=fresh.table.find(x=>x.id===row.id)||fresh.table.find(x=>x.name===row.name);return v?{...row,rating:v.rating,value:v.value,valueSource:v.valueSource,hasDetailedSquad:v.hasDetailedSquad}:row;})}:old;});const baseSquad=squadFrom(currentClub);n.squad=n.squad.map(player=>{if(!player.id.startsWith(currentClub.id+'p'))return player;const fresh=baseSquad.find(x=>x.id===player.id);if(!fresh)return player;const development=(player.rating||fresh.rating)-(player.baseRating||player.rating||fresh.rating);return{...fresh,...player,name:fresh.name,pos:fresh.pos,baseRating:fresh.baseRating,baseValue:fresh.baseValue,baseAge:fresh.baseAge,rating:Math.max(40,Math.min(99,fresh.rating+development)),age:fresh.age,value:fresh.value};});n.europe=buildEuropeanState(n.club,n.leagues);n.market=marketFor(n.season,n.squad);n.gameDataVersion=2;n.message='2026/27 veri güncellemesi uygulandı: kadro, piyasa değerleri ve UEFA formatı yenilendi.';}}
  if((n.gameDataVersion||0)<4){
   n.availableClubs=selectableClubs(importedSquads).map(({id,name,league,country,rating,budget,squadStatus})=>({id,name,league,country,rating,budget,squadStatus}));
   const currentClub=n.club?selectableClubs(importedSquads).find(club=>club.id===n.club.id):null;
@@ -464,6 +496,11 @@ export function applyAction(s,id,a,importedSquads = []){
   const performances=new Map(n.lastMatch.playerRatings.map(p=>[p.id,p]));
   n.squad=n.squad.map(p=>{const performance=performances.get(p.id);if(!performance)return p;const old=p.stats||{apps:0,goals:0,assists:0,avgRating:0},apps=old.apps+1;const morale=Math.max(10,Math.min(100,(p.morale??70)+(gf>ga?3:gf===ga?0:-3)+(performance.rating>=7.5?2:performance.rating<6.2?-2:0)));const form=Math.max(40,Math.min(99,Math.round((p.form??70)*0.65+performance.rating*10*0.35)));return {...p,morale,form,stats:{apps,goals:old.goals+performance.goals,assists:(old.assists||0)+(performance.assists||0),avgRating:+((old.avgRating*old.apps+performance.rating)/apps).toFixed(2)}};});
   n.history.unshift({week:n.week,opponent,score,home});n.history=n.history.slice(0,12);
+  const scorers=n.lastMatch.events.filter(event=>event.type==='goal'&&event.scorer).map(event=>event.scorer);
+  const headline=gf>ga? n.club.name+' galibiyet aldı':gf===ga?n.club.name+' berabere kaldı':n.club.name+' mağlup oldu';
+  const scorerText=scorers.length?' Gol atanlar: '+[...new Set(scorers)].join(', ')+'.':'';
+  pushNews(n,'MAÇ',headline,n.club.name+' '+score+' '+opponent+' maçını tamamladı.'+scorerText+' xG: '+n.lastMatch.stats.xg.join(' - ')+'.');
+
   n.results.push({season:n.season,week:n.week,opponent,score,home});n.results=n.results.slice(-80);
   matchRevenue=Math.max(0,+(0.65+gf*0.22+(gf>ga?0.45:0)).toFixed(2));n.budget+=matchRevenue;n.finance.matchRevenue+=matchRevenue;
   n.management=n.management||{stadiumLevel:1,capacity:25000,fanSatisfaction:70,boardConfidence:70,sponsor:null,sponsorIncome:0};n.management.fanSatisfaction=Math.max(10,Math.min(100,n.management.fanSatisfaction+(gf>ga?3:gf===ga?0:-3)));n.management.boardConfidence=Math.max(5,Math.min(100,n.management.boardConfidence+(gf>ga?2:gf===ga?0:-2)));
