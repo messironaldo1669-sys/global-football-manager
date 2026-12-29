@@ -1,5 +1,5 @@
 import squadData from "../data/squads.json" with { type: "json" };
-import { setup, validateAction, applyAction } from "../src/logic.js";
+import { setup, validateAction, applyAction, viewFor } from "../src/logic.js";
 
 const owner = "feature-smoke-test";
 const imported = squadData.clubs;
@@ -46,6 +46,9 @@ if (!salah) {
   salah.stats = { apps: 50, goals: 17, assists: 13, avgRating: 7.1 };
 }
 migrationState.gameDataVersion = 6;
+const initialView = viewFor(migrationState, owner, imported);
+const initiallyVisibleSalah = initialView.squad.find(player => player.name === "Mohamed Salah");
+if (initiallyVisibleSalah?.rating !== 90) throw new Error("Saved-career rating migration did not appear on initial load.");
 migrationState = applyAction(migrationState, owner, { type: "tab", tab: "home" }, imported);
 salah = migrationState.squad.find(player => player.name === "Mohamed Salah");
 if (salah?.rating !== 90 || salah?.baseRating !== 90) throw new Error("Saved-career Salah rating migration failed: " + JSON.stringify(salah));
