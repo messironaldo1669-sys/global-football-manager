@@ -1,11 +1,11 @@
 function parsePosition(cell) {
   const aliases = {
     GK: "GK", G: "GK", TW: "GK", TOR: "GK", POR: "GK", P: "GK", K: "GK",
-    CB: "DF", LB: "DF", RB: "DF", WB: "DF", LWB: "DF", RWB: "DF",
+    CB: "CB", LB: "LB", RB: "RB", WB: "WB", LWB: "LWB", RWB: "RWB",
     DF: "DF", D: "DF", DEF: "DF", ABW: "DF", DIF: "DF", V: "DF",
-    DM: "MF", CM: "MF", AM: "MF", LM: "MF", RM: "MF",
-    MF: "MF", M: "MF", MED: "MF", MC: "MF", MD: "MF", ME: "MF",
-    FW: "FW", F: "FW", A: "FW", ATT: "FW", DEL: "FW", ST: "FW", CF: "FW", S: "FW"
+    DM: "DM", CM: "CM", AM: "AM", LM: "LM", RM: "RM",
+    MF: "MF", M: "MF", MED: "MF", MC: "CM", MD: "DM", ME: "LM",
+    LW: "LW", RW: "RW", FW: "FW", F: "FW", A: "FW", ATT: "FW", DEL: "FW", ST: "ST", CF: "CF", S: "FW"
   };
   const codes = [...cell.matchAll(/\|([A-Z]{1,3})\]\]/g)].map(match => match[1]);
   const mapped = [...new Set(codes.map(code => aliases[code]).filter(Boolean))];
