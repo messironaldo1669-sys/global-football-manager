@@ -181,7 +181,7 @@ const nonPlayerNames = new Set([
   "troyes", "sheffield wednesday", "leicester city", "stockport county", "sutton united",
   "kidderminster harriers", "southampton", "luton town", "exeter city", "walsall",
   "manchester evening news", "georgia southern eagles", "cracovia", "larne",
-  "standard liege", "midtjylland", "vitoria", "gaziantep", "valencia"
+  "standard liege", "midtjylland", "vitoria", "gaziantep", "valencia", "end of loan", "end of contract", "heart of midlothian", "preston north end", "queen of the south"
 ]);
 const nonPlayerTokens = new Set([
   "club", "city", "united", "town", "county", "athletic", "sporting", "deportivo",
