@@ -443,7 +443,7 @@ async function importWikidataSquads() {
         if (!list.some(player => normalize(player.name) === normalize(name))) {
           const birth = row.birth?.value?.slice(0, 10);
           let age;
-          if (birth && /^\\d{4}-\\d{2}-\\d{2}$/.test(birth)) {
+          if (birth && /^\d{4}-\d{2}-\d{2}$/.test(birth)) {
             age = 2026 - Number(birth.slice(0, 4));
             if (birth.slice(5) > "12-29") age--;
             if (age < 15 || age > 50) age = undefined;
