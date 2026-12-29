@@ -332,7 +332,9 @@ const nonPlayerNames = new Set([
 const nonPlayerTokens = new Set([
   "club", "city", "united", "town", "county", "athletic", "sporting", "deportivo",
   "racing", "eagles", "news", "wanderers", "rovers", "albion", "hotspur", "stade",
-  "olympique", "first", "team", "fc", "cf", "afc"
+  "olympique", "first", "team", "fc", "cf", "afc", "league", "cup",
+  "stadium", "manager", "coach", "reserve", "reserves", "academy", "women",
+  "womens", "under", "u21", "u23", "u18"
 ]);
 const singleNamePlayers = new Set(["allan", "endrick", "neymar", "pele", "kaka", "hulk", "fred", "rodri", "nani", "ruan", "maestro"]);
 function isLikelyPlayerName(name) {
