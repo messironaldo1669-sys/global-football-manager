@@ -97,7 +97,6 @@ function squadFrom(c, importedSquads = []){
  if(imported && imported.completeness !== "incomplete"){
   const legacy=[...c.players,...(EXTRA_SQUAD[c.id]||[])];
   const legacyByName=new Map(legacy.map(player=>[player[0],player]));
-  const importedNames=new Set(imported.players.map(player=>player.name));
   const roster=imported.players;
   return roster.map((player,i)=>{
    const old=legacyByName.get(player.name);
