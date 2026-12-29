@@ -51,6 +51,22 @@ const linkedTable = `== Squad ==
 const linked = parseSquad(linkedTable, likely);
 assert.equal(linked.length, 2);
 assert.equal(linked[0].name, "Uğurcan Çakır");
+const nestedTemplateTable = `== Squad ==
+{| class="wikitable"
+|-
+! No. !! Pos. !! Player
+|-
+| 4 || GK || {{flagicon|Brazil}} [[Alisson]] (vice-captain)
+|-
+| 4 || DF || {{small|captain}} [[Virgil van Dijk]]
+|-
+|}
+`;
+const nested = parseSquad(nestedTemplateTable, likely);
+assert.equal(nested.length, 2, "nested templates and captain labels must not corrupt player names");
+assert.equal(nested[0].name, "Alisson");
+assert.equal(nested[1].name, "Virgil van Dijk");
+
 
 const template = `== First-team squad ==
 {{football squad player|pos=GK|name=[[Keeper Example]]|nat=Country}}
