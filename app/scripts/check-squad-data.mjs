@@ -12,7 +12,7 @@ const allowedSourceTypes = new Set(["season-page", "current-club-page-fallback"]
 const knownClubNames = new Set(setup(["squad-data-audit"]).leagues.flatMap(league => league.table.map(club => normalize(club.name))));
 const knownNonPlayerNames = new Set(["first team", "burnley", "swansea city", "benfica", "monaco", "girona", "napoli", "bayern munich", "real madrid", "crystal palace", "liverpool", "arsenal", "chelsea", "manchester city", "manchester united", "inter milan", "everton", "tottenham hotspur", "nottingham forest", "fenerbahce", "marseille", "lille", "palmeiras", "al qadsiah", "troyes", "sheffield wednesday", "leicester city", "stockport county", "sutton united", "kidderminster harriers", "southampton", "luton town", "exeter city", "walsall", "manchester evening news", "georgia southern eagles", "cracovia", "larne", "standard liege", "midtjylland", "vitoria", "gaziantep", "valencia"]);
 const nonPlayerTokens = new Set(["club", "city", "united", "town", "county", "athletic", "sporting", "deportivo", "racing", "eagles", "news", "wanderers", "rovers", "albion", "hotspur", "stade", "olympique", "first", "team", "fc", "cf", "afc", "league", "cup", "stadium", "arena", "manager", "coach", "reserve", "reserves", "academy", "women", "womens", "under", "u21", "u23", "u18"]);
-const singleNamePlayers = new Set(["allan", "endrick", "neymar", "pele", "kaka", "hulk", "fred", "rodri", "nani"]);
+const singleNamePlayers = new Set(["allan", "endrick", "neymar", "pele", "kaka", "hulk", "fred", "rodri", "nani", "ruan", "maestro"]);
 function normalize(value) {
   return value.normalize("NFKD").replace(/\p{M}/gu, "").replace(/ı/g, "i").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
 }
