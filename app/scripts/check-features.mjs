@@ -55,4 +55,28 @@ if (salah?.rating !== 90 || salah?.baseRating !== 90) throw new Error("Saved-car
 if (salah.stats.apps !== 50 || salah.stats.goals !== 17 || salah.stats.assists !== 13) throw new Error("Rating migration damaged player statistics.");
 const marketSalah = migrationState.market.find(player => player.name === "Mohamed Salah");
 if (marketSalah) throw new Error("A player already at Liverpool should not remain in the transfer market.");
+// Version-7 saved careers must receive the newer club tables and squad source data
+// on first load, while keeping the played league record and player statistics.
+let currentVersionState = setup([owner], imported);
+const currentLiverpool = currentVersionState.availableClubs.find(item => item.id === "liv");
+currentVersionState = applyAction(currentVersionState, owner, { type: "choose", club: currentLiverpool.id }, imported);
+currentVersionState.gameDataVersion = 7;
+const staleChelsea = currentVersionState.leagues.find(league => league.name === "Premier League").table.find(team => team.name === "Chelsea");
+staleChelsea.rating = 1;
+staleChelsea.p = 12;
+staleChelsea.w = 8;
+const staleSalah = currentVersionState.squad.find(player => player.name === "Mohamed Salah");
+staleSalah.rating = 76;
+staleSalah.baseRating = 76;
+staleSalah.stats = { apps: 55, goals: 21, assists: 15, avgRating: 7.4 };
+const upgradedView = viewFor(currentVersionState, owner, imported);
+const upgradedChelsea = upgradedView.leagues.find(league => league.name === "Premier League").table.find(team => team.name === "Chelsea");
+if (upgradedChelsea.rating === 1 || upgradedChelsea.p !== 12 || upgradedChelsea.w !== 8) {
+  throw new Error("Version-8 migration failed to refresh club strength while preserving league results.");
+}
+const upgradedSalah = upgradedView.squad.find(player => player.name === "Mohamed Salah");
+if (upgradedSalah?.rating !== 90 || upgradedSalah.stats.apps !== 55 || upgradedSalah.stats.goals !== 21) {
+  throw new Error("Version-8 migration failed to refresh squad ratings or preserve career statistics.");
+}
+if (upgradedView.gameDataVersion !== 8) throw new Error("Saved career was not marked as version 8.");
 console.log("Feature smoke test OK: press, interview, AI transfers, news, match report/events and week progression.");
