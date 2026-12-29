@@ -1,16 +1,26 @@
 function parsePosition(cell) {
-  const codes = [...cell.matchAll(/\|([A-Z]{1,3})\]\]/g)].map(match => match[1]);
-  const allowed = new Set(["GK", "G", "CB", "LB", "RB", "WB", "LWB", "RWB", "DM", "CM", "AM", "LM", "RM", "LW", "RW", "CF", "ST", "DF", "MF", "FW"]);
-  const found = [...new Set(codes.filter(code => allowed.has(code)))];
-  if (found.length) return found.join("/");
-  const plain = cell.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, "$2").toLowerCase();
-  const plainCodes = plain.toUpperCase().match(/\b(GK|G|CB|LB|RB|WB|LWB|RWB|DM|CM|AM|LM|RM|LW|RW|CF|ST|DF|MF|FW)\b/g) ?? [];
-  if (plainCodes.length) return [...new Set(plainCodes)].join("/");
-  if (plain.includes("goalkeeper")) return "GK";
-  if (plain.includes("defender")) return "DF";
-  if (plain.includes("midfielder")) return "MF";
-  if (plain.includes("forward") || plain.includes("striker")) return "FW";
-  return "";
+  const aliases = {
+    GK: "GK", G: "GK", TW: "GK", TOR: "GK", POR: "GK", P: "GK", K: "GK",
+    CB: "DF", LB: "DF", RB: "DF", WB: "DF", LWB: "DF", RWB: "DF",
+    DF: "DF", D: "DF", DEF: "DF", ABW: "DF", DIF: "DF", V: "DF",
+    DM: "MF", CM: "MF", AM: "MF", LM: "MF", RM: "MF",
+    MF: "MF", M: "MF", MED: "MF", MC: "MF", MD: "MF", ME: "MF",
+    FW: "FW", F: "FW", A: "FW", ATT: "FW", DEL: "FW", ST: "FW", CF: "FW", S: "FW"
+  };
+  const codes = [...cell.matchAll(/\\|([A-Z]{1,3})\\]\\]/g)].map(match => match[1]);
+  const mapped = [...new Set(codes.map(code => aliases[code]).filter(Boolean))];
+  if (mapped.length) return mapped.join("/");
+  const plain = cell.replace(/\\[\\[([^\\]|]+)(?:\\|([^\\]]+))?\\]\\]/g, "$2").toLowerCase()
+    .normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "");
+  const tokens = plain.toUpperCase().match(/\\b(GK|G|TW|TOR|POR|P|K|CB|LB|RB|WB|LWB|RWB|DF|D|DEF|ABW|DIF|V|DM|CM|AM|LM|RM|MF|M|MED|MC|MD|ME|FW|F|A|ATT|DEL|ST|CF|S)\\b/g) ?? [];
+  const mappedTokens = [...new Set(tokens.map(code => aliases[code]).filter(Boolean))];
+  if (mappedTokens.length) return mappedTokens.join("/");
+  const categories = [];
+  if (/goalkeeper|goal keeper|keeper|torwart|torh[uü]ter|portero|portiere|gardien|doelman|goleiro|kaleci/.test(plain)) categories.push("GK");
+  if (/defender|defence|defense|abwehr|verteidiger|defensa|difensore|d[eé]fenseur|verdediger|defensor|defans/.test(plain)) categories.push("DF");
+  if (/midfielder|midfield|mittelfeld|centrocampista|centrocampo|milieu|middenvelder|meio.?campista|orta saha/.test(plain)) categories.push("MF");
+  if (/forward|striker|st[uü]rmer|delantero|attaccante|attaquant|aanvaller|atacante|forvet/.test(plain)) categories.push("FW");
+  return [...new Set(categories)].join("/");
 }
 
 function parseAge(cells) {
@@ -190,7 +200,7 @@ function parseSquad(wikitext, isLikelyPlayerName = () => true) {
   const pageTables = [...wikitext.matchAll(tablePattern)].map(match => match[0]);
   const tables = sectionTables.length ? sectionTables : pageTables;
   const players = parseTemplateSquad(section || wikitext);
-  const nameHeaders = /^(?:player|name|footballer|squad member|spieler|joueur|jugador|giocatore|jogador|spelare|spelers|naam)$/i;
+  const nameHeaders = /^(?:player|name|footballer|squad member|spieler|joueur|nom|jugador|nombre|giocatore|jogador|nome|spelare|spelers|naam|oyuncu)$/i;
   const positionHeaders = /^(?:pos\.?|position|positions|posicion|posición|positione|posizione|posizione di gioco)$/i;
   for (const { cells, headers } of tables.flatMap(tableRows)) {
     if (cells.length < 2) continue;
