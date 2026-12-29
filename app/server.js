@@ -5,6 +5,8 @@ import { parseClientMessage } from "./src/protocol.ts";
 
 const PORT = Number(process.env.PORT || 3000);
 const APP_DIR = process.cwd();
+const SQUAD_DATA = JSON.parse(await readFile(join(APP_DIR, "data", "squads.json"), "utf8"));
+const IMPORTED_SQUADS = Array.isArray(SQUAD_DATA.clubs) ? SQUAD_DATA.clubs : [];
 const CLIENT_DIR = resolve(APP_DIR, "dist/client");
 const DATA_DIR = resolve(process.env.DATA_DIR || join(APP_DIR, ".data"));
 const ROOMS_DIR = join(DATA_DIR, "rooms");
@@ -61,7 +63,7 @@ function socketMap(name) {
 function send(ws, data) { if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(data)); }
 function stateMessage(game, playerId, connected) {
   return { type: "state", status: game.status, seats: game.seats, you: playerId, connected,
-    view: game.state ? logic.viewFor(game.state, playerId) : null, result: game.result, meta: META };
+    view: game.state ? logic.viewFor(game.state, playerId, IMPORTED_SQUADS) : null, result: game.result, meta: META };
 }
 function broadcast(name, game, conns) {
   const sockets = socketMap(name), connected = Object.keys(conns).length;
@@ -82,7 +84,7 @@ async function handleMessage(ws, raw) {
       conns[connId] = msg.playerId;
       if (!game.seats.includes(msg.playerId) && game.seats.length < META.maxPlayers) game.seats.push(msg.playerId);
       if (game.status === "waiting" && game.seats.length >= META.minPlayers) {
-        game.state = logic.setup(game.seats); game.status = "playing";
+        game.state = logic.setup(game.seats, IMPORTED_SQUADS); game.status = "playing";
       }
       await saveRoom(roomName, room); broadcast(roomName, game, conns); return;
     }
@@ -91,9 +93,9 @@ async function handleMessage(ws, raw) {
     if (msg.type === "action") {
       if (game.status !== "playing") { send(ws, { type: "error", error: "game is not in progress" }); return; }
       if (!game.seats.includes(playerId)) { send(ws, { type: "error", error: "spectators cannot act" }); return; }
-      const verdict = logic.validateAction(game.state, playerId, msg.action);
+      const verdict = logic.validateAction(game.state, playerId, msg.action, IMPORTED_SQUADS);
       if (!verdict.ok) { send(ws, { type: "error", error: verdict.error || "invalid action" }); return; }
-      game.state = logic.applyAction(game.state, playerId, msg.action);
+      game.state = logic.applyAction(game.state, playerId, msg.action, IMPORTED_SQUADS);
       const end = logic.isGameOver(game.state);
       if (end.over) { game.status = "over"; game.result = end; }
       await saveRoom(roomName, room); broadcast(roomName, game, conns); return;
