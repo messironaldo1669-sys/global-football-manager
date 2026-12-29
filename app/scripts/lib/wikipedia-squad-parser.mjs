@@ -91,28 +91,48 @@ function cleanTableCell(value) {
   return value.replace(/^[^|]*\|\s*(?=[^|])/,"").trim();
 }
 
+function splitTableCells(value) {
+  const cells = [];
+  let start = 0, templates = 0, links = 0;
+  for (let index = 0; index < value.length; index++) {
+    const pair = value.slice(index, index + 2);
+    if (pair === "{{") { templates++; index++; continue; }
+    if (pair === "}}" && templates > 0) { templates--; index++; continue; }
+    if (pair === "[[") { links++; index++; continue; }
+    if (pair === "]]" && links > 0) { links--; index++; continue; }
+    if (value[index] === "|" && templates === 0 && links === 0) {
+      cells.push(value.slice(start, index).trim());
+      if (value[index + 1] === "|") index++;
+      start = index + 1;
+    }
+  }
+  cells.push(value.slice(start).trim());
+  return cells.filter(Boolean);
+}
+
 function tableRows(table) {
-  const chunks = table.split(/\n\|-[^\n]*\n/);
-  const headers = [];
+  const normalized = table.replace(/\s*\|-\s*/g, "\n|-\n");
+  const chunks = normalized.split(/\n\|-[^\n]*\n/);
   const rows = [];
+  let headers = [];
   for (const chunk of chunks) {
     const cells = [];
-    for (const line of chunk.split(/\r?\n/)) {
+    for (const rawLine of chunk.split(/\r?\n/)) {
+      const line = rawLine.trim();
       if (line.startsWith("!")) {
         const header = line.slice(1).trim();
-        headers.push(...header.split(/\s*!!\s*/).map(cleanTableCell));
+        headers = splitTableCells(header.replace(/\s*!!\s*/g, "|")).map(cleanTableCell);
         continue;
       }
       if (!line.startsWith("|")) continue;
       const content = line.slice(1).trim();
       if (!content || content === "}") continue;
-      cells.push(...content.split(/\s*\|\|\s*/).map(cleanTableCell));
+      cells.push(...splitTableCells(content).map(cleanTableCell));
     }
     if (cells.length) rows.push({ cells, headers: [...headers] });
   }
   return rows;
 }
-
 function parseTemplateSquad(wikitext) {
   const players = [];
   const templateNames = new Set(["football squad player", "football squad player2", "fb squad player", "squad player"]);
