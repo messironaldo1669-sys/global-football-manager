@@ -4,6 +4,7 @@ COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile
 COPY . .
 RUN cat restore-payload/chunk-*.bin | tar -xz -C /app && rm -rf restore-payload
+RUN sed -i 's/tableHTML(m)/tableHTML(t)/' public/client.js
 RUN bun run build
 ENV NODE_ENV=production
 ENV DATA_DIR=/data
