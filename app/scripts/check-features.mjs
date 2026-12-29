@@ -26,4 +26,30 @@ if (!state.lastMatch || !Array.isArray(state.lastMatch.events) || state.lastMatc
 if (!Array.isArray(state.worldTransfers) || state.worldTransfers.length === 0) throw new Error("AI transfer window did not create any transfer.");
 if (!state.news.some(item => item.category === "TRANSFER")) throw new Error("AI transfer did not create a news item.");
 if (state.week !== 2) throw new Error("Advancing the match did not move the season forward.");
+
+// Saved-career migration: an old 76 GEN Salah must become the canonical 90 GEN,
+// without resetting his appearance statistics.
+let migrationState = setup([owner], imported);
+const liverpool = migrationState.availableClubs.find(item => item.id === "liv");
+if (!liverpool) throw new Error("Liverpool is not selectable for the rating migration test.");
+const chooseVerdict = validateAction(migrationState, owner, { type: "choose", club: liverpool.id }, imported);
+if (!chooseVerdict.ok) throw new Error("Liverpool career setup failed.");
+migrationState = applyAction(migrationState, owner, { type: "choose", club: liverpool.id }, imported);
+let salah = migrationState.squad.find(player => player.name === "Mohamed Salah");
+if (!salah) {
+  salah = { id: "legacy-salah", name: "Mohamed Salah", pos: "RW", rating: 76, baseRating: 76, age: 34, value: 3.3, stats: { apps: 50, goals: 17, assists: 13, avgRating: 7.1 } };
+  migrationState.squad.push(salah);
+} else {
+  salah.rating = 76;
+  salah.baseRating = 76;
+  salah.value = 3.3;
+  salah.stats = { apps: 50, goals: 17, assists: 13, avgRating: 7.1 };
+}
+migrationState.gameDataVersion = 6;
+migrationState = applyAction(migrationState, owner, { type: "tab", tab: "home" }, imported);
+salah = migrationState.squad.find(player => player.name === "Mohamed Salah");
+if (salah?.rating !== 90 || salah?.baseRating !== 90) throw new Error("Saved-career Salah rating migration failed: " + JSON.stringify(salah));
+if (salah.stats.apps !== 50 || salah.stats.goals !== 17 || salah.stats.assists !== 13) throw new Error("Rating migration damaged player statistics.");
+const marketSalah = migrationState.market.find(player => player.name === "Mohamed Salah");
+if (marketSalah) throw new Error("A player already at Liverpool should not remain in the transfer market.");
 console.log("Feature smoke test OK: press, interview, AI transfers, news, match report/events and week progression.");
