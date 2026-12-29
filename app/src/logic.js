@@ -133,7 +133,7 @@ function defaultLineup(squad){
  }
  return selected.slice(0,11);
 }
-function marketFor(season,squad=[]){const signed=new Set(squad.map(p=>p.name));return MARKET.map((p,i)=>{const age=p[4]??PLAYER_AGES[p[0]]??(24+(i%10)),rating=Math.max(55,p[2]-(age>31?Math.floor((age-31)*0.8):0)),value=PLAYER_MARKET_VALUES[p[0]]??Math.max(0.5,+(p[3]*(age>30?Math.max(0.55,1-(age-30)*0.025):age<22?1.08:1)).toFixed(1));return{id:'m'+season+'_'+i,name:p[0],pos:p[1],rating,baseRating:rating,baseValue:value,baseAge:age,age,value,potential:Math.min(95,rating+(age<23?8:3)),wage:+(rating*0.014).toFixed(2)};}).filter(p=>!signed.has(p.name));}
+function marketFor(season,squad=[]){const signed=new Set(squad.map(p=>p.name));return MARKET.map((p,i)=>{const age=p[4]??PLAYER_AGES[p[0]]??(24+(i%10)),rating=p[2],value=PLAYER_MARKET_VALUES[p[0]]??Math.max(0.5,+(p[3]*(age>30?Math.max(0.55,1-(age-30)*0.025):age<22?1.08:1)).toFixed(1));return{id:'m'+season+'_'+i,name:p[0],pos:p[1],rating,baseRating:rating,baseValue:value,baseAge:age,age,value,potential:Math.min(95,rating+(age<23?8:3)),wage:+(rating*0.014).toFixed(2)};}).filter(p=>!signed.has(p.name));}
 const YOUTH_NAMES=['Emirhan Demir','Arda Yalçın','Mert Efe Kaya','Deniz Aydın','Ege Can','Kerem Alp','Bora Şahin','Kaan Eren','Ali Rüzgar','Yiğit Arslan','Umut Kılıç','Baran Özdemir'];
 const YOUTH_POSITIONS=['GK','CB','RB','LB','DM','CM','AM','LW','RW','ST'];
 function academyFor(clubId,season,clubRating){const offset=(clubId.split('').reduce((v,c)=>v+c.charCodeAt(0),0)+season*3)%YOUTH_NAMES.length;return Array.from({length:3},(_,i)=>{const idx=(offset+i*3)%YOUTH_NAMES.length,rating=Math.max(42,Math.min(67,clubRating-23+i*2));return{id:'y'+season+'_'+i,name:YOUTH_NAMES[idx],pos:YOUTH_POSITIONS[(offset+i*3)%YOUTH_POSITIONS.length],age:16+(i%3),rating,potential:Math.min(91,rating+18+(i%2)*3),value:Math.max(0.4,+((rating*rating)/1800).toFixed(1)),wage:0.08,contractYears:3};});}
@@ -370,27 +370,24 @@ export function applyAction(s,id,a,importedSquads = []){
   }
   n.gameDataVersion=4;
  }
- if((n.gameDataVersion||0)<6){
+ if((n.gameDataVersion||0)<7){
   const club=n.club?selectableClubs(importedSquads).find(item=>item.id===n.club.id):null;
   const freshByName=new Map(club?squadFrom(club,importedSquads).map(player=>[player.name,player]):[]);
   const marketByName=new Map(MARKET.map(player=>[player[0],player]));
   n.squad=(n.squad||[]).map(player=>{
    const fresh=freshByName.get(player.name),market=marketByName.get(player.name);
-   // Canonical market ratings take priority over reconstructed squad estimates.
    const knownRating=market?.[2]??fresh?.baseRating;
    const knownValue=PLAYER_MARKET_VALUES[player.name]??market?.[3]??fresh?.baseValue;
    const knownAge=PLAYER_AGES[player.name]??fresh?.baseAge;
    if(knownRating===undefined&&knownValue===undefined&&knownAge===undefined)return player;
-   return {...player,
-    ...(knownRating!==undefined?{rating:knownRating,baseRating:knownRating}:{}),
-    ...(knownValue!==undefined?{value:knownValue,baseValue:knownValue}:{}),
-    ...(knownAge!==undefined?{age:knownAge,baseAge:knownAge}:{}),
-    ...(knownRating!==undefined?{potential:Math.max(knownRating,Math.min(95,knownRating+(knownAge!==undefined&&knownAge<23?8:3)))}:{})
-   };
+   const oldBase=Number(player.baseRating??player.rating??knownRating);
+   const development=Number.isFinite(oldBase)?Math.max(-4,Math.min(5,(player.rating??oldBase)-oldBase)):0;
+   const rating=knownRating===undefined?player.rating:Math.max(45,Math.min(99,knownRating+development));
+   return {...player,...(knownRating!==undefined?{rating,baseRating:knownRating}:{}),...(knownValue!==undefined?{value:knownValue,baseValue:knownValue}:{}),...(knownAge!==undefined?{age:knownAge,baseAge:knownAge}:{}),...(knownRating!==undefined?{potential:Math.max(rating,Math.min(95,knownRating+(knownAge!==undefined&&knownAge<23?8:3)))}:{})};
   });
   n.market=marketFor(n.season,n.squad);
-  n.gameDataVersion=6;
-  n.message='Kayıtlı kariyerin oyuncu verileri düzeltildi; maç geçmişi ve istatistiklerin korundu.';
+  n.gameDataVersion=7;
+  n.message='Oyuncu reytingleri ve piyasa değerleri güncellendi. Kariyer geçmişin ve istatistiklerin korundu.';
  }
  if(!n.training)n.training='Dengeli';if(!n.pressing)n.pressing='Orta';if(!n.tempo)n.tempo='Normal';if(!n.width)n.width='Dengeli';if(!n.defensiveLine)n.defensiveLine='Normal';if(!n.finance)n.finance={matchRevenue:0,sponsorRevenue:0,wageExpense:0,transferSpend:0,transferIncome:0,investmentSpend:0,lastNet:0};if(!n.loanedOut)n.loanedOut=[];if(!n.news)n.news=[];if(!n.worldTransfers)n.worldTransfers=[];if(!n.aiSquads)n.aiSquads={};
  if(a.type==='choose'){
