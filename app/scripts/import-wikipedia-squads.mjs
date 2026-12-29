@@ -306,7 +306,7 @@ function parseSquad(wikitext) {
     players.push({ name, position, age: parseAge(cells) });
   }
   const seen = new Set();
-  return players.filter(player => {
+  return players.filter(player => isLikelyPlayerName(player.name)).filter(player => {
     const key = normalize(player.name);
     if (seen.has(key)) return false;
     seen.add(key);
@@ -318,6 +318,31 @@ const state = setup(["wiki-squad-import"]);
 const gameClubs = state.leagues.flatMap(league =>
   league.table.map(team => ({ ...team, league: league.name }))
 );
+const knownClubNames = new Set(gameClubs.map(club => normalize(club.name)));
+const nonPlayerNames = new Set([
+  "first team", "burnley", "swansea city", "benfica", "monaco", "girona", "napoli",
+  "bayern munich", "real madrid", "crystal palace", "liverpool", "arsenal", "chelsea",
+  "manchester city", "manchester united", "inter milan", "everton", "tottenham hotspur",
+  "nottingham forest", "fenerbahce", "marseille", "lille", "palmeiras", "al qadsiah",
+  "troyes", "sheffield wednesday", "leicester city", "stockport county", "sutton united",
+  "kidderminster harriers", "southampton", "luton town", "exeter city", "walsall",
+  "manchester evening news", "georgia southern eagles", "cracovia", "larne",
+  "standard liege", "midtjylland", "vitoria", "gaziantep", "valencia"
+]);
+const nonPlayerTokens = new Set([
+  "club", "city", "united", "town", "county", "athletic", "sporting", "deportivo",
+  "racing", "eagles", "news", "wanderers", "rovers", "albion", "hotspur", "stade",
+  "olympique", "first", "team", "fc", "cf", "afc"
+]);
+const singleNamePlayers = new Set(["allan", "endrick", "neymar", "pele", "kaka", "hulk", "fred", "rodri", "nani"]);
+function isLikelyPlayerName(name) {
+  const key = normalize(name);
+  if (!key || knownClubNames.has(key) || nonPlayerNames.has(key)) return false;
+  const words = key.split(" ");
+  if (words.length === 1) return singleNamePlayers.has(key);
+  if (words.length > 4 || words.some(word => nonPlayerTokens.has(word))) return false;
+  return /^[a-z]+(?: [a-z]+){1,3}$/.test(key);
+}
 const pageTitles = await findSeasonPages();
 const pageByKey = new Map();
 for (const page of pageTitles) {
