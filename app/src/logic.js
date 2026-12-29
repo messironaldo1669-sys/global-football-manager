@@ -100,10 +100,11 @@ function squadFrom(c, importedSquads = []){
   const roster=imported.players;
   return roster.map((player,i)=>{
    const old=legacyByName.get(player.name);
-   const rating=old?.[2]??Math.max(55,Math.min(91,Math.round(c.rating-(i<11?1:5)+((i*7)%5)-2)));
+   const marketPlayer=MARKET.find(candidate=>candidate[0]===player.name);
+   const rating=marketPlayer?.[2]??old?.[2]??Math.max(55,Math.min(91,Math.round(c.rating-(i<11?1:5)+((i*7)%5)-2)));
    const age=player.age??old?.[4]??PLAYER_AGES[player.name]??(i<11?26:22);
    const ageFactor=age>30?0.62:age<22?1.18:1;
-   const value=PLAYER_MARKET_VALUES[player.name]??old?.[3]??Math.max(0.2,+((rating*rating/1100)*ageFactor).toFixed(1));
+   const value=PLAYER_MARKET_VALUES[player.name]??marketPlayer?.[3]??old?.[3]??Math.max(0.2,+((rating*rating/1100)*ageFactor).toFixed(1));
    return {
     id:player.id,name:player.name,pos:player.position,rating,baseRating:rating,
     baseValue:value,baseAge:age,fitness:100,form:70,morale:70,
