@@ -56,7 +56,7 @@ let currentVersionState = setup([owner], imported);
 const currentLiverpool = currentVersionState.availableClubs.find(item => item.id === "liv");
 currentVersionState = applyAction(currentVersionState, owner, { type: "choose", club: currentLiverpool.id }, imported);
 currentVersionState.squad = currentVersionState.squad.slice(0, 18); // Simulate the older saved roster.
-currentVersionState.gameDataVersion = 9;
+currentVersionState.gameDataVersion = 10;
 const staleChelsea = currentVersionState.leagues.find(league => league.name === "Premier League").table.find(team => team.name === "Chelsea");
 staleChelsea.rating = 1;
 staleChelsea.p = 12;
@@ -68,12 +68,12 @@ staleVanDijk.stats = { apps: 55, goals: 3, assists: 2, avgRating: 7.4 };
 const upgradedView = viewFor(currentVersionState, owner, imported);
 const upgradedChelsea = upgradedView.leagues.find(league => league.name === "Premier League").table.find(team => team.name === "Chelsea");
 if (upgradedChelsea.rating === 1 || upgradedChelsea.p !== 12 || upgradedChelsea.w !== 8) {
-  throw new Error("Version-10 migration failed to refresh club strength while preserving league results.");
+  throw new Error("Version-11 migration failed to refresh club strength while preserving league results.");
 }
 const upgradedVanDijk = upgradedView.squad.find(player => player.name === "Virgil van Dijk");
 if (upgradedVanDijk?.rating !== 90 || upgradedVanDijk.stats.apps !== 55 || upgradedVanDijk.stats.goals !== 3) {
-  throw new Error("Version-9 migration failed to refresh squad ratings or preserve career statistics.");
+  throw new Error("Version-11 migration failed to refresh squad ratings or preserve career statistics.");
 }
-if (upgradedView.gameDataVersion !== 10) throw new Error("Saved career was not marked as version 10.");
-if (upgradedView.squad.length !== 36) throw new Error("Version-10 migration did not restore Liverpool's current 36-player sourced squad: " + upgradedView.squad.length);
+if (upgradedView.gameDataVersion !== 11) throw new Error("Saved career was not marked as version 11.");
+if (upgradedView.squad.length !== 36) throw new Error("Version-11 migration did not restore Liverpool's current 36-player sourced squad: " + upgradedView.squad.length);
 console.log("Feature smoke test OK: press, interview, AI transfers, news, match report/events and week progression.");
