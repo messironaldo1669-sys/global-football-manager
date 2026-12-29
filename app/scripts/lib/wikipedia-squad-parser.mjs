@@ -7,12 +7,12 @@ function parsePosition(cell) {
     MF: "MF", M: "MF", MED: "MF", MC: "MF", MD: "MF", ME: "MF",
     FW: "FW", F: "FW", A: "FW", ATT: "FW", DEL: "FW", ST: "FW", CF: "FW", S: "FW"
   };
-  const codes = [...cell.matchAll(/\\|([A-Z]{1,3})\\]\\]/g)].map(match => match[1]);
+  const codes = [...cell.matchAll(/\|([A-Z]{1,3})\]\]/g)].map(match => match[1]);
   const mapped = [...new Set(codes.map(code => aliases[code]).filter(Boolean))];
   if (mapped.length) return mapped.join("/");
-  const plain = cell.replace(/\\[\\[([^\\]|]+)(?:\\|([^\\]]+))?\\]\\]/g, "$2").toLowerCase()
-    .normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "");
-  const tokens = plain.toUpperCase().match(/\\b(GK|G|TW|TOR|POR|P|K|CB|LB|RB|WB|LWB|RWB|DF|D|DEF|ABW|DIF|V|DM|CM|AM|LM|RM|MF|M|MED|MC|MD|ME|FW|F|A|ATT|DEL|ST|CF|S)\\b/g) ?? [];
+  const plain = cell.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, "$2").toLowerCase()
+    .normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
+  const tokens = plain.toUpperCase().match(/\b(GK|G|TW|TOR|POR|P|K|CB|LB|RB|WB|LWB|RWB|DF|D|DEF|ABW|DIF|V|DM|CM|AM|LM|RM|MF|M|MED|MC|MD|ME|FW|F|A|ATT|DEL|ST|CF|S)\b/g) ?? [];
   const mappedTokens = [...new Set(tokens.map(code => aliases[code]).filter(Boolean))];
   if (mappedTokens.length) return mappedTokens.join("/");
   const categories = [];
