@@ -98,10 +98,7 @@ function squadFrom(c, importedSquads = []){
   const legacy=[...c.players,...(EXTRA_SQUAD[c.id]||[])];
   const legacyByName=new Map(legacy.map(player=>[player[0],player]));
   const importedNames=new Set(imported.players.map(player=>player.name));
-  const canonicalFallback=c.players.filter(player=>!importedNames.has(player[0])).map((player,i)=>({
-   id:c.id+'-legacy-'+i,name:player[0],position:player[1],age:player[4],sourceUrl:null,sourcePage:'legacy game roster',sourceRevision:null,license:null
-  }));
-  const roster=[...imported.players,...canonicalFallback];
+  const roster=imported.players;
   return roster.map((player,i)=>{
    const old=legacyByName.get(player.name);
    const rating=old?.[2]??Math.max(55,Math.min(91,Math.round(c.rating-(i<11?1:5)+((i*7)%5)-2)));
