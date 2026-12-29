@@ -42,7 +42,10 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp app/data/squads.json /tmp/refreshed-squads.json
+          git fetch origin main
+          git reset --hard origin/main
+          cp /tmp/refreshed-squads.json app/data/squads.json
           git add app/data/squads.json
           git commit -m "Refresh sourced 2026/27 squad data"
-          git pull --rebase origin main
-          git push
+          git push origin main
