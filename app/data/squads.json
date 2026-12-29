@@ -808,7 +808,7 @@
         },
         {
           "id": "mc-allan",
-          "name": "Allan]]",
+          "name": "Allan",
           "position": "LW",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Manchester%20City%20F.C.%20season&oldid=1393776429",
           "sourcePage": "2026–27 Manchester City F.C. season",
@@ -897,16 +897,6 @@
           "id": "ars-william-saliba",
           "name": "William Saliba",
           "position": "CB",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Arsenal%20F.C.%20season&oldid=1393776071",
-          "sourcePage": "2026–27 Arsenal F.C. season",
-          "sourceRevision": "1393776071",
-          "sourceLanguage": "en",
-          "license": "CC-BY-SA-4.0"
-        },
-        {
-          "id": "ars-cristhian-mosquera",
-          "name": "Cristhian Mosquera",
-          "position": "CB/RB",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Arsenal%20F.C.%20season&oldid=1393776071",
           "sourcePage": "2026–27 Arsenal F.C. season",
           "sourceRevision": "1393776071",
@@ -1152,7 +1142,7 @@
       "players": [
         {
           "id": "liv-vice-captain",
-          "name": "vice-captain]])",
+          "name": "vice-captain )",
           "position": "GK",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Liverpool%20F.C.%20season&oldid=1393845126",
           "sourcePage": "2026–27 Liverpool F.C. season",
@@ -1272,7 +1262,7 @@
         },
         {
           "id": "liv-luke-chambers",
-          "name": "Luke Chambers]]",
+          "name": "Luke Chambers",
           "position": "CB",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Liverpool%20F.C.%20season&oldid=1393845126",
           "sourcePage": "2026–27 Liverpool F.C. season",
@@ -1332,7 +1322,7 @@
         },
         {
           "id": "liv-james-mcconnell",
-          "name": "James McConnell]]",
+          "name": "James McConnell",
           "position": "CM",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Liverpool%20F.C.%20season&oldid=1393845126",
           "sourcePage": "2026–27 Liverpool F.C. season",
@@ -1382,7 +1372,7 @@
         },
         {
           "id": "liv-victor-munoz",
-          "name": "Víctor Muñoz]]",
+          "name": "Víctor Muñoz",
           "position": "RW/CF",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Liverpool%20F.C.%20season&oldid=1393845126",
           "sourcePage": "2026–27 Liverpool F.C. season",
@@ -1499,7 +1489,7 @@
       "players": [
         {
           "id": "l1x3-nick-pope",
-          "name": "Nick Pope]]",
+          "name": "Nick Pope",
           "position": "GK",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Newcastle%20United%20F.C.%20season&oldid=1393695838",
           "sourcePage": "2026–27 Newcastle United F.C. season",
@@ -1529,7 +1519,7 @@
         },
         {
           "id": "l1x3-mark-gillespie",
-          "name": "Mark Gillespie]]",
+          "name": "Mark Gillespie",
           "position": "GK",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Newcastle%20United%20F.C.%20season&oldid=1393695838",
           "sourcePage": "2026–27 Newcastle United F.C. season",
@@ -1549,7 +1539,7 @@
         },
         {
           "id": "l1x3-lewis-hall",
-          "name": "Lewis Hall]]",
+          "name": "Lewis Hall",
           "position": "LWB/CM",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Newcastle%20United%20F.C.%20season&oldid=1393695838",
           "sourcePage": "2026–27 Newcastle United F.C. season",
@@ -1609,7 +1599,7 @@
         },
         {
           "id": "l1x3-nico-gonzalez",
-          "name": "Nico González]]",
+          "name": "Nico González",
           "position": "CM",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Newcastle%20United%20F.C.%20season&oldid=1393695838",
           "sourcePage": "2026–27 Newcastle United F.C. season",
@@ -1889,7 +1879,7 @@
         },
         {
           "id": "l1x3-alex-murphy",
-          "name": "Alex Murphy]]",
+          "name": "Alex Murphy",
           "position": "CB",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Newcastle%20United%20F.C.%20season&oldid=1393695838",
           "sourcePage": "2026–27 Newcastle United F.C. season",
@@ -1946,7 +1936,7 @@
         },
         {
           "id": "l1x4-james-wright",
-          "name": "James Wright]]",
+          "name": "James Wright",
           "position": "GK",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Aston%20Villa%20F.C.%20season&oldid=1393699886",
           "sourcePage": "2026–27 Aston Villa F.C. season",
@@ -2136,7 +2126,7 @@
         },
         {
           "id": "l1x4-joao-gomes",
-          "name": "João Gomes]]",
+          "name": "João Gomes",
           "position": "CM",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Aston%20Villa%20F.C.%20season&oldid=1393699886",
           "sourcePage": "2026–27 Aston Villa F.C. season",
@@ -2246,7 +2236,7 @@
         },
         {
           "id": "l1x4-andres-garcia",
-          "name": "Andrés García]]",
+          "name": "Andrés García",
           "position": "RB",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Aston%20Villa%20F.C.%20season&oldid=1393699886",
           "sourcePage": "2026–27 Aston Villa F.C. season",
@@ -2693,7 +2683,7 @@
         },
         {
           "id": "l1x6-matthew-cox",
-          "name": "Matthew Cox]]",
+          "name": "Matthew Cox",
           "position": "GK",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Brentford%20F.C.%20season&oldid=1393700063",
           "sourcePage": "2026–27 Brentford F.C. season",
@@ -2773,7 +2763,7 @@
         },
         {
           "id": "l1x6-kim-ji-soo",
-          "name": "Kim Ji-soo]]",
+          "name": "Kim Ji-soo",
           "position": "CB",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Brentford%20F.C.%20season&oldid=1393700063",
           "sourcePage": "2026–27 Brentford F.C. season",
@@ -2783,7 +2773,7 @@
         },
         {
           "id": "l1x6-benjamin-arthur",
-          "name": "Benjamin Arthur]]",
+          "name": "Benjamin Arthur",
           "position": "CB",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Brentford%20F.C.%20season&oldid=1393700063",
           "sourcePage": "2026–27 Brentford F.C. season",
@@ -2853,7 +2843,7 @@
         },
         {
           "id": "l1x6-fabio-carvalho",
-          "name": "Fábio Carvalho]]",
+          "name": "Fábio Carvalho",
           "position": "AM",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Brentford%20F.C.%20season&oldid=1393700063",
           "sourcePage": "2026–27 Brentford F.C. season",
@@ -3040,7 +3030,7 @@
         },
         {
           "id": "l1x8-tom-king",
-          "name": "Tom King]]",
+          "name": "Tom King",
           "position": "GK",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Everton%20F.C.%20season&oldid=1393610385",
           "sourcePage": "2026–27 Everton F.C. season",
@@ -3070,7 +3060,7 @@
         },
         {
           "id": "l1x8-michael-keane",
-          "name": "Michael Keane]]",
+          "name": "Michael Keane",
           "position": "CB",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Everton%20F.C.%20season&oldid=1393610385",
           "sourcePage": "2026–27 Everton F.C. season",
@@ -3080,7 +3070,7 @@
         },
         {
           "id": "l1x8-jake-o-brien",
-          "name": "Jake O'Brien]]",
+          "name": "Jake O'Brien",
           "position": "RB",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Everton%20F.C.%20season&oldid=1393610385",
           "sourcePage": "2026–27 Everton F.C. season",
@@ -3150,7 +3140,7 @@
         },
         {
           "id": "l1x8-james-garner",
-          "name": "James Garner]]",
+          "name": "James Garner",
           "position": "DM",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Everton%20F.C.%20season&oldid=1393610385",
           "sourcePage": "2026–27 Everton F.C. season",
@@ -3160,7 +3150,7 @@
         },
         {
           "id": "l1x8-harrison-armstrong",
-          "name": "Harrison Armstrong]]",
+          "name": "Harrison Armstrong",
           "position": "CM",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Everton%20F.C.%20season&oldid=1393610385",
           "sourcePage": "2026–27 Everton F.C. season",
@@ -3170,7 +3160,7 @@
         },
         {
           "id": "l1x8-thierno-barry",
-          "name": "Thierno Barry]]",
+          "name": "Thierno Barry",
           "position": "ST",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Everton%20F.C.%20season&oldid=1393610385",
           "sourcePage": "2026–27 Everton F.C. season",
@@ -3227,7 +3217,7 @@
       "players": [
         {
           "id": "l1x10-john-victor",
-          "name": "John Victor]]",
+          "name": "John Victor",
           "position": "GK",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Nottingham%20Forest%20F.C.%20season&oldid=1393696664",
           "sourcePage": "2026–27 Nottingham Forest F.C. season",
@@ -3297,7 +3287,7 @@
         },
         {
           "id": "l1x10-daniel-munoz",
-          "name": "Daniel Muñoz]]",
+          "name": "Daniel Muñoz",
           "position": "RWB",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Nottingham%20Forest%20F.C.%20season&oldid=1393696664",
           "sourcePage": "2026–27 Nottingham Forest F.C. season",
@@ -3337,7 +3327,7 @@
         },
         {
           "id": "l1x10-ibrahim-sangare",
-          "name": "Ibrahim Sangaré]]",
+          "name": "Ibrahim Sangaré",
           "position": "CM",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Nottingham%20Forest%20F.C.%20season&oldid=1393696664",
           "sourcePage": "2026–27 Nottingham Forest F.C. season",
@@ -3407,7 +3397,7 @@
         },
         {
           "id": "l1x10-chris-wood",
-          "name": "Chris Wood]]",
+          "name": "Chris Wood",
           "position": "CF",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Nottingham%20Forest%20F.C.%20season&oldid=1393696664",
           "sourcePage": "2026–27 Nottingham Forest F.C. season",
@@ -3417,7 +3407,7 @@
         },
         {
           "id": "l1x10-igor-jesus",
-          "name": "Igor Jesus]]",
+          "name": "Igor Jesus",
           "position": "CF",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Nottingham%20Forest%20F.C.%20season&oldid=1393696664",
           "sourcePage": "2026–27 Nottingham Forest F.C. season",
@@ -3544,7 +3534,7 @@
         },
         {
           "id": "l1x15-issa-diop",
-          "name": "Issa Diop]]",
+          "name": "Issa Diop",
           "position": "CB",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Ipswich%20Town%20F.C.%20season&oldid=1393588995",
           "sourcePage": "2026–27 Ipswich Town F.C. season",
@@ -3604,7 +3594,7 @@
         },
         {
           "id": "l1x15-jack-taylor",
-          "name": "Jack Taylor]]",
+          "name": "Jack Taylor",
           "position": "CM",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Ipswich%20Town%20F.C.%20season&oldid=1393588995",
           "sourcePage": "2026–27 Ipswich Town F.C. season",
@@ -3674,7 +3664,7 @@
         },
         {
           "id": "l1x15-julio-enciso",
-          "name": "Julio Enciso]]",
+          "name": "Julio Enciso",
           "position": "LW",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Ipswich%20Town%20F.C.%20season&oldid=1393588995",
           "sourcePage": "2026–27 Ipswich Town F.C. season",
@@ -3734,7 +3724,7 @@
         },
         {
           "id": "l1x15-jack-clarke",
-          "name": "Jack Clarke]]",
+          "name": "Jack Clarke",
           "position": "LW",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Ipswich%20Town%20F.C.%20season&oldid=1393588995",
           "sourcePage": "2026–27 Ipswich Town F.C. season",
@@ -3744,7 +3734,7 @@
         },
         {
           "id": "l1x15-ben-johnson",
-          "name": "Ben Johnson]]",
+          "name": "Ben Johnson",
           "position": "LB",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Ipswich%20Town%20F.C.%20season&oldid=1393588995",
           "sourcePage": "2026–27 Ipswich Town F.C. season",
@@ -3764,7 +3754,7 @@
         },
         {
           "id": "l1x15-cameron-humphreys",
-          "name": "Cameron Humphreys]]",
+          "name": "Cameron Humphreys",
           "position": "CM",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Ipswich%20Town%20F.C.%20season&oldid=1393588995",
           "sourcePage": "2026–27 Ipswich Town F.C. season",
@@ -4215,7 +4205,7 @@
         },
         {
           "id": "l4x5-diogo-leite",
-          "name": "Diogo Leite]]",
+          "name": "Diogo Leite",
           "position": "CB",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20SS%20Lazio%20season&oldid=1393024002",
           "sourcePage": "2026–27 SS Lazio season",
@@ -4225,7 +4215,7 @@
         },
         {
           "id": "l4x5-luca-pellegrini",
-          "name": "Luca Pellegrini]]",
+          "name": "Luca Pellegrini",
           "position": "LWB",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20SS%20Lazio%20season&oldid=1393024002",
           "sourcePage": "2026–27 SS Lazio season",
@@ -4395,7 +4385,7 @@
         },
         {
           "id": "l4x5-kenneth-taylor",
-          "name": "Kenneth Taylor]]",
+          "name": "Kenneth Taylor",
           "position": "CM",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20SS%20Lazio%20season&oldid=1393024002",
           "sourcePage": "2026–27 SS Lazio season",
@@ -4475,7 +4465,7 @@
         },
         {
           "id": "l4x5-federico-serra",
-          "name": "Federico Serra]]",
+          "name": "Federico Serra",
           "position": "LW",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20SS%20Lazio%20season&oldid=1393024002",
           "sourcePage": "2026–27 SS Lazio season",
@@ -4485,7 +4475,7 @@
         },
         {
           "id": "l4x5-albert-gu-mundsson",
-          "name": "Albert Guðmundsson]]",
+          "name": "Albert Guðmundsson",
           "position": "AM/LW",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20SS%20Lazio%20season&oldid=1393024002",
           "sourcePage": "2026–27 SS Lazio season",
@@ -4585,7 +4575,7 @@
         },
         {
           "id": "l4x7-emil-holm",
-          "name": "Emil Holm]]",
+          "name": "Emil Holm",
           "position": "RWB",
           "age": 26,
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Bologna%20FC%201909%20season&oldid=1392936320",
@@ -4662,7 +4652,7 @@
         },
         {
           "id": "l4x7-juan-miranda",
-          "name": "Juan Miranda]]",
+          "name": "Juan Miranda",
           "position": "LB",
           "age": 26,
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Bologna%20FC%201909%20season&oldid=1392936320",
@@ -5006,7 +4996,7 @@
         },
         {
           "id": "l4x8-luis-milla",
-          "name": "Luis Milla]]",
+          "name": "Luis Milla",
           "position": "DM/AM",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Como%201907%20season&oldid=1392972120",
           "sourcePage": "2026–27 Como 1907 season",
@@ -5106,7 +5096,7 @@
         },
         {
           "id": "l4x8-jesus-rodriguez",
-          "name": "Jesús Rodríguez]]",
+          "name": "Jesús Rodríguez",
           "position": "RW",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Como%201907%20season&oldid=1392972120",
           "sourcePage": "2026–27 Como 1907 season",
@@ -5363,7 +5353,7 @@
         },
         {
           "id": "l8x1-kevin-rodriguez",
-          "name": "Kevin Rodríguez]]",
+          "name": "Kevin Rodríguez",
           "position": "FW",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Royale%20Union%20Saint-Gilloise%20season&oldid=1391704598",
           "sourcePage": "2026–27 Royale Union Saint-Gilloise season",
@@ -5413,7 +5403,7 @@
         },
         {
           "id": "l8x1-mamadou-barry",
-          "name": "Mamadou Barry]]",
+          "name": "Mamadou Barry",
           "position": "DF",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Royale%20Union%20Saint-Gilloise%20season&oldid=1391704598",
           "sourcePage": "2026–27 Royale Union Saint-Gilloise season",
@@ -5500,7 +5490,7 @@
         },
         {
           "id": "l9x6-stephen-o-donnell",
-          "name": "Stephen O'Donnell]]",
+          "name": "Stephen O'Donnell",
           "position": "DF",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Motherwell%20F.C.%20season&oldid=1393518177",
           "sourcePage": "2026–27 Motherwell F.C. season",
@@ -5560,7 +5550,7 @@
         },
         {
           "id": "l9x6-dylan-williams",
-          "name": "Dylan Williams]]",
+          "name": "Dylan Williams",
           "position": "DF",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Motherwell%20F.C.%20season&oldid=1393518177",
           "sourcePage": "2026–27 Motherwell F.C. season",
@@ -5600,7 +5590,7 @@
         },
         {
           "id": "l9x6-tom-sparrow",
-          "name": "Tom Sparrow]]",
+          "name": "Tom Sparrow",
           "position": "MF",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Motherwell%20F.C.%20season&oldid=1393518177",
           "sourcePage": "2026–27 Motherwell F.C. season",
@@ -5700,7 +5690,7 @@
         },
         {
           "id": "l9x6-ibrahim-said",
-          "name": "Ibrahim Said]]",
+          "name": "Ibrahim Said",
           "position": "FW",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Motherwell%20F.C.%20season&oldid=1393518177",
           "sourcePage": "2026–27 Motherwell F.C. season",
@@ -5970,8 +5960,48 @@
       },
       "players": [
         {
-          "id": "l0x5-farul-constanta",
-          "name": "Farul Constanța",
+          "id": "l0x5-zakaria-ariss",
+          "name": "Zakaria Ariss",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20%C3%87aykur%20Rizespor%20season&oldid=1388524599",
+          "sourcePage": "2026–27 Çaykur Rizespor season",
+          "sourceRevision": "1388524599",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l0x5-siaka-bakayoko",
+          "name": "Siaka Bakayoko",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20%C3%87aykur%20Rizespor%20season&oldid=1388524599",
+          "sourcePage": "2026–27 Çaykur Rizespor season",
+          "sourceRevision": "1388524599",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l0x5-modibo-sagnan",
+          "name": "Modibo Sagnan",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20%C3%87aykur%20Rizespor%20season&oldid=1388524599",
+          "sourcePage": "2026–27 Çaykur Rizespor season",
+          "sourceRevision": "1388524599",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l0x5-umut-erdem",
+          "name": "Umut Erdem",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20%C3%87aykur%20Rizespor%20season&oldid=1388524599",
+          "sourcePage": "2026–27 Çaykur Rizespor season",
+          "sourceRevision": "1388524599",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l0x5-iustin-doicaru",
+          "name": "Iustin Doicaru",
           "position": "MF",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20%C3%87aykur%20Rizespor%20season&oldid=1388524599",
           "sourcePage": "2026–27 Çaykur Rizespor season",
@@ -6323,7 +6353,7 @@
       "name": "Chelsea",
       "league": "Premier League",
       "season": "2026/27",
-      "completeness": "reconstructed",
+      "completeness": "incomplete",
       "source": {
         "url": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
         "page": "2026–27 Chelsea F.C. season",
@@ -6334,21 +6364,9 @@
       },
       "players": [
         {
-          "id": "l1x0-emiliano-martinez",
-          "name": "Emiliano Martínez",
-          "position": "GK",
-          "age": 34,
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
-          "sourcePage": "2026–27 Chelsea F.C. season",
-          "sourceRevision": "1393867866",
-          "sourceLanguage": "en",
-          "license": "CC-BY-SA-4.0"
-        },
-        {
-          "id": "l1x0-chicago-fire",
-          "name": "Chicago Fire",
+          "id": "l1x0-filip-jorgensen",
+          "name": "Filip|Jörgensen}}",
           "position": "DF",
-          "age": 22,
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
           "sourcePage": "2026–27 Chelsea F.C. season",
           "sourceRevision": "1393867866",
@@ -6356,10 +6374,39 @@
           "license": "CC-BY-SA-4.0"
         },
         {
-          "id": "l1x0-jorrel-hato",
-          "name": "Jorrel Hato",
+          "id": "l1x0-robert-sanchez",
+          "name": "Robert|Sánchez}}",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-benoit-badiashile",
+          "name": "Benoît|Badiashile}}",
+          "position": "CB",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-axel-disasi",
+          "name": "Axel|Disasi}}",
+          "position": "CB",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-caleb-wiley",
+          "name": "Caleb|Wiley}}",
           "position": "LB",
-          "age": 20,
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
           "sourcePage": "2026–27 Chelsea F.C. season",
           "sourceRevision": "1393867866",
@@ -6367,40 +6414,8 @@
           "license": "CC-BY-SA-4.0"
         },
         {
-          "id": "l1x0-boca-juniors",
-          "name": "Boca Juniors",
-          "position": "CB",
-          "age": 21,
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
-          "sourcePage": "2026–27 Chelsea F.C. season",
-          "sourceRevision": "1393867866",
-          "sourceLanguage": "en",
-          "license": "CC-BY-SA-4.0"
-        },
-        {
-          "id": "l1x0-shakhtar-donetsk",
-          "name": "Shakhtar Donetsk",
-          "position": "LW",
-          "age": 25,
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
-          "sourcePage": "2026–27 Chelsea F.C. season",
-          "sourceRevision": "1393867866",
-          "sourceLanguage": "en",
-          "license": "CC-BY-SA-4.0"
-        },
-        {
-          "id": "l1x0-heart-of-midlothian",
-          "name": "Heart of Midlothian",
-          "position": "CB",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
-          "sourcePage": "2026–27 Chelsea F.C. season",
-          "sourceRevision": "1393867866",
-          "sourceLanguage": "en",
-          "license": "CC-BY-SA-4.0"
-        },
-        {
-          "id": "l1x0-free-agent",
-          "name": "Free agent",
+          "id": "l1x0-dario-essugo",
+          "name": "Dário|Essugo}}",
           "position": "DM",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
           "sourcePage": "2026–27 Chelsea F.C. season",
@@ -6409,9 +6424,9 @@
           "license": "CC-BY-SA-4.0"
         },
         {
-          "id": "l1x0-preston-north-end",
-          "name": "Preston North End",
-          "position": "LB",
+          "id": "l1x0-alejandro-garnacho",
+          "name": "Alejandro|Garnacho}}",
+          "position": "RW",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
           "sourcePage": "2026–27 Chelsea F.C. season",
           "sourceRevision": "1393867866",
@@ -6419,9 +6434,9 @@
           "license": "CC-BY-SA-4.0"
         },
         {
-          "id": "l1x0-dulwich-hamlet",
-          "name": "Dulwich Hamlet",
-          "position": "GK",
+          "id": "l1x0-mykhailo-mudryk",
+          "name": "Mykhailo|Mudryk}}",
+          "position": "LW",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
           "sourcePage": "2026–27 Chelsea F.C. season",
           "sourceRevision": "1393867866",
@@ -6429,9 +6444,9 @@
           "license": "CC-BY-SA-4.0"
         },
         {
-          "id": "l1x0-boreham-wood",
-          "name": "Boreham Wood",
-          "position": "GK",
+          "id": "l1x0-joao-pedro",
+          "name": "João Pedro",
+          "position": "ST",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
           "sourcePage": "2026–27 Chelsea F.C. season",
           "sourceRevision": "1393867866",
@@ -6439,18 +6454,8 @@
           "license": "CC-BY-SA-4.0"
         },
         {
-          "id": "l1x0-hampton-richmond-borough",
-          "name": "Hampton & Richmond Borough",
-          "position": "GK",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
-          "sourcePage": "2026–27 Chelsea F.C. season",
-          "sourceRevision": "1393867866",
-          "sourceLanguage": "en",
-          "license": "CC-BY-SA-4.0"
-        },
-        {
-          "id": "l1x0-river-plate",
-          "name": "River Plate",
+          "id": "l1x0-pedro-neto",
+          "name": "Pedro Neto",
           "position": "RW",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
           "sourcePage": "2026–27 Chelsea F.C. season",
@@ -6461,7 +6466,477 @@
         {
           "id": "l1x0-cole-palmer",
           "name": "Cole Palmer",
-          "position": "MF",
+          "position": "AM",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-chizaram-ezenwata",
+          "name": "Chizaram Ezenwata",
+          "position": "ST",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-mike-penders",
+          "name": "Mike Penders",
+          "position": "GK",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-marco-palestra",
+          "name": "Marco Palestra",
+          "position": "RB",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-emmanuel-emegha",
+          "name": "Emmanuel Emegha",
+          "position": "ST",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-geovany-quenda",
+          "name": "Geovany Quenda",
+          "position": "RW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-morgan-rogers",
+          "name": "Morgan Rogers",
+          "position": "AM",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-maxence-lacroix",
+          "name": "Maxence Lacroix",
+          "position": "CB",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-danny-welbeck",
+          "name": "Danny Welbeck",
+          "position": "ST",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-valentin-barco",
+          "name": "Valentín Barco",
+          "position": "CM",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-jordan-henderson",
+          "name": "Jordan Henderson",
+          "position": "CM",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-pep-chavarria",
+          "name": "Pep Chavarría",
+          "position": "LB",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-dastan-satpayev",
+          "name": "Dastan Satpayev",
+          "position": "ST",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-emiliano-martinez",
+          "name": "Emiliano Martínez",
+          "position": "GK",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-harrison-bettoni",
+          "name": "Harrison Bettoni",
+          "position": "AM",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-alfie-osborne",
+          "name": "Alfie Osborne",
+          "position": "CB",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-leo-black",
+          "name": "Leo Black",
+          "position": "DM",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-marc-cucurella",
+          "name": "Marc Cucurella",
+          "position": "LB",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-tyrique-george",
+          "name": "Tyrique George",
+          "position": "RW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-andrey-santos",
+          "name": "Andrey Santos",
+          "position": "CM",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-trevoh-chalobah",
+          "name": "Trevoh Chalobah",
+          "position": "CB",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-liam-delap",
+          "name": "Liam Delap",
+          "position": "ST",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-nicolas-jackson",
+          "name": "Nicolas Jackson",
+          "position": "ST",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-david-datro-fofana",
+          "name": "David Datro Fofana",
+          "position": "ST",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-tosin-adarabioyo",
+          "name": "Tosin Adarabioyo",
+          "position": "CB",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-jimmy-jay-morgan",
+          "name": "Jimmy-Jay Morgan",
+          "position": "ST",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-james-hillson",
+          "name": "James Hillson",
+          "position": "GK",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-joseph-wheeler-henry",
+          "name": "Joseph Wheeler-Henry",
+          "position": "RB",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-christopher-atherton",
+          "name": "Christopher Atherton",
+          "position": "RW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-jeremiah-berkeley-agyepong",
+          "name": "Jeremiah Berkeley-Agyepong",
+          "position": "LW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-deivid-washington",
+          "name": "Deivid Washington",
+          "position": "ST",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-mamadou-sarr",
+          "name": "Mamadou Sarr",
+          "position": "CB",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-harrison-murray-campbell",
+          "name": "Harrison Murray-Campbell",
+          "position": "CB",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-jesse-derry",
+          "name": "Jesse Derry",
+          "position": "LW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-kaiden-wilson",
+          "name": "Kaiden Wilson",
+          "position": "CB",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-max-merrick",
+          "name": "Max Merrick",
+          "position": "GK",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-hudson-sands",
+          "name": "Hudson Sands",
+          "position": "GK",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-genesis-antwi",
+          "name": "Genesis Antwi",
+          "position": "RB",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-ishe-samuels-smith",
+          "name": "Ishe Samuels-Smith",
+          "position": "LB",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-ryan-kavuma-mcqueen",
+          "name": "Ryan Kavuma-McQueen",
+          "position": "LW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-reggie-walsh",
+          "name": "Reggie Walsh",
+          "position": "AM",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-dujuan-richards",
+          "name": "Dujuan Richards",
+          "position": "ST",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-kiano-dyer",
+          "name": "Kiano Dyer",
+          "position": "ST",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-ted-curd",
+          "name": "Ted Curd",
+          "position": "GK",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-shaun-wade",
+          "name": "Shaun Wade",
+          "position": "LW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-freddy-bernal",
+          "name": "Freddy Bernal",
+          "position": "GK",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-kendry-paez",
+          "name": "Kendry Páez",
+          "position": "RW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
+          "sourcePage": "2026–27 Chelsea F.C. season",
+          "sourceRevision": "1393867866",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l1x0-jorrel-hato",
+          "name": "Jorrel Hato",
+          "position": "DF",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Chelsea%20F.C.%20season&oldid=1393867866",
           "sourcePage": "2026–27 Chelsea F.C. season",
           "sourceRevision": "1393867866",
@@ -6487,7 +6962,7 @@
       "players": [
         {
           "id": "l1x2-antonin-kinsky",
-          "name": "Antonín Kinský]]",
+          "name": "Antonín Kinský",
           "position": "GK",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Tottenham%20Hotspur%20F.C.%20season&oldid=1393920266",
           "sourcePage": "2026–27 Tottenham Hotspur F.C. season",
@@ -6577,7 +7052,7 @@
         },
         {
           "id": "l1x2-ben-davies",
-          "name": "Ben Davies]]",
+          "name": "Ben Davies",
           "position": "CB/LB",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Tottenham%20Hotspur%20F.C.%20season&oldid=1393920266",
           "sourcePage": "2026–27 Tottenham Hotspur F.C. season",
@@ -6647,7 +7122,7 @@
         },
         {
           "id": "l1x2-mateus-fernandes",
-          "name": "Mateus Fernandes]]",
+          "name": "Mateus Fernandes",
           "position": "CM/DM",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Tottenham%20Hotspur%20F.C.%20season&oldid=1393920266",
           "sourcePage": "2026–27 Tottenham Hotspur F.C. season",
@@ -6857,7 +7332,7 @@
         },
         {
           "id": "l1x2-alejo-veliz",
-          "name": "Alejo Véliz]]",
+          "name": "Alejo Véliz",
           "position": "CF",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Tottenham%20Hotspur%20F.C.%20season&oldid=1393920266",
           "sourcePage": "2026–27 Tottenham Hotspur F.C. season",
@@ -6987,7 +7462,7 @@
         },
         {
           "id": "l1x2-george-abbott",
-          "name": "George Abbott]]",
+          "name": "George Abbott",
           "position": "CM",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Tottenham%20Hotspur%20F.C.%20season&oldid=1393920266",
           "sourcePage": "2026–27 Tottenham Hotspur F.C. season",
@@ -9868,54 +10343,294 @@
       "name": "Roma",
       "league": "Serie A",
       "season": "2026/27",
-      "completeness": "incomplete",
+      "completeness": "reconstructed",
       "source": {
-        "url": "https://it.wikipedia.org/w/index.php?title=BC%20Roma%202026-2027&oldid=153665549",
-        "page": "BC Roma 2026-2027",
-        "revision": "153665549",
+        "url": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
+        "page": "2026–27 AS Roma season",
+        "revision": "1393024457",
         "license": "CC-BY-SA-4.0",
-        "language": "it",
+        "language": "en",
         "type": "season-page"
       },
       "players": [
         {
-          "id": "l4x3-gerald-ayayi",
-          "name": "Gérald Ayayi",
-          "position": "G",
-          "sourceUrl": "https://it.wikipedia.org/w/index.php?title=BC%20Roma%202026-2027&oldid=153665549",
-          "sourcePage": "BC Roma 2026-2027",
-          "sourceRevision": "153665549",
-          "sourceLanguage": "it",
+          "id": "l4x3-devis-vasquez",
+          "name": "Devis Vásquez",
+          "position": "GK",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
+          "sourcePage": "2026–27 AS Roma season",
+          "sourceRevision": "1393024457",
+          "sourceLanguage": "en",
           "license": "CC-BY-SA-4.0"
         },
         {
-          "id": "l4x3-michael-iuzzolino",
-          "name": "Michael Iuzzolino]]",
-          "position": "G",
-          "sourceUrl": "https://it.wikipedia.org/w/index.php?title=BC%20Roma%202026-2027&oldid=153665549",
-          "sourcePage": "BC Roma 2026-2027",
-          "sourceRevision": "153665549",
-          "sourceLanguage": "it",
+          "id": "l4x3-giorgio-de-marzi",
+          "name": "Giorgio De Marzi",
+          "position": "GK",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
+          "sourcePage": "2026–27 AS Roma season",
+          "sourceRevision": "1393024457",
+          "sourceLanguage": "en",
           "license": "CC-BY-SA-4.0"
         },
         {
-          "id": "l4x3-erik-stevenson",
-          "name": "Erik Stevenson",
-          "position": "G",
-          "sourceUrl": "https://it.wikipedia.org/w/index.php?title=BC%20Roma%202026-2027&oldid=153665549",
-          "sourcePage": "BC Roma 2026-2027",
-          "sourceRevision": "153665549",
-          "sourceLanguage": "it",
+          "id": "l4x3-pierluigi-gollini",
+          "name": "Pierluigi Gollini",
+          "position": "GK",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
+          "sourcePage": "2026–27 AS Roma season",
+          "sourceRevision": "1393024457",
+          "sourceLanguage": "en",
           "license": "CC-BY-SA-4.0"
         },
         {
-          "id": "l4x3-paul-watson",
-          "name": "Paul Watson]]",
-          "position": "G",
-          "sourceUrl": "https://it.wikipedia.org/w/index.php?title=BC%20Roma%202026-2027&oldid=153665549",
-          "sourcePage": "BC Roma 2026-2027",
-          "sourceRevision": "153665549",
-          "sourceLanguage": "it",
+          "id": "l4x3-mile-svilar",
+          "name": "Mile Svilar",
+          "position": "GK",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
+          "sourcePage": "2026–27 AS Roma season",
+          "sourceRevision": "1393024457",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x3-devyne-rensch",
+          "name": "Devyne Rensch",
+          "position": "LWB",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
+          "sourcePage": "2026–27 AS Roma season",
+          "sourceRevision": "1393024457",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x3-konstantinos-koulierakis",
+          "name": "Konstantinos Koulierakis",
+          "position": "CB",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
+          "sourcePage": "2026–27 AS Roma season",
+          "sourceRevision": "1393024457",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x3-evan-ndicka",
+          "name": "Evan Ndicka",
+          "position": "CB",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
+          "sourcePage": "2026–27 AS Roma season",
+          "sourceRevision": "1393024457",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x3-nahuel-molina",
+          "name": "Nahuel Molina",
+          "position": "LWB",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
+          "sourcePage": "2026–27 AS Roma season",
+          "sourceRevision": "1393024457",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x3-mario-hermoso",
+          "name": "Mario Hermoso",
+          "position": "LB",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
+          "sourcePage": "2026–27 AS Roma season",
+          "sourceRevision": "1393024457",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x3-gianluca-mancini",
+          "name": "Gianluca Mancini",
+          "position": "RB",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
+          "sourcePage": "2026–27 AS Roma season",
+          "sourceRevision": "1393024457",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x3-leonardo-balerdi",
+          "name": "Leonardo Balerdi",
+          "position": "CB",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
+          "sourcePage": "2026–27 AS Roma season",
+          "sourceRevision": "1393024457",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x3-emanuele-lulli",
+          "name": "Emanuele Lulli",
+          "position": "RWB",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
+          "sourcePage": "2026–27 AS Roma season",
+          "sourceRevision": "1393024457",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x3-daniele-ghilardi",
+          "name": "Daniele Ghilardi",
+          "position": "CB",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
+          "sourcePage": "2026–27 AS Roma season",
+          "sourceRevision": "1393024457",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x3-marten-de-roon",
+          "name": "Marten de Roon",
+          "position": "CM",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
+          "sourcePage": "2026–27 AS Roma season",
+          "sourceRevision": "1393024457",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x3-manu-kone",
+          "name": "Manu Koné",
+          "position": "DM",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
+          "sourcePage": "2026–27 AS Roma season",
+          "sourceRevision": "1393024457",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x3-niccolo-pisilli",
+          "name": "Niccolò Pisilli",
+          "position": "AM",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
+          "sourcePage": "2026–27 AS Roma season",
+          "sourceRevision": "1393024457",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x3-alessandro-di-nunzio",
+          "name": "Alessandro Di Nunzio",
+          "position": "CM",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
+          "sourcePage": "2026–27 AS Roma season",
+          "sourceRevision": "1393024457",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x3-rodrigo-mora",
+          "name": "Rodrigo Mora",
+          "position": "LW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
+          "sourcePage": "2026–27 AS Roma season",
+          "sourceRevision": "1393024457",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x3-santiago-castro",
+          "name": "Santiago Castro",
+          "position": "CF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
+          "sourcePage": "2026–27 AS Roma season",
+          "sourceRevision": "1393024457",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x3-donyell-malen",
+          "name": "Donyell Malen",
+          "position": "LW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
+          "sourcePage": "2026–27 AS Roma season",
+          "sourceRevision": "1393024457",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x3-matias-soule",
+          "name": "Matías Soulé",
+          "position": "RW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
+          "sourcePage": "2026–27 AS Roma season",
+          "sourceRevision": "1393024457",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x3-paulo-dybala",
+          "name": "Paulo Dybala",
+          "position": "AM",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
+          "sourcePage": "2026–27 AS Roma season",
+          "sourceRevision": "1393024457",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x3-antonio-arena",
+          "name": "Antonio Arena",
+          "position": "CF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
+          "sourcePage": "2026–27 AS Roma season",
+          "sourceRevision": "1393024457",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x3-hellas-verona",
+          "name": "Hellas Verona",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
+          "sourcePage": "2026–27 AS Roma season",
+          "sourceRevision": "1393024457",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x3-vfl-wolfsburg",
+          "name": "VfL Wolfsburg",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
+          "sourcePage": "2026–27 AS Roma season",
+          "sourceRevision": "1393024457",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x3-istanbul-basaksehir",
+          "name": "İstanbul Başakşehir",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
+          "sourcePage": "2026–27 AS Roma season",
+          "sourceRevision": "1393024457",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x3-riccardo-pagano",
+          "name": "Riccardo Pagano",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
+          "sourcePage": "2026–27 AS Roma season",
+          "sourceRevision": "1393024457",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l4x3-bryan-cristante",
+          "name": "Bryan Cristante",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
+          "sourcePage": "2026–27 AS Roma season",
+          "sourceRevision": "1393024457",
+          "sourceLanguage": "en",
           "license": "CC-BY-SA-4.0"
         }
       ]
@@ -9925,24 +10640,224 @@
       "name": "Paris Saint-Germain",
       "league": "Ligue 1",
       "season": "2026/27",
-      "completeness": "incomplete",
+      "completeness": "reconstructed",
       "source": {
-        "url": "https://fr.wikipedia.org/w/index.php?title=Saison%202026-2027%20du%20Paris%20Saint-Germain&oldid=242620931",
-        "page": "Saison 2026-2027 du Paris Saint-Germain",
-        "revision": "242620931",
+        "url": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Paris%20Saint-Germain%20FC%20season&oldid=1393772536",
+        "page": "2026–27 Paris Saint-Germain FC season",
+        "revision": "1393772536",
         "license": "CC-BY-SA-4.0",
-        "language": "fr",
+        "language": "en",
         "type": "season-page"
       },
       "players": [
         {
-          "id": "psg-gagne-g",
-          "name": "gagné}}|G",
-          "position": "G",
-          "sourceUrl": "https://fr.wikipedia.org/w/index.php?title=Saison%202026-2027%20du%20Paris%20Saint-Germain&oldid=242620931",
-          "sourcePage": "Saison 2026-2027 du Paris Saint-Germain",
-          "sourceRevision": "242620931",
-          "sourceLanguage": "fr",
+          "id": "psg-khalil-ayari",
+          "name": "Khalil Ayari",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Paris%20Saint-Germain%20FC%20season&oldid=1393772536",
+          "sourcePage": "2026–27 Paris Saint-Germain FC season",
+          "sourceRevision": "1393772536",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "psg-alessandro-longoni",
+          "name": "Alessandro Longoni",
+          "position": "GK",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Paris%20Saint-Germain%20FC%20season&oldid=1393772536",
+          "sourcePage": "2026–27 Paris Saint-Germain FC season",
+          "sourceRevision": "1393772536",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "psg-maghnes-akliouche",
+          "name": "Maghnes Akliouche",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Paris%20Saint-Germain%20FC%20season&oldid=1393772536",
+          "sourcePage": "2026–27 Paris Saint-Germain FC season",
+          "sourceRevision": "1393772536",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "psg-lucas-digne",
+          "name": "Lucas Digne",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Paris%20Saint-Germain%20FC%20season&oldid=1393772536",
+          "sourcePage": "2026–27 Paris Saint-Germain FC season",
+          "sourceRevision": "1393772536",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "psg-ferran-torres",
+          "name": "Ferran Torres",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Paris%20Saint-Germain%20FC%20season&oldid=1393772536",
+          "sourcePage": "2026–27 Paris Saint-Germain FC season",
+          "sourceRevision": "1393772536",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "psg-mika-godts",
+          "name": "Mika Godts",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Paris%20Saint-Germain%20FC%20season&oldid=1393772536",
+          "sourcePage": "2026–27 Paris Saint-Germain FC season",
+          "sourceRevision": "1393772536",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "psg-noham-kamara",
+          "name": "Noham Kamara",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Paris%20Saint-Germain%20FC%20season&oldid=1393772536",
+          "sourcePage": "2026–27 Paris Saint-Germain FC season",
+          "sourceRevision": "1393772536",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "psg-goncalo-ramos",
+          "name": "Gonçalo Ramos",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Paris%20Saint-Germain%20FC%20season&oldid=1393772536",
+          "sourcePage": "2026–27 Paris Saint-Germain FC season",
+          "sourceRevision": "1393772536",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "psg-ilyes-housni",
+          "name": "Ilyes Housni",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Paris%20Saint-Germain%20FC%20season&oldid=1393772536",
+          "sourcePage": "2026–27 Paris Saint-Germain FC season",
+          "sourceRevision": "1393772536",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "psg-mathis-jangeal",
+          "name": "Mathis Jangéal",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Paris%20Saint-Germain%20FC%20season&oldid=1393772536",
+          "sourcePage": "2026–27 Paris Saint-Germain FC season",
+          "sourceRevision": "1393772536",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "psg-pierre-mounguengue",
+          "name": "Pierre Mounguengue",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Paris%20Saint-Germain%20FC%20season&oldid=1393772536",
+          "sourcePage": "2026–27 Paris Saint-Germain FC season",
+          "sourceRevision": "1393772536",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "psg-renato-marin",
+          "name": "Renato Marin",
+          "position": "GK",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Paris%20Saint-Germain%20FC%20season&oldid=1393772536",
+          "sourcePage": "2026–27 Paris Saint-Germain FC season",
+          "sourceRevision": "1393772536",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "psg-gabriel-moscardo",
+          "name": "Gabriel Moscardo",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Paris%20Saint-Germain%20FC%20season&oldid=1393772536",
+          "sourcePage": "2026–27 Paris Saint-Germain FC season",
+          "sourceRevision": "1393772536",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "psg-lee-kang-in",
+          "name": "Lee Kang-in",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Paris%20Saint-Germain%20FC%20season&oldid=1393772536",
+          "sourcePage": "2026–27 Paris Saint-Germain FC season",
+          "sourceRevision": "1393772536",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "psg-naoufel-el-hannach",
+          "name": "Naoufel El Hannach",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Paris%20Saint-Germain%20FC%20season&oldid=1393772536",
+          "sourcePage": "2026–27 Paris Saint-Germain FC season",
+          "sourceRevision": "1393772536",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "psg-randal-kolo-muani",
+          "name": "Randal Kolo Muani",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Paris%20Saint-Germain%20FC%20season&oldid=1393772536",
+          "sourcePage": "2026–27 Paris Saint-Germain FC season",
+          "sourceRevision": "1393772536",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "psg-noah-nsoki",
+          "name": "Noah Nsoki",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Paris%20Saint-Germain%20FC%20season&oldid=1393772536",
+          "sourcePage": "2026–27 Paris Saint-Germain FC season",
+          "sourceRevision": "1393772536",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "psg-yoram-zague",
+          "name": "Yoram Zague",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Paris%20Saint-Germain%20FC%20season&oldid=1393772536",
+          "sourcePage": "2026–27 Paris Saint-Germain FC season",
+          "sourceRevision": "1393772536",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "psg-bradley-barcola",
+          "name": "Bradley Barcola",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Paris%20Saint-Germain%20FC%20season&oldid=1393772536",
+          "sourcePage": "2026–27 Paris Saint-Germain FC season",
+          "sourceRevision": "1393772536",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "psg-ibrahim-mbaye",
+          "name": "Ibrahim Mbaye",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Paris%20Saint-Germain%20FC%20season&oldid=1393772536",
+          "sourcePage": "2026–27 Paris Saint-Germain FC season",
+          "sourceRevision": "1393772536",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "psg-renato-sanches",
+          "name": "Renato Sanches",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Paris%20Saint-Germain%20FC%20season&oldid=1393772536",
+          "sourcePage": "2026–27 Paris Saint-Germain FC season",
+          "sourceRevision": "1393772536",
+          "sourceLanguage": "en",
           "license": "CC-BY-SA-4.0"
         }
       ]
@@ -11767,16 +12682,6 @@
           "license": "CC-BY-SA-4.0"
         },
         {
-          "id": "l9x0-football-kit",
-          "name": "{{Football kit",
-          "position": "GK",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Celtic%20F.C.%20season&oldid=1393409165",
-          "sourcePage": "2026–27 Celtic F.C. season",
-          "sourceRevision": "1393409165",
-          "sourceLanguage": "en",
-          "license": "CC-BY-SA-4.0"
-        },
-        {
           "id": "l9x0-kasper-h-gh",
           "name": "Kasper Høgh",
           "position": "FW",
@@ -12294,6 +13199,16 @@
           "license": "CC-BY-SA-4.0"
         },
         {
+          "id": "l9x2-tom-renaud",
+          "name": "Tom Renaud",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Heart%20of%20Midlothian%20F.C.%20season&oldid=1393542716",
+          "sourcePage": "2026–27 Heart of Midlothian F.C. season",
+          "sourceRevision": "1393542716",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
           "id": "l9x2-elton-kabangu",
           "name": "Elton Kabangu",
           "position": "FW",
@@ -12524,8 +13439,28 @@
           "license": "CC-BY-SA-4.0"
         },
         {
-          "id": "l9x2-tom-renaud",
-          "name": "Tom Renaud",
+          "id": "l9x2-kieran-wright",
+          "name": "Kieran Wright",
+          "position": "GK",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Heart%20of%20Midlothian%20F.C.%20season&oldid=1393542716",
+          "sourcePage": "2026–27 Heart of Midlothian F.C. season",
+          "sourceRevision": "1393542716",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l9x2-bbc-sport",
+          "name": "BBC Sport",
+          "position": "ST",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Heart%20of%20Midlothian%20F.C.%20season&oldid=1393542716",
+          "sourcePage": "2026–27 Heart of Midlothian F.C. season",
+          "sourceRevision": "1393542716",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l9x2-cormac-daly",
+          "name": "Cormac Daly",
           "position": "MF",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Heart%20of%20Midlothian%20F.C.%20season&oldid=1393542716",
           "sourcePage": "2026–27 Heart of Midlothian F.C. season",
@@ -12544,8 +13479,28 @@
           "license": "CC-BY-SA-4.0"
         },
         {
-          "id": "l9x2-kieran-wright",
-          "name": "Kieran Wright",
+          "id": "l9x2-frankie-kent",
+          "name": "Frankie Kent",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Heart%20of%20Midlothian%20F.C.%20season&oldid=1393542716",
+          "sourcePage": "2026–27 Heart of Midlothian F.C. season",
+          "sourceRevision": "1393542716",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l9x2-lewis-neilson",
+          "name": "Lewis Neilson",
+          "position": "ST",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Heart%20of%20Midlothian%20F.C.%20season&oldid=1393542716",
+          "sourcePage": "2026–27 Heart of Midlothian F.C. season",
+          "sourceRevision": "1393542716",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l9x2-craig-gordon",
+          "name": "Craig Gordon",
           "position": "GK",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Heart%20of%20Midlothian%20F.C.%20season&oldid=1393542716",
           "sourcePage": "2026–27 Heart of Midlothian F.C. season",
@@ -12554,9 +13509,29 @@
           "license": "CC-BY-SA-4.0"
         },
         {
-          "id": "l9x2-scottish-premiership",
-          "name": "Scottish Premiership",
+          "id": "l9x2-macaulay-tait",
+          "name": "Macaulay Tait",
           "position": "ST",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Heart%20of%20Midlothian%20F.C.%20season&oldid=1393542716",
+          "sourcePage": "2026–27 Heart of Midlothian F.C. season",
+          "sourceRevision": "1393542716",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l9x2-callum-sandilands",
+          "name": "Callum Sandilands",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Heart%20of%20Midlothian%20F.C.%20season&oldid=1393542716",
+          "sourcePage": "2026–27 Heart of Midlothian F.C. season",
+          "sourceRevision": "1393542716",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l9x2-jack-lyon",
+          "name": "Jack Lyon",
+          "position": "GK",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Heart%20of%20Midlothian%20F.C.%20season&oldid=1393542716",
           "sourcePage": "2026–27 Heart of Midlothian F.C. season",
           "sourceRevision": "1393542716",
@@ -13443,16 +14418,6 @@
       },
       "players": [
         {
-          "id": "l2x0-football-kit",
-          "name": "{{Football kit",
-          "position": "GK",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Atl%C3%A9tico%20Madrid%20season&oldid=1393190789",
-          "sourcePage": "2026–27 Atlético Madrid season",
-          "sourceRevision": "1393190789",
-          "sourceLanguage": "en",
-          "license": "CC-BY-SA-4.0"
-        },
-        {
           "id": "l2x0-horatiu-moldovan",
           "name": "Horațiu Moldovan",
           "position": "GK",
@@ -13863,7 +14828,7 @@
       "name": "Sevilla",
       "league": "La Liga",
       "season": "2026/27",
-      "completeness": "incomplete",
+      "completeness": "reconstructed",
       "source": {
         "url": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Sevilla%20FC%20season&oldid=1393122192",
         "page": "2026–27 Sevilla FC season",
@@ -13874,8 +14839,368 @@
       },
       "players": [
         {
-          "id": "l2x5-saint-etienne",
-          "name": "Saint-Étienne",
+          "id": "l2x5-jon-guridi",
+          "name": "Jon Guridi",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Sevilla%20FC%20season&oldid=1393122192",
+          "sourcePage": "2026–27 Sevilla FC season",
+          "sourceRevision": "1393122192",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x5-juan-iglesias",
+          "name": "Juan Iglesias",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Sevilla%20FC%20season&oldid=1393122192",
+          "sourcePage": "2026–27 Sevilla FC season",
+          "sourceRevision": "1393122192",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x5-rafa-mir",
+          "name": "Rafa Mir",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Sevilla%20FC%20season&oldid=1393122192",
+          "sourcePage": "2026–27 Sevilla FC season",
+          "sourceRevision": "1393122192",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x5-odysseas-vlachodimos",
+          "name": "Odysseas Vlachodimos",
+          "position": "GK",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Sevilla%20FC%20season&oldid=1393122192",
+          "sourcePage": "2026–27 Sevilla FC season",
+          "sourceRevision": "1393122192",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x5-julio-diaz",
+          "name": "Julio Díaz",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Sevilla%20FC%20season&oldid=1393122192",
+          "sourcePage": "2026–27 Sevilla FC season",
+          "sourceRevision": "1393122192",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x5-fran-gonzalez",
+          "name": "Fran González",
+          "position": "GK",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Sevilla%20FC%20season&oldid=1393122192",
+          "sourcePage": "2026–27 Sevilla FC season",
+          "sourceRevision": "1393122192",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x5-robbie-ure",
+          "name": "Robbie Ure",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Sevilla%20FC%20season&oldid=1393122192",
+          "sourcePage": "2026–27 Sevilla FC season",
+          "sourceRevision": "1393122192",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x5-giorgi-kochorashvili",
+          "name": "Giorgi Kochorashvili",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Sevilla%20FC%20season&oldid=1393122192",
+          "sourcePage": "2026–27 Sevilla FC season",
+          "sourceRevision": "1393122192",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x5-lucas-stassin",
+          "name": "Lucas Stassin",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Sevilla%20FC%20season&oldid=1393122192",
+          "sourcePage": "2026–27 Sevilla FC season",
+          "sourceRevision": "1393122192",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x5-cesar-azpilicueta",
+          "name": "César Azpilicueta",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Sevilla%20FC%20season&oldid=1393122192",
+          "sourcePage": "2026–27 Sevilla FC season",
+          "sourceRevision": "1393122192",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x5-rjan-nyland",
+          "name": "Ørjan Nyland",
+          "position": "GK",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Sevilla%20FC%20season&oldid=1393122192",
+          "sourcePage": "2026–27 Sevilla FC season",
+          "sourceRevision": "1393122192",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x5-nemanja-gudelj",
+          "name": "Nemanja Gudelj",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Sevilla%20FC%20season&oldid=1393122192",
+          "sourcePage": "2026–27 Sevilla FC season",
+          "sourceRevision": "1393122192",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x5-alexis-sanchez",
+          "name": "Alexis Sánchez",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Sevilla%20FC%20season&oldid=1393122192",
+          "sourcePage": "2026–27 Sevilla FC season",
+          "sourceRevision": "1393122192",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x5-batista-mendy",
+          "name": "Batista Mendy",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Sevilla%20FC%20season&oldid=1393122192",
+          "sourcePage": "2026–27 Sevilla FC season",
+          "sourceRevision": "1393122192",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x5-neal-maupay",
+          "name": "Neal Maupay",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Sevilla%20FC%20season&oldid=1393122192",
+          "sourcePage": "2026–27 Sevilla FC season",
+          "sourceRevision": "1393122192",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x5-tanguy-nianzou",
+          "name": "Tanguy Nianzou",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Sevilla%20FC%20season&oldid=1393122192",
+          "sourcePage": "2026–27 Sevilla FC season",
+          "sourceRevision": "1393122192",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x5-akor-adams",
+          "name": "Akor Adams",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Sevilla%20FC%20season&oldid=1393122192",
+          "sourcePage": "2026–27 Sevilla FC season",
+          "sourceRevision": "1393122192",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x5-juanlu-sanchez",
+          "name": "Juanlu Sánchez",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Sevilla%20FC%20season&oldid=1393122192",
+          "sourcePage": "2026–27 Sevilla FC season",
+          "sourceRevision": "1393122192",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x5-djibril-sow",
+          "name": "Djibril Sow",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Sevilla%20FC%20season&oldid=1393122192",
+          "sourcePage": "2026–27 Sevilla FC season",
+          "sourceRevision": "1393122192",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x5-alberto-flores",
+          "name": "Alberto Flores",
+          "position": "GK",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Sevilla%20FC%20season&oldid=1393122192",
+          "sourcePage": "2026–27 Sevilla FC season",
+          "sourceRevision": "1393122192",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x5-joan-jordan",
+          "name": "Joan Jordán",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Sevilla%20FC%20season&oldid=1393122192",
+          "sourcePage": "2026–27 Sevilla FC season",
+          "sourceRevision": "1393122192",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x5-federico-gattoni",
+          "name": "Federico Gattoni",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Sevilla%20FC%20season&oldid=1393122192",
+          "sourcePage": "2026–27 Sevilla FC season",
+          "sourceRevision": "1393122192",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x5-kike-salas",
+          "name": "Kike Salas",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Sevilla%20FC%20season&oldid=1393122192",
+          "sourcePage": "2026–27 Sevilla FC season",
+          "sourceRevision": "1393122192",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x5-andres-castrin",
+          "name": "Andrés Castrín",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Sevilla%20FC%20season&oldid=1393122192",
+          "sourcePage": "2026–27 Sevilla FC season",
+          "sourceRevision": "1393122192",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x5-lucien-agoume",
+          "name": "Lucien Agoumé",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Sevilla%20FC%20season&oldid=1393122192",
+          "sourcePage": "2026–27 Sevilla FC season",
+          "sourceRevision": "1393122192",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x5-alfon-gonzalez",
+          "name": "Alfon González",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Sevilla%20FC%20season&oldid=1393122192",
+          "sourcePage": "2026–27 Sevilla FC season",
+          "sourceRevision": "1393122192",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x5-peque-fernandez",
+          "name": "Peque Fernández",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Sevilla%20FC%20season&oldid=1393122192",
+          "sourcePage": "2026–27 Sevilla FC season",
+          "sourceRevision": "1393122192",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x5-ruben-vargas",
+          "name": "Rubén Vargas",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Sevilla%20FC%20season&oldid=1393122192",
+          "sourcePage": "2026–27 Sevilla FC season",
+          "sourceRevision": "1393122192",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x5-arouna-sangante",
+          "name": "Arouna Sangante",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Sevilla%20FC%20season&oldid=1393122192",
+          "sourcePage": "2026–27 Sevilla FC season",
+          "sourceRevision": "1393122192",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x5-manu-bueno",
+          "name": "Manu Bueno",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Sevilla%20FC%20season&oldid=1393122192",
+          "sourcePage": "2026–27 Sevilla FC season",
+          "sourceRevision": "1393122192",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x5-isaac-romero",
+          "name": "Isaac Romero",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Sevilla%20FC%20season&oldid=1393122192",
+          "sourcePage": "2026–27 Sevilla FC season",
+          "sourceRevision": "1393122192",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x5-gabriel-suazo",
+          "name": "Gabriel Suazo",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Sevilla%20FC%20season&oldid=1393122192",
+          "sourcePage": "2026–27 Sevilla FC season",
+          "sourceRevision": "1393122192",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x5-felix-correia",
+          "name": "Félix Correia",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Sevilla%20FC%20season&oldid=1393122192",
+          "sourcePage": "2026–27 Sevilla FC season",
+          "sourceRevision": "1393122192",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x5-chidera-ejuke",
+          "name": "Chidera Ejuke",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Sevilla%20FC%20season&oldid=1393122192",
+          "sourcePage": "2026–27 Sevilla FC season",
+          "sourceRevision": "1393122192",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x5-youssouf-fofana",
+          "name": "Youssouf Fofana",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Sevilla%20FC%20season&oldid=1393122192",
+          "sourcePage": "2026–27 Sevilla FC season",
+          "sourceRevision": "1393122192",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x5-nico-guillen",
+          "name": "Nico Guillén",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Sevilla%20FC%20season&oldid=1393122192",
+          "sourcePage": "2026–27 Sevilla FC season",
+          "sourceRevision": "1393122192",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x5-miguel-sierra",
+          "name": "Miguel Sierra",
           "position": "FW",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Sevilla%20FC%20season&oldid=1393122192",
           "sourcePage": "2026–27 Sevilla FC season",
@@ -14059,7 +15384,7 @@
         },
         {
           "id": "l2x8-victor-munoz",
-          "name": "Víctor Muñoz]]",
+          "name": "Víctor Muñoz",
           "position": "MF",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20CA%20Osasuna%20season&oldid=1388524630",
           "sourcePage": "2026–27 CA Osasuna season",
@@ -14079,7 +15404,7 @@
         },
         {
           "id": "l2x8-juan-cruz",
-          "name": "Juan Cruz]]",
+          "name": "Juan Cruz",
           "position": "MF",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20CA%20Osasuna%20season&oldid=1388524630",
           "sourcePage": "2026–27 CA Osasuna season",
@@ -14323,7 +15648,7 @@
       "players": [
         {
           "id": "l2x11-alex-calatrava",
-          "name": "Álex Calatrava]]",
+          "name": "Álex Calatrava",
           "position": "MF",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20RCD%20Espanyol%20season&oldid=1388759857",
           "sourcePage": "2026–27 RCD Espanyol season",
@@ -14393,7 +15718,7 @@
         },
         {
           "id": "l2x11-hugo-perez",
-          "name": "Hugo Pérez]]",
+          "name": "Hugo Pérez",
           "position": "DF",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20RCD%20Espanyol%20season&oldid=1388759857",
           "sourcePage": "2026–27 RCD Espanyol season",
@@ -14413,7 +15738,7 @@
         },
         {
           "id": "l2x11-miguel-rubio",
-          "name": "Miguel Rubio]]",
+          "name": "Miguel Rubio",
           "position": "DF",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20RCD%20Espanyol%20season&oldid=1388759857",
           "sourcePage": "2026–27 RCD Espanyol season",
@@ -14423,7 +15748,7 @@
         },
         {
           "id": "l2x11-ruben-sanchez",
-          "name": "Rubén Sánchez]]",
+          "name": "Rubén Sánchez",
           "position": "DF",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20RCD%20Espanyol%20season&oldid=1388759857",
           "sourcePage": "2026–27 RCD Espanyol season",
@@ -14470,7 +15795,7 @@
         },
         {
           "id": "l2x12-miguel-rodriguez",
-          "name": "Miguel Rodríguez]]",
+          "name": "Miguel Rodríguez",
           "position": "MF",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Deportivo%20Alav%C3%A9s%20season&oldid=1389010201",
           "sourcePage": "2026–27 Deportivo Alavés season",
@@ -14510,7 +15835,7 @@
         },
         {
           "id": "l2x12-raul-fernandez",
-          "name": "Raúl Fernández]]",
+          "name": "Raúl Fernández",
           "position": "GK",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Deportivo%20Alav%C3%A9s%20season&oldid=1389010201",
           "sourcePage": "2026–27 Deportivo Alavés season",
@@ -14540,7 +15865,7 @@
         },
         {
           "id": "l2x12-moussa-diarra",
-          "name": "Moussa Diarra]]",
+          "name": "Moussa Diarra",
           "position": "MF",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Deportivo%20Alav%C3%A9s%20season&oldid=1389010201",
           "sourcePage": "2026–27 Deportivo Alavés season",
@@ -14617,7 +15942,7 @@
         },
         {
           "id": "l2x16-pedro-felipe",
-          "name": "Pedro Felipe]]",
+          "name": "Pedro Felipe",
           "position": "DF",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Racing%20de%20Santander%20season&oldid=1389551784",
           "sourcePage": "2026–27 Racing de Santander season",
@@ -14637,7 +15962,7 @@
         },
         {
           "id": "l2x16-pablo-garcia",
-          "name": "Pablo García]]",
+          "name": "Pablo García",
           "position": "MF",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Racing%20de%20Santander%20season&oldid=1389551784",
           "sourcePage": "2026–27 Racing de Santander season",
@@ -14657,7 +15982,7 @@
         },
         {
           "id": "l2x16-aaron-martin",
-          "name": "Aarón Martín]]",
+          "name": "Aarón Martín",
           "position": "DF",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Racing%20de%20Santander%20season&oldid=1389551784",
           "sourcePage": "2026–27 Racing de Santander season",
@@ -14687,7 +16012,7 @@
         },
         {
           "id": "l2x16-andre-almeida",
-          "name": "André Almeida]]",
+          "name": "André Almeida",
           "position": "MF",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Racing%20de%20Santander%20season&oldid=1389551784",
           "sourcePage": "2026–27 Racing de Santander season",
@@ -17776,7 +19101,7 @@
         },
         {
           "id": "l4x2-vice-captain",
-          "name": "vice-captain]])",
+          "name": "vice-captain )",
           "position": "DM",
           "age": 27,
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AC%20Milan%20season&oldid=1393024169",
@@ -18327,7 +19652,7 @@
         },
         {
           "id": "l4x6-joao-mario",
-          "name": "João Mário]]",
+          "name": "João Mário",
           "position": "RWB/LB",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20ACF%20Fiorentina%20season&oldid=1393024793",
           "sourcePage": "2026–27 ACF Fiorentina season",
@@ -18337,7 +19662,7 @@
         },
         {
           "id": "l4x6-alex-jimenez",
-          "name": "Álex Jiménez]]",
+          "name": "Álex Jiménez",
           "position": "RWB/LB",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20ACF%20Fiorentina%20season&oldid=1393024793",
           "sourcePage": "2026–27 ACF Fiorentina season",
@@ -18417,7 +19742,7 @@
         },
         {
           "id": "l4x6-alieu-njie",
-          "name": "Alieu Njie]]",
+          "name": "Alieu Njie",
           "position": "CF",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20ACF%20Fiorentina%20season&oldid=1393024793",
           "sourcePage": "2026–27 ACF Fiorentina season",
@@ -20447,164 +21772,64 @@
       "name": "Rennes",
       "league": "Ligue 1",
       "season": "2026/27",
-      "completeness": "reconstructed",
+      "completeness": "incomplete",
       "source": {
-        "url": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Stade%20Rennais%20FC%20season&oldid=1393578015",
-        "page": "2026–27 Stade Rennais FC season",
-        "revision": "1393578015",
+        "url": "https://fr.wikipedia.org/w/index.php?title=Saison%202026-2027%20du%20Stade%20rennais%20FC&oldid=242732582",
+        "page": "Saison 2026-2027 du Stade rennais FC",
+        "revision": "242732582",
         "license": "CC-BY-SA-4.0",
-        "language": "en",
+        "language": "fr",
         "type": "season-page"
       },
       "players": [
         {
-          "id": "l5x5-rayan-bamba",
-          "name": "Rayan Bamba",
-          "position": "MF",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Stade%20Rennais%20FC%20season&oldid=1393578015",
-          "sourcePage": "2026–27 Stade Rennais FC season",
-          "sourceRevision": "1393578015",
-          "sourceLanguage": "en",
-          "license": "CC-BY-SA-4.0"
-        },
-        {
-          "id": "l5x5-mikayil-faye",
-          "name": "Mikayil Faye",
-          "position": "DF",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Stade%20Rennais%20FC%20season&oldid=1393578015",
-          "sourcePage": "2026–27 Stade Rennais FC season",
-          "sourceRevision": "1393578015",
-          "sourceLanguage": "en",
-          "license": "CC-BY-SA-4.0"
-        },
-        {
-          "id": "l5x5-seko-fofana",
-          "name": "Seko Fofana",
-          "position": "MF",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Stade%20Rennais%20FC%20season&oldid=1393578015",
-          "sourcePage": "2026–27 Stade Rennais FC season",
-          "sourceRevision": "1393578015",
-          "sourceLanguage": "en",
-          "license": "CC-BY-SA-4.0"
-        },
-        {
-          "id": "l5x5-hans-hateboer",
-          "name": "Hans Hateboer",
-          "position": "DF",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Stade%20Rennais%20FC%20season&oldid=1393578015",
-          "sourcePage": "2026–27 Stade Rennais FC season",
-          "sourceRevision": "1393578015",
-          "sourceLanguage": "en",
-          "license": "CC-BY-SA-4.0"
-        },
-        {
-          "id": "l5x5-jordan-james",
-          "name": "Jordan James",
-          "position": "MF",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Stade%20Rennais%20FC%20season&oldid=1393578015",
-          "sourcePage": "2026–27 Stade Rennais FC season",
-          "sourceRevision": "1393578015",
-          "sourceLanguage": "en",
-          "license": "CC-BY-SA-4.0"
-        },
-        {
-          "id": "l5x5-ayanda-sishuba",
-          "name": "Ayanda Sishuba",
-          "position": "MF",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Stade%20Rennais%20FC%20season&oldid=1393578015",
-          "sourcePage": "2026–27 Stade Rennais FC season",
-          "sourceRevision": "1393578015",
-          "sourceLanguage": "en",
+          "id": "l5x5-bryan-reynolds",
+          "name": "Bryan Reynolds",
+          "position": "AM",
+          "sourceUrl": "https://fr.wikipedia.org/w/index.php?title=Saison%202026-2027%20du%20Stade%20rennais%20FC&oldid=242732582",
+          "sourcePage": "Saison 2026-2027 du Stade rennais FC",
+          "sourceRevision": "242732582",
+          "sourceLanguage": "fr",
           "license": "CC-BY-SA-4.0"
         },
         {
           "id": "l5x5-nicolas-lemaitre",
           "name": "Nicolas Lemaître",
-          "position": "GK",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Stade%20Rennais%20FC%20season&oldid=1393578015",
-          "sourcePage": "2026–27 Stade Rennais FC season",
-          "sourceRevision": "1393578015",
-          "sourceLanguage": "en",
+          "position": "G",
+          "sourceUrl": "https://fr.wikipedia.org/w/index.php?title=Saison%202026-2027%20du%20Stade%20rennais%20FC&oldid=242732582",
+          "sourcePage": "Saison 2026-2027 du Stade rennais FC",
+          "sourceRevision": "242732582",
+          "sourceLanguage": "fr",
           "license": "CC-BY-SA-4.0"
         },
         {
-          "id": "l5x5-goncalo-oliveira",
-          "name": "Gonçalo Oliveira",
-          "position": "DF",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Stade%20Rennais%20FC%20season&oldid=1393578015",
-          "sourcePage": "2026–27 Stade Rennais FC season",
-          "sourceRevision": "1393578015",
-          "sourceLanguage": "en",
+          "id": "l5x5-brice-samba",
+          "name": "Brice Samba",
+          "position": "G",
+          "sourceUrl": "https://fr.wikipedia.org/w/index.php?title=Saison%202026-2027%20du%20Stade%20rennais%20FC&oldid=242732582",
+          "sourcePage": "Saison 2026-2027 du Stade rennais FC",
+          "sourceRevision": "242732582",
+          "sourceLanguage": "fr",
           "license": "CC-BY-SA-4.0"
         },
         {
-          "id": "l5x5-issa-soumare",
-          "name": "Issa Soumaré",
-          "position": "FW",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Stade%20Rennais%20FC%20season&oldid=1393578015",
-          "sourcePage": "2026–27 Stade Rennais FC season",
-          "sourceRevision": "1393578015",
-          "sourceLanguage": "en",
+          "id": "l5x5-kilian-belazzoug",
+          "name": "Kilian Belazzoug",
+          "position": "G",
+          "sourceUrl": "https://fr.wikipedia.org/w/index.php?title=Saison%202026-2027%20du%20Stade%20rennais%20FC&oldid=242732582",
+          "sourcePage": "Saison 2026-2027 du Stade rennais FC",
+          "sourceRevision": "242732582",
+          "sourceLanguage": "fr",
           "license": "CC-BY-SA-4.0"
         },
         {
-          "id": "l5x5-adrien-thomasson",
-          "name": "Adrien Thomasson",
-          "position": "MF",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Stade%20Rennais%20FC%20season&oldid=1393578015",
-          "sourcePage": "2026–27 Stade Rennais FC season",
-          "sourceRevision": "1393578015",
-          "sourceLanguage": "en",
-          "license": "CC-BY-SA-4.0"
-        },
-        {
-          "id": "l5x5-przemys-aw-frankowski",
-          "name": "Przemysław Frankowski",
-          "position": "MF",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Stade%20Rennais%20FC%20season&oldid=1393578015",
-          "sourcePage": "2026–27 Stade Rennais FC season",
-          "sourceRevision": "1393578015",
-          "sourceLanguage": "en",
-          "license": "CC-BY-SA-4.0"
-        },
-        {
-          "id": "l5x5-arnaud-nordin",
-          "name": "Arnaud Nordin",
-          "position": "FW",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Stade%20Rennais%20FC%20season&oldid=1393578015",
-          "sourcePage": "2026–27 Stade Rennais FC season",
-          "sourceRevision": "1393578015",
-          "sourceLanguage": "en",
-          "license": "CC-BY-SA-4.0"
-        },
-        {
-          "id": "l5x5-albert-gr-nb-k",
-          "name": "Albert Grønbæk",
-          "position": "MF",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Stade%20Rennais%20FC%20season&oldid=1393578015",
-          "sourcePage": "2026–27 Stade Rennais FC season",
-          "sourceRevision": "1393578015",
-          "sourceLanguage": "en",
-          "license": "CC-BY-SA-4.0"
-        },
-        {
-          "id": "l5x5-jeremy-jacquet",
-          "name": "Jérémy Jacquet",
-          "position": "DF",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Stade%20Rennais%20FC%20season&oldid=1393578015",
-          "sourcePage": "2026–27 Stade Rennais FC season",
-          "sourceRevision": "1393578015",
-          "sourceLanguage": "en",
-          "license": "CC-BY-SA-4.0"
-        },
-        {
-          "id": "l5x5-leo-stigard",
-          "name": "Leo Østigård",
-          "position": "DF",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Stade%20Rennais%20FC%20season&oldid=1393578015",
-          "sourcePage": "2026–27 Stade Rennais FC season",
-          "sourceRevision": "1393578015",
-          "sourceLanguage": "en",
+          "id": "l5x5-elias-quinonez",
+          "name": "Elías Quiñonez",
+          "position": "ST",
+          "sourceUrl": "https://fr.wikipedia.org/w/index.php?title=Saison%202026-2027%20du%20Stade%20rennais%20FC&oldid=242732582",
+          "sourcePage": "Saison 2026-2027 du Stade rennais FC",
+          "sourceRevision": "242732582",
+          "sourceLanguage": "fr",
           "license": "CC-BY-SA-4.0"
         }
       ]
@@ -21647,7 +22872,7 @@
         },
         {
           "id": "l6x5-nikolas-panayiotou",
-          "name": "Nikolas Panayiotou]]",
+          "name": "Nikolas Panayiotou",
           "position": "DF",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20FC%20Utrecht%20season&oldid=1393161216",
           "sourcePage": "2026–27 FC Utrecht season",
@@ -21867,7 +23092,7 @@
         },
         {
           "id": "l6x5-miguel-rodriguez",
-          "name": "Miguel Rodríguez]]",
+          "name": "Miguel Rodríguez",
           "position": "FW",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20FC%20Utrecht%20season&oldid=1393161216",
           "sourcePage": "2026–27 FC Utrecht season",
@@ -21907,7 +23132,7 @@
         },
         {
           "id": "l6x5-david-min",
-          "name": "David Min]]",
+          "name": "David Min",
           "position": "FW",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20FC%20Utrecht%20season&oldid=1393161216",
           "sourcePage": "2026–27 FC Utrecht season",
@@ -22381,7 +23606,7 @@
         },
         {
           "id": "l8x2-luis-vazquez",
-          "name": "Luis Vázquez]]",
+          "name": "Luis Vázquez",
           "position": "MF",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20RSC%20Anderlecht%20season&oldid=1393125003",
           "sourcePage": "2026–27 RSC Anderlecht season",
@@ -22471,7 +23696,7 @@
         },
         {
           "id": "l8x2-moussa-n-diaye",
-          "name": "Moussa N'Diaye]]",
+          "name": "Moussa N'Diaye",
           "position": "DF",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20RSC%20Anderlecht%20season&oldid=1393125003",
           "sourcePage": "2026–27 RSC Anderlecht season",
@@ -22585,7 +23810,7 @@
         },
         {
           "id": "l9x8-ryan-carr",
-          "name": "Ryan Carr]]",
+          "name": "Ryan Carr",
           "position": "MF",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20St%20Mirren%20F.C.%20season&oldid=1393429827",
           "sourcePage": "2026–27 St Mirren F.C. season",
@@ -22605,7 +23830,7 @@
         },
         {
           "id": "l9x8-samuel-ramos",
-          "name": "Samuel Ramos]]",
+          "name": "Samuel Ramos",
           "position": "FW",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20St%20Mirren%20F.C.%20season&oldid=1393429827",
           "sourcePage": "2026–27 St Mirren F.C. season",
@@ -22625,7 +23850,7 @@
         },
         {
           "id": "l9x8-jake-young",
-          "name": "Jake Young]]",
+          "name": "Jake Young",
           "position": "FW",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20St%20Mirren%20F.C.%20season&oldid=1393429827",
           "sourcePage": "2026–27 St Mirren F.C. season",
@@ -22735,7 +23960,7 @@
         },
         {
           "id": "l9x8-liam-donnelly",
-          "name": "Liam Donnelly]]",
+          "name": "Liam Donnelly",
           "position": "MF",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20St%20Mirren%20F.C.%20season&oldid=1393429827",
           "sourcePage": "2026–27 St Mirren F.C. season",
@@ -22745,7 +23970,7 @@
         },
         {
           "id": "l9x8-richard-king",
-          "name": "Richard King]]",
+          "name": "Richard King",
           "position": "DF",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20St%20Mirren%20F.C.%20season&oldid=1393429827",
           "sourcePage": "2026–27 St Mirren F.C. season",
@@ -22765,7 +23990,7 @@
         },
         {
           "id": "l9x8-luke-thomas",
-          "name": "Luke Thomas]]",
+          "name": "Luke Thomas",
           "position": "MF",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20St%20Mirren%20F.C.%20season&oldid=1393429827",
           "sourcePage": "2026–27 St Mirren F.C. season",
@@ -22785,7 +24010,7 @@
         },
         {
           "id": "l9x8-marcus-fraser",
-          "name": "Marcus Fraser]]",
+          "name": "Marcus Fraser",
           "position": "DF",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20St%20Mirren%20F.C.%20season&oldid=1393429827",
           "sourcePage": "2026–27 St Mirren F.C. season",
@@ -24085,7 +25310,7 @@
       "name": "Athletic Club",
       "league": "La Liga",
       "season": "2026/27",
-      "completeness": "incomplete",
+      "completeness": "reconstructed",
       "source": {
         "url": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Athletic%20Bilbao%20season&oldid=1392956833",
         "page": "2026–27 Athletic Bilbao season",
@@ -24096,8 +25321,8 @@
       },
       "players": [
         {
-          "id": "l2x1-al-gharafa",
-          "name": "Al Gharafa",
+          "id": "l2x1-alvaro-djalo",
+          "name": "Álvaro Djaló",
           "position": "FW",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Athletic%20Bilbao%20season&oldid=1392956833",
           "sourcePage": "2026–27 Athletic Bilbao season",
@@ -24106,9 +25331,129 @@
           "license": "CC-BY-SA-4.0"
         },
         {
-          "id": "l2x1-west-ham",
-          "name": "West Ham",
+          "id": "l2x1-hugo-rincon",
+          "name": "Hugo Rincón",
           "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Athletic%20Bilbao%20season&oldid=1392956833",
+          "sourcePage": "2026–27 Athletic Bilbao season",
+          "sourceRevision": "1392956833",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x1-peio-canales",
+          "name": "Peio Canales",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Athletic%20Bilbao%20season&oldid=1392956833",
+          "sourcePage": "2026–27 Athletic Bilbao season",
+          "sourceRevision": "1392956833",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x1-benat-gerenabarrena",
+          "name": "Beñat Gerenabarrena",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Athletic%20Bilbao%20season&oldid=1392956833",
+          "sourcePage": "2026–27 Athletic Bilbao season",
+          "sourceRevision": "1392956833",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x1-inigo-lekue",
+          "name": "Iñigo Lekue",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Athletic%20Bilbao%20season&oldid=1392956833",
+          "sourcePage": "2026–27 Athletic Bilbao season",
+          "sourceRevision": "1392956833",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x1-ibon-sanchez",
+          "name": "Ibon Sánchez",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Athletic%20Bilbao%20season&oldid=1392956833",
+          "sourcePage": "2026–27 Athletic Bilbao season",
+          "sourceRevision": "1392956833",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x1-eder-garcia",
+          "name": "Eder García",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Athletic%20Bilbao%20season&oldid=1392956833",
+          "sourcePage": "2026–27 Athletic Bilbao season",
+          "sourceRevision": "1392956833",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x1-unai-gomez",
+          "name": "Unai Gómez",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Athletic%20Bilbao%20season&oldid=1392956833",
+          "sourcePage": "2026–27 Athletic Bilbao season",
+          "sourceRevision": "1392956833",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x1-urko-izeta",
+          "name": "Urko Izeta",
+          "position": "FW",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Athletic%20Bilbao%20season&oldid=1392956833",
+          "sourcePage": "2026–27 Athletic Bilbao season",
+          "sourceRevision": "1392956833",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x1-mikel-vesga",
+          "name": "Mikel Vesga",
+          "position": "MF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Athletic%20Bilbao%20season&oldid=1392956833",
+          "sourcePage": "2026–27 Athletic Bilbao season",
+          "sourceRevision": "1392956833",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x1-julen-agirrezabala",
+          "name": "Julen Agirrezabala",
+          "position": "GK",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Athletic%20Bilbao%20season&oldid=1392956833",
+          "sourcePage": "2026–27 Athletic Bilbao season",
+          "sourceRevision": "1392956833",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x1-andoni-gorosabel",
+          "name": "Andoni Gorosabel",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Athletic%20Bilbao%20season&oldid=1392956833",
+          "sourcePage": "2026–27 Athletic Bilbao season",
+          "sourceRevision": "1392956833",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x1-adama-boiro",
+          "name": "Adama Boiro",
+          "position": "DF",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Athletic%20Bilbao%20season&oldid=1392956833",
+          "sourcePage": "2026–27 Athletic Bilbao season",
+          "sourceRevision": "1392956833",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
+          "id": "l2x1-unai-vencedor",
+          "name": "Unai Vencedor",
+          "position": "MF",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Athletic%20Bilbao%20season&oldid=1392956833",
           "sourcePage": "2026–27 Athletic Bilbao season",
           "sourceRevision": "1392956833",
@@ -24571,7 +25916,7 @@
         },
         {
           "id": "l4x1-nico-gonzalez",
-          "name": "Nico González]]",
+          "name": "Nico González",
           "position": "RW/LW",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Juventus%20FC%20season&oldid=1393735576",
           "sourcePage": "2026–27 Juventus FC season",
@@ -25492,7 +26837,7 @@
         },
         {
           "id": "l2x10-andres-garcia",
-          "name": "Andrés García]]",
+          "name": "Andrés García",
           "position": "DF",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Getafe%20CF%20season&oldid=1393530338",
           "sourcePage": "2026–27 Getafe CF season",
@@ -25532,7 +26877,7 @@
         },
         {
           "id": "l2x10-luis-milla",
-          "name": "Luis Milla]]",
+          "name": "Luis Milla",
           "position": "MF",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Getafe%20CF%20season&oldid=1393530338",
           "sourcePage": "2026–27 Getafe CF season",
@@ -25552,7 +26897,7 @@
         },
         {
           "id": "l2x10-peter-gonzalez",
-          "name": "Peter González]]",
+          "name": "Peter González",
           "position": "MF",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Getafe%20CF%20season&oldid=1393530338",
           "sourcePage": "2026–27 Getafe CF season",
@@ -25659,7 +27004,7 @@
         },
         {
           "id": "l2x13-vice-captain",
-          "name": "vice-captain]])",
+          "name": "vice-captain )",
           "position": "CB",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Elche%20CF%20season&oldid=1392828486",
           "sourcePage": "2026–27 Elche CF season",
@@ -25679,7 +27024,7 @@
         },
         {
           "id": "l2x13-ruben-sanchez",
-          "name": "Rubén Sánchez]]",
+          "name": "Rubén Sánchez",
           "position": "RB",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Elche%20CF%20season&oldid=1392828486",
           "sourcePage": "2026–27 Elche CF season",
@@ -25749,7 +27094,7 @@
         },
         {
           "id": "l2x13-gonzalo-villar",
-          "name": "Gonzalo Villar]]",
+          "name": "Gonzalo Villar",
           "position": "CM",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Elche%20CF%20season&oldid=1392828486",
           "sourcePage": "2026–27 Elche CF season",
@@ -25906,7 +27251,7 @@
         },
         {
           "id": "l2x17-pablo-martinez",
-          "name": "Pablo Martínez]]",
+          "name": "Pablo Martínez",
           "position": "MF",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20M%C3%A1laga%20CF%20season&oldid=1391167923",
           "sourcePage": "2026–27 Málaga CF season",
@@ -25926,7 +27271,7 @@
         },
         {
           "id": "l2x17-juan-cruz",
-          "name": "Juan Cruz]]",
+          "name": "Juan Cruz",
           "position": "MF",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20M%C3%A1laga%20CF%20season&oldid=1391167923",
           "sourcePage": "2026–27 Málaga CF season",
@@ -25946,7 +27291,7 @@
         },
         {
           "id": "l2x17-jose-salinas",
-          "name": "José Salinas]]",
+          "name": "José Salinas",
           "position": "MF",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20M%C3%A1laga%20CF%20season&oldid=1391167923",
           "sourcePage": "2026–27 Málaga CF season",
@@ -26065,16 +27410,6 @@
         "type": "season-page"
       },
       "players": [
-        {
-          "id": "rma-football-kit",
-          "name": "{{Football kit",
-          "position": "GK",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Real%20Madrid%20CF%20season&oldid=1393881282",
-          "sourcePage": "2026–27 Real Madrid CF season",
-          "sourceRevision": "1393881282",
-          "sourceLanguage": "en",
-          "license": "CC-BY-SA-4.0"
-        },
         {
           "id": "rma-marc-cucurella",
           "name": "Marc Cucurella",
