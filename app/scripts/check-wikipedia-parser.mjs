@@ -80,6 +80,21 @@ const annotationTable = `== Squad ==
 const annotations = parseSquad(annotationTable, likely);
 assert.deepEqual(annotations.map(player => player.name), ["Alisson Becker", "Virgil van Dijk"],
   "player links must win over linked captain annotations");
+const sortNameTable = `== Squad ==
+{| class="wikitable"
+|-
+! No. !! Pos. !! Player
+|-
+| 1 || GK || {{sortname|Alisson Becker}} ({{nowrap|[[vice-captain]]}})
+|-
+| 4 || DF || {{sortname|Virgil|van Dijk}} ({{nowrap|[[captain]]}})
+|-
+|}
+`;
+const sortNames = parseSquad(sortNameTable, likely);
+assert.deepEqual(sortNames.map(player => player.name), ["Alisson Becker", "Virgil van Dijk"],
+  "sortname templates must preserve player names while dropping role labels");
+
 
 
 
