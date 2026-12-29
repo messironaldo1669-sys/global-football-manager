@@ -16,7 +16,7 @@ permissions:
 
 concurrency:
   group: refresh-public-squads
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   refresh:
