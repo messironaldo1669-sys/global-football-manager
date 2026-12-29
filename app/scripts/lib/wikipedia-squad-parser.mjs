@@ -88,7 +88,7 @@ function parsePlayerName(cell) {
     .replace(/\s+/g, " ").trim();
 }
 function cleanTableCell(value) {
-  return value.replace(/^[^|]*\|\s*(?=[^|])/,"").trim();
+  return value.replace(/^(?:style|class|rowspan|colspan|scope|data-[a-z0-9_-]+)\s*=\s*[^|]*\|\s*/i, "").trim();
 }
 
 function splitTableCells(value) {
