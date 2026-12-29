@@ -1,0 +1,167 @@
+function parsePosition(cell) {
+  const codes = [...cell.matchAll(/\|([A-Z]{1,3})\]\]/g)].map(match => match[1]);
+  const allowed = new Set(["GK", "G", "CB", "LB", "RB", "WB", "LWB", "RWB", "DM", "CM", "AM", "LM", "RM", "LW", "RW", "CF", "ST", "DF", "MF", "FW"]);
+  const found = [...new Set(codes.filter(code => allowed.has(code)))];
+  if (found.length) return found.join("/");
+  const plain = cell.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, "$2").toLowerCase();
+  const plainCodes = plain.toUpperCase().match(/\b(GK|G|CB|LB|RB|WB|LWB|RWB|DM|CM|AM|LM|RM|LW|RW|CF|ST|DF|MF|FW)\b/g) ?? [];
+  if (plainCodes.length) return [...new Set(plainCodes)].join("/");
+  if (plain.includes("goalkeeper")) return "GK";
+  if (plain.includes("defender")) return "DF";
+  if (plain.includes("midfielder")) return "MF";
+  if (plain.includes("forward") || plain.includes("striker")) return "FW";
+  return "";
+}
+
+function parseAge(cells) {
+  for (const cell of cells) {
+    const templates = [...cell.matchAll(/\{\{\s*(?:birth date and age2?|birth date)\s*\|([^{}]+)\}\}/gi)];
+    for (const template of templates) {
+      const args = template[1].split("|").map(value => value.trim());
+      const dates = [];
+      for (let index = 0; index <= args.length - 3; index++) {
+        const year = Number(args[index]), month = Number(args[index + 1]), day = Number(args[index + 2]);
+        if (year >= 1900 && year <= 2026 && month >= 1 && month <= 12 && day >= 1 && day <= 31) dates.push({ year, month, day });
+      }
+      const birth = dates.at(-1);
+      if (birth) {
+        let age = 2026 - birth.year;
+        if (birth.month > 12 || (birth.month === 12 && birth.day > 29)) age--;
+        if (age >= 15 && age <= 50) return age;
+      }
+    }
+    const iso = cell.match(/\b((?:19|20)\d{2})-(\d{1,2})-(\d{1,2})\b/);
+    if (iso) {
+      let age = 2026 - Number(iso[1]);
+      if (Number(iso[2]) > 12 || (Number(iso[2]) === 12 && Number(iso[3]) > 29)) age--;
+      if (age >= 15 && age <= 50) return age;
+    }
+  }
+  return null;
+}
+
+function parsePlayerName(cell) {
+  const match = cell.match(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/);
+  const value = match ? (match[2] ?? match[1]) : cell;
+  return value.replace(/<ref[^>]*>[\s\S]*?<\/ref>/gi, "")
+    .replace(/<[^>]+>/g, "")
+    .replace(/\{\{[^{}]*\}\}/g, "")
+    .replace(/'''?/g, "")
+    .replace(/&nbsp;|&#160;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/\s*\([^)]*(?:captain|vice-captain|loan)[^)]*\)\s*/gi, " ")
+    .trim();
+}
+
+function cleanTableCell(value) {
+  return value.replace(/^[^|]*\|\s*(?=[^|])/,"").trim();
+}
+
+function tableRows(table) {
+  const chunks = table.split(/\n\|-[^\n]*\n/);
+  const headers = [];
+  const rows = [];
+  for (const chunk of chunks) {
+    const cells = [];
+    for (const line of chunk.split(/\r?\n/)) {
+      if (line.startsWith("!")) {
+        const header = line.slice(1).trim();
+        headers.push(...header.split(/\s*!!\s*/).map(cleanTableCell));
+        continue;
+      }
+      if (!line.startsWith("|")) continue;
+      const content = line.slice(1).trim();
+      if (!content || content === "}") continue;
+      cells.push(...content.split(/\s*\|\|\s*/).map(cleanTableCell));
+    }
+    if (cells.length) rows.push({ cells, headers: [...headers] });
+  }
+  return rows;
+}
+
+function parseTemplateSquad(wikitext) {
+  const players = [];
+  const templateNames = new Set(["football squad player", "football squad player2", "fb squad player", "squad player"]);
+  let cursor = 0;
+  while ((cursor = wikitext.indexOf("{{", cursor)) >= 0) {
+    let depth = 0, end = cursor;
+    for (; end < wikitext.length - 1; end++) {
+      if (wikitext.slice(end, end + 2) === "{{") { depth++; end++; continue; }
+      if (wikitext.slice(end, end + 2) === "}}") { depth--; end++; if (depth === 0) break; }
+    }
+    if (depth !== 0) break;
+    const body = wikitext.slice(cursor + 2, end - 1);
+    const split = body.indexOf("|");
+    const templateName = (split < 0 ? body : body.slice(0, split)).trim().toLowerCase();
+    if (templateNames.has(templateName)) {
+      const args = split < 0 ? "" : body.slice(split + 1);
+      const positionMatch = args.match(/(?:^|\|)\s*(?:pos|position)\s*=\s*([A-Z]{1,3})\b/i)
+        ?? args.match(/(?:^|\|)\s*(GK|CB|LB|RB|WB|DM|CM|AM|LW|RW|CF|ST|DF|MF|FW)\s*(?:\||$)/i);
+      const linkMatch = args.match(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/);
+      if (positionMatch && linkMatch) {
+        const name = (linkMatch[2] ?? linkMatch[1]).replace(/<[^>]+>/g, "").trim();
+        const position = parsePosition(positionMatch[1]);
+        if (name && position) players.push({ name, position, age: parseAge([args]) });
+      }
+    }
+    cursor = end + 1;
+  }
+  return players;
+}
+
+function parseSquad(wikitext, isLikelyPlayerName = () => true) {
+  const headings = [
+    /^={2,3}\s*First[- ]team squad\s*={2,3}\s*$/im,
+    /^={2,3}\s*First[- ]team\s*={2,3}\s*$/im,
+    /^={2,3}\s*Current squad\s*={2,3}\s*$/im,
+    /^={2,3}\s*Current team\s*={2,3}\s*$/im,
+    /^={2}\s*Squad statistics\s*={2}\s*$/im,
+    /^={2}\s*Squad\s*={2}\s*$/im,
+    /^={2}\s*Players\s*={2}\s*$/im,
+    /^={3}\s*Squad\s*={3}\s*$/im
+  ];
+  let section = "";
+  for (const headingPattern of headings) {
+    const match = headingPattern.exec(wikitext);
+    if (!match) continue;
+    const level = match[0].match(/^=+/)[0].length;
+    const rest = wikitext.slice(match.index + match[0].length);
+    const stopLevel = level === 3 ? 2 : level;
+    const nextHeading = new RegExp("^={" + stopLevel + "}[^\\n]*?={" + stopLevel + "}\\s*$", "m").exec(rest);
+    section = nextHeading ? rest.slice(0, nextHeading.index) : rest;
+    break;
+  }
+  const tablePattern = /\{\|[\s\S]*?\n\|\}/g;
+  const sectionTables = section ? [...section.matchAll(tablePattern)].map(match => match[0]) : [];
+  const pageTables = [...wikitext.matchAll(tablePattern)].map(match => match[0]);
+  const tables = sectionTables.length ? sectionTables : pageTables;
+  const players = parseTemplateSquad(section || wikitext);
+  const nameHeaders = /^(?:player|name|footballer|squad member|spieler|joueur|jugador|giocatore|jogador|spelare|spelers|naam)$/i;
+  const positionHeaders = /^(?:pos\.?|position|positions|posicion|posición|positione|posizione|posizione di gioco)$/i;
+  for (const { cells, headers } of tables.flatMap(tableRows)) {
+    if (cells.length < 2) continue;
+    let positionIndex = headers.findIndex(header => positionHeaders.test(header.replace(/<[^>]+>/g, "").trim()));
+    let nameIndex = headers.findIndex(header => nameHeaders.test(header.replace(/<[^>]+>/g, "").trim()));
+    if (positionIndex < 0) positionIndex = cells.findIndex(cell => parsePosition(cell));
+    if (nameIndex < 0 || nameIndex === positionIndex) {
+      nameIndex = cells.findIndex((cell, index) => index !== positionIndex && cell.includes("[[") && !/flagicon/i.test(cell));
+    }
+    if (nameIndex < 0 && positionIndex >= 0) {
+      nameIndex = cells.findIndex((cell, index) => index > positionIndex && !/^(?:[A-Z]{3}|[0-9]+)$/.test(cell.trim()) && !/flagicon|flag\b/i.test(cell));
+    }
+    if (nameIndex < 0 || positionIndex < 0 || nameIndex === positionIndex) continue;
+    const name = parsePlayerName(cells[nameIndex]);
+    const position = parsePosition(cells[positionIndex]);
+    if (!name || !position || name.length > 80) continue;
+    players.push({ name, position, age: parseAge(cells) });
+  }
+  const seen = new Set();
+  return players.filter(player => isLikelyPlayerName(player.name)).filter(player => {
+    const key = player.name.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+export { parseSquad };
