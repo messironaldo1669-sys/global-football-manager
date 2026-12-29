@@ -117,7 +117,7 @@ function squadFrom(c, importedSquads = []){
    const marketPlayer=MARKET.find(candidate=>candidate[0]===player.name);
    const age=player.age??old?.[4]??PLAYER_AGES[player.name]??(i<11?26:22);
    const ageFactor=age>30?0.62:age<22?1.18:1;
-   const positionAdjustment=({GK:-1,GK2:-1,CB:-1,LB:-2,RB:-2,WB:-1,DM:0,CM:0,AM:1,LW:1,RW:1,W:1,ST:1,CF:1})[player.position]??0;
+   const positionAdjustment=({GK:-1,CB:-1,LB:-2,RB:-2,WB:-1,DM:0,CM:0,AM:1,LW:1,RW:1,W:1,ST:1,CF:1})[player.position]??0;
    const depthAdjustment=i<11?0:i<18?-3:-6;
    const ageAdjustment=age>=34?-4:age>=30?-2:age<=21?1:0;
    const nameSeed=[...player.name].reduce((sum,char)=>sum+char.charCodeAt(0),0);
