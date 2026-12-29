@@ -21,3 +21,5 @@ Refresh missing 2026/27 club squads after game migration update: 2026-12-29.
 Run stricter player-name validation and refresh sourced squads: 2026-12-29T20:55Z.
 
 Re-parse unchanged source revisions after removing club-name contamination: 2026-12-29T20:58Z.
+
+Clean all retained historical import rows before merging refreshed pages: 2026-12-29T21:00Z.
