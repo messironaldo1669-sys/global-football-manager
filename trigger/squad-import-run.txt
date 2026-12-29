@@ -15,3 +15,5 @@ Batched club-page search run: 2026-12-29.
 Fix batched fallback target initialization.
 Retry-After-aware import run: 2026-12-29.
 Multilingual season-page import: 2026-12-29.
+
+Refresh missing 2026/27 club squads after game migration update: 2026-12-29.
