@@ -65,7 +65,13 @@ function parsePlayerName(cell) {
     .replace(/<[^>]+>/g, "")
     .replace(/'''?/g, "")
     .replace(/&nbsp;|&#160;/gi, " ")
-    .replace(/&amp;/gi, "&");
+    .replace(/&amp;/gi, "&")
+    .replace(/\s*\([^)]*(?:vice[- ]?captain|captain|loan)[^)]*\)\s*/gi, " ");
+  const sortName = cleaned.match(/\{\{\s*sortname\s*\|([^{}]+)\}\}/i);
+  if (sortName) {
+    const parts = sortName[1].split("|").map(part => part.trim()).filter(Boolean);
+    if (parts.length) return parts.slice(0, 2).join(" ").replace(/\s+/g, " ").trim();
+  }
   const links = [...cleaned.matchAll(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g)];
   const match = links.find(item => {
     const target = item[1].trim();
@@ -73,11 +79,12 @@ function parsePlayerName(cell) {
     return !/^(?:file|image|category|wikipedia):/i.test(target)
       && !/^(?:vice[- ]?captain|captain|loan|on loan)$/i.test(label);
   });
-  const value = match ? (match[2] ?? match[1]) : stripTemplates(cleaned).replace(/\[\[|\]\]/g, " ");
+  if (match) return (match[2] ?? match[1]).replace(/\s+/g, " ").trim();
+  const plainTemplate = cleaned.match(/\{\{\s*(?:nowrap|nobold|small|plainlist|player|footballer)\s*\|([^{}]+)\}\}/i);
+  const value = plainTemplate ? plainTemplate[1] : stripTemplates(cleaned);
   return value
     .replace(/\{\{[^{}]*\}\}/g, " ")
-    .replace(/\s*\([^)]*(?:captain|vice-captain|loan)[^)]*\)\s*/gi, " ")
-    .replace(/\]\]|\[\[/g, " ")
+    .replace(/\[\[|\]\]/g, " ")
     .replace(/\s+/g, " ").trim();
 }
 function cleanTableCell(value) {
