@@ -334,7 +334,7 @@ const nonPlayerTokens = new Set([
   "racing", "eagles", "news", "wanderers", "rovers", "albion", "hotspur", "stade",
   "olympique", "first", "team", "fc", "cf", "afc"
 ]);
-const singleNamePlayers = new Set(["allan", "endrick", "neymar", "pele", "kaka", "hulk", "fred", "rodri", "nani"]);
+const singleNamePlayers = new Set(["allan", "endrick", "neymar", "pele", "kaka", "hulk", "fred", "rodri", "nani", "ruan", "maestro"]);
 function isLikelyPlayerName(name) {
   const key = normalize(name);
   if (!key || knownClubNames.has(key) || nonPlayerNames.has(key)) return false;
