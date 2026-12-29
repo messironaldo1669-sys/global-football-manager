@@ -23,3 +23,5 @@ Run stricter player-name validation and refresh sourced squads: 2026-12-29T20:55
 Re-parse unchanged source revisions after removing club-name contamination: 2026-12-29T20:58Z.
 
 Clean all retained historical import rows before merging refreshed pages: 2026-12-29T21:00Z.
+
+Align the parser and validator so real player surnames are retained: 2026-12-29T21:03Z.
