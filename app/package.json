@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "bun run check:logic && bun run check:europe && bun run check:youth && bun run check:squads && bun run check:game-data && tsc --noEmit && bun run scripts/build.mjs",
+    "build": "bun run check:logic && bun run check:europe && bun run check:youth && bun run check:squads && bun run check:game-data && bun run check:features && tsc --noEmit && bun run scripts/build.mjs",
     "dev": "wrangler dev",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
@@ -15,7 +15,8 @@
     "audit:club-membership": "node scripts/audit-club-membership.mjs",
     "probe:squad-source": "node scripts/probe-squad-source.mjs",
     "import:wikipedia-squads": "node scripts/import-wikipedia-squads.mjs",
-    "start": "bun run server.js"
+    "start": "bun run server.js",
+    "check:features": "node scripts/check-features.mjs"
   },
   "devDependencies": {
     "@cloudflare/vitest-pool-workers": "0.20.1",
