@@ -28,7 +28,7 @@ function tacticSlots(){
  const shape=({'4-3-3':[1,4,3,3],'4-2-3-1':[1,4,2,3,1],'4-4-2':[1,4,4,2],'3-5-2':[1,3,5,2],'5-3-2':[1,5,3,2]})[view.tactic]||[1,4,3,3];
  const five=shape.length===5,byId=new Map(view.squad.map(p=>[p.id,p]));
  const players=(view.lineup||[]).map((id,lineupIndex)=>({player:byId.get(id),lineupIndex})).filter(x=>x.player);
- const rank=p=>{const pos=String(p.pos||'').split('/');if(pos.includes('GK')||pos.includes('G'))return 0;if(pos.some(x=>['CB','LB','RB','LWB','RWB','DF'].includes(x)))return 1;if(five){if(pos.some(x=>['ST','CF','FW'].includes(x)))return 4;if(pos.some(x=>['AM','LM','RM','LW','RW','WF'].includes(x)))return 3;return 2;}if(pos.some(x=>['ST','CF','FW'].includes(x)))return 3;return 2;};
+ const rank=p=>{const pos=String(p.pos||'').split('/');if(pos.includes('GK')||pos.includes('G'))return 0;if(pos.some(x=>['CB','LB','RB','LWB','RWB','DF'].includes(x)))return 1;if(five){if(pos.some(x=>['ST','CF','FW'].includes(x)))return 4;if(pos.some(x=>['AM','LM','RM','LW','RW','WF'].includes(x)))return 3;return 2;}if(pos.some(x=>['ST','CF','FW'].includes(x)))return 3;if(view.tactic==='4-3-3'&&pos.some(x=>['LW','RW','WF'].includes(x)))return 3;return 2;};
  players.sort((a,b)=>rank(a.player)-rank(b.player)||b.player.rating-a.player.rating);
  let cursor=0;
  return shape.flatMap((count,lineIndex)=>{const line=players.slice(cursor,cursor+count);cursor+=count;const y=91-(lineIndex/(shape.length-1))*78;return line.map((slot,index)=>({...slot,lineIndex,x:(index+1)/(line.length+1)*100,y,role:five?['Kaleci','Savunma','Ön libero','Hücum hattı','Santrfor'][lineIndex]:['Kaleci','Savunma','Orta saha','Hücum hattı'][lineIndex]}));});
