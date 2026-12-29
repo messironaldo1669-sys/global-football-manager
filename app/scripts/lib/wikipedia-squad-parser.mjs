@@ -67,7 +67,12 @@ function parsePlayerName(cell) {
     .replace(/&nbsp;|&#160;/gi, " ")
     .replace(/&amp;/gi, "&");
   const links = [...cleaned.matchAll(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g)];
-  const match = links.reverse().find(item => !/^(?:file|image|category|wikipedia):/i.test(item[1].trim()));
+  const match = links.find(item => {
+    const target = item[1].trim();
+    const label = (item[2] ?? target).trim();
+    return !/^(?:file|image|category|wikipedia):/i.test(target)
+      && !/^(?:vice[- ]?captain|captain|loan|on loan)$/i.test(label);
+  });
   const value = match ? (match[2] ?? match[1]) : stripTemplates(cleaned).replace(/\[\[|\]\]/g, " ");
   return value
     .replace(/\{\{[^{}]*\}\}/g, " ")
