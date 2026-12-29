@@ -369,128 +369,11 @@ for (let index = 0; index < fallbackMatches.length; index += 20) {
 }
 
 
-async function wikidataJson(url, options = {}) {
-  const response = await fetch(url, {
-    ...options,
-    headers: { "user-agent": "GlobalFootballManager/1.0 (free squad data)", ...(options.headers ?? {}) },
-    signal: AbortSignal.timeout(45000)
-  });
-  if (!response.ok) throw new Error("Wikidata HTTP " + response.status);
-  return response.json();
-}
-function wikidataPosition(label = "") {
-  const value = normalize(label);
-  if (/goalkeeper|goal keep|keeper/.test(value)) return "GK";
-  if (/centre back|center back|central defender|sweeper|defender|full back|wing back|left back|right back/.test(value)) return "CB";
-  if (/left winger|right winger|winger|wide midfielder/.test(value)) return "W";
-  if (/striker|centre forward|center forward|forward|second striker/.test(value)) return "ST";
-  if (/defensive midfielder|holding midfielder/.test(value)) return "DM";
-  if (/attacking midfielder|offensive midfielder/.test(value)) return "AM";
-  if (/midfielder|central midfield/.test(value)) return "CM";
-  return null;
-}
-async function importWikidataSquads() {
-  const current = new Map(imported.map(entry => [entry.id, entry]));
-  const targets = gameClubs.filter(club => {
-    const entry = current.get(club.id);
-    return !entry || entry.players.length < 18 || entry.completeness !== "reconstructed";
-  });
-  const entities = [];
-  for (let index = 0; index < targets.length; index++) {
-    const club = targets[index];
-    try {
-      const data = await wikidataJson("https://www.wikidata.org/w/api.php?" + new URLSearchParams({
-        action: "wbsearchentities", search: club.name, language: "en", uselang: "en",
-        type: "item", limit: "8", format: "json", origin: "*"
-      }));
-      const candidates = (data.search ?? []).filter(item =>
-        /football club|association football|soccer club|football team/i.test(item.description ?? "")
-      );
-      const exact = candidates.find(item => canonicalName(item.label) === canonicalName(club.name));
-      const contained = candidates.find(item => canonicalName(item.label).includes(canonicalName(club.name))
-        || canonicalName(club.name).includes(canonicalName(item.label)));
-      const selected = exact ?? contained;
-      if (selected) entities.push({ club, qid: selected.id, label: selected.label });
-    } catch (error) {
-      errors.push({ club: club.name, reason: "wikidata_entity_lookup: " + String(error) });
-    }
-    if (index % 8 === 7) await new Promise(resolve => setTimeout(resolve, 1000));
-  }
-  let added = 0;
-  for (let index = 0; index < entities.length; index += 25) {
-    const batch = entities.slice(index, index + 25);
-    const values = batch.map(item => "wd:" + item.qid).join(" ");
-    const query = "SELECT ?player ?playerLabel ?club ?clubLabel ?positionLabel ?birth WHERE {\n" +
-      "VALUES ?club { " + values + " }\n" +
-      "?player p:P54 ?membership . ?membership ps:P54 ?club .\n" +
-      "FILTER NOT EXISTS { ?membership pq:P582 ?ended . }\n" +
-      "?player wdt:P106 wd:Q937857 . ?player wdt:P413 ?position .\n" +
-      "OPTIONAL { ?player wdt:P569 ?birth . }\n" +
-      'SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }\n}';
-    try {
-      const data = await wikidataJson("https://query.wikidata.org/sparql?" + new URLSearchParams({ query, format: "json" }), {
-        headers: { accept: "application/sparql-results+json" }
-      });
-      const byQid = new Map(batch.map(item => [item.qid, item]));
-      const playersByClub = new Map();
-      for (const row of data.results?.bindings ?? []) {
-        const qid = row.club.value.split("/").pop();
-        const item = byQid.get(qid);
-        const name = row.playerLabel?.value?.trim();
-        const position = wikidataPosition(row.positionLabel?.value);
-        if (!item || !name || !position || name.length > 80) continue;
-        const list = playersByClub.get(item.club.id) ?? [];
-        if (!list.some(player => normalize(player.name) === normalize(name))) {
-          const birth = row.birth?.value?.slice(0, 10);
-          let age;
-          if (birth && /^\d{4}-\d{2}-\d{2}$/.test(birth)) {
-            age = 2026 - Number(birth.slice(0, 4));
-            if (birth.slice(5) > "12-29") age--;
-            if (age < 15 || age > 50) age = undefined;
-          }
-          list.push({
-            id: item.club.id + "-" + normalize(name).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
-            name, position, ...(age ? { age } : {}),
-            sourceUrl: "https://www.wikidata.org/wiki/" + row.player.value.split("/").pop(),
-            sourcePage: row.player.value.split("/").pop(),
-            sourceRevision: "live-query", sourceLanguage: "en", license: "CC0"
-          });
-          playersByClub.set(item.club.id, list);
-        }
-      }
-      for (const item of batch) {
-        const players = playersByClub.get(item.club.id) ?? [];
-        if (players.length < 11 || !players.some(player => player.position === "GK")) continue;
-        const candidate = {
-          id: item.club.id, name: item.club.name, league: item.club.league, season: SEASON,
-          completeness: players.length >= 18 ? "reconstructed" : "incomplete",
-          source: { url: "https://query.wikidata.org/", page: item.label, revision: "live-query", license: "CC0", language: "en", type: "wikidata-current-membership" },
-          players: players.slice(0, 45)
-        };
-        const old = current.get(item.club.id);
-        if (!old || candidate.players.length > old.players.length + 3
-          || (old.completeness === "incomplete" && candidate.completeness === "reconstructed")) {
-          current.set(item.club.id, candidate);
-          added++;
-        }
-      }
-    } catch (error) {
-      errors.push({ club: batch.map(item => item.club.name).join(", "), reason: "wikidata_squad_query: " + String(error) });
-    }
-    if (index + 25 < entities.length) await new Promise(resolve => setTimeout(resolve, 3000));
-  }
-  imported.splice(0, imported.length, ...current.values());
-  return { clubsMatched: entities.length, squadsAddedOrImproved: added };
-}
-const wikidataReport = await importWikidataSquads();
-
 const report = {
   mode: process.argv.includes("--write") ? "write" : "dry-run",
   season: SEASON,
   gameClubs: gameClubs.length,
   seasonPagesFound: pageTitles.length,
-  wikidataClubEntitiesMatched: wikidataReport.clubsMatched,
-  wikidataSquadsAddedOrImproved: wikidataReport.squadsAddedOrImproved,
   pageMatches: matches.length,
   fallbackClubPagesFound: fallbackMatches.length,
   fallbackSquadsAddedOrImproved: fallbackImported,
@@ -523,13 +406,13 @@ if (process.argv.includes("--write")) {
     season: SEASON,
     status: "partial_import",
     sourcePolicy: "Free public sources only. Wikipedia-derived squad text is CC BY-SA 4.0 and must retain attribution and ShareAlike terms.",
-    sources: ["wikipedia-squad-pages", "wikidata-current-membership"],
+    sources: ["wikipedia-squad-pages"],
     clubs: [...map.values()],
     notes: [
       "Wikipedia contributors are credited through each source page and revision URL.",
       "Squads are reconstructed from cited first-team tables, not independently attested as complete.",
-      "Every Wikipedia-derived player row preserves source attribution and CC BY-SA 4.0; Wikidata-derived rows are CC0.",
-      "Wikidata membership imports require an active (no end-date) club-membership statement, footballer occupation and a sourced playing-position statement; no country-only membership is guessed."
+      "Every player row preserves its own source URL, page, revision and CC BY-SA 4.0 licence.",
+      "Changes are limited to table parsing and name normalisation; no club membership is guessed from country-only datasets."
     ]
   };
   await writeFile(path, JSON.stringify(output, null, 2) + "\n");
