@@ -115,9 +115,13 @@ function squadFrom(c, importedSquads = []){
   return roster.map((player,i)=>{
    const old=legacyByName.get(player.name);
    const marketPlayer=MARKET.find(candidate=>candidate[0]===player.name);
-   const rating=marketPlayer?.[2]??old?.[2]??Math.max(55,Math.min(91,Math.round(c.rating-(i<11?1:5)+((i*7)%5)-2)));
    const age=player.age??old?.[4]??PLAYER_AGES[player.name]??(i<11?26:22);
    const ageFactor=age>30?0.62:age<22?1.18:1;
+   const positionAdjustment=({GK:-1,GK2:-1,CB:-1,LB:-2,RB:-2,WB:-1,DM:0,CM:0,AM:1,LW:1,RW:1,W:1,ST:1,CF:1})[player.position]??0;
+   const depthAdjustment=i<11?0:i<18?-3:-6;
+   const ageAdjustment=age>=34?-4:age>=30?-2:age<=21?1:0;
+   const nameSeed=[...player.name].reduce((sum,char)=>sum+char.charCodeAt(0),0);
+   const rating=marketPlayer?.[2]??old?.[2]??Math.max(48,Math.min(90,Math.round(c.rating-5+positionAdjustment+depthAdjustment+ageAdjustment+(nameSeed%7)-3)));
    const value=PLAYER_MARKET_VALUES[player.name]??marketPlayer?.[3]??old?.[3]??Math.max(0.2,+((rating*rating/1100)*ageFactor).toFixed(1));
    return {
     id:player.id,name:player.name,pos:player.position,rating,baseRating:rating,
@@ -127,7 +131,7 @@ function squadFrom(c, importedSquads = []){
     potential:Math.min(94,rating+(age<22?10:age<25?7:age<28?4:2)),
     sourceStatus:"sourced_name_position",sourceUrl:player.sourceUrl,sourcePage:player.sourcePage,
     sourceRevision:player.sourceRevision,sourceLicense:player.license,
-    ratingSource:"game_estimate",ageSource:player.age?"source":"game_estimate",valueSource:"game_estimate"
+    ratingSource:marketPlayer?"market_reference":old?"club_roster_reference":"club_strength_estimate",ageSource:player.age?"source":"game_estimate",valueSource:"game_estimate"
    };
   });
  }
