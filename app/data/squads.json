@@ -904,6 +904,16 @@
           "license": "CC-BY-SA-4.0"
         },
         {
+          "id": "ars-cristhian-mosquera",
+          "name": "Cristhian Mosquera",
+          "position": "CB/RB",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Arsenal%20F.C.%20season&oldid=1393776071",
+          "sourcePage": "2026–27 Arsenal F.C. season",
+          "sourceRevision": "1393776071",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
           "id": "ars-ben-white",
           "name": "Ben White",
           "position": "RB/CB",
@@ -10343,294 +10353,54 @@
       "name": "Roma",
       "league": "Serie A",
       "season": "2026/27",
-      "completeness": "reconstructed",
+      "completeness": "incomplete",
       "source": {
-        "url": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
-        "page": "2026–27 AS Roma season",
-        "revision": "1393024457",
+        "url": "https://it.wikipedia.org/w/index.php?title=BC%20Roma%202026-2027&oldid=153665549",
+        "page": "BC Roma 2026-2027",
+        "revision": "153665549",
         "license": "CC-BY-SA-4.0",
-        "language": "en",
+        "language": "it",
         "type": "season-page"
       },
       "players": [
         {
-          "id": "l4x3-devis-vasquez",
-          "name": "Devis Vásquez",
-          "position": "GK",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
-          "sourcePage": "2026–27 AS Roma season",
-          "sourceRevision": "1393024457",
-          "sourceLanguage": "en",
+          "id": "l4x3-gerald-ayayi",
+          "name": "Gérald Ayayi",
+          "position": "G",
+          "sourceUrl": "https://it.wikipedia.org/w/index.php?title=BC%20Roma%202026-2027&oldid=153665549",
+          "sourcePage": "BC Roma 2026-2027",
+          "sourceRevision": "153665549",
+          "sourceLanguage": "it",
           "license": "CC-BY-SA-4.0"
         },
         {
-          "id": "l4x3-giorgio-de-marzi",
-          "name": "Giorgio De Marzi",
-          "position": "GK",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
-          "sourcePage": "2026–27 AS Roma season",
-          "sourceRevision": "1393024457",
-          "sourceLanguage": "en",
+          "id": "l4x3-michael-iuzzolino",
+          "name": "Michael Iuzzolino",
+          "position": "G",
+          "sourceUrl": "https://it.wikipedia.org/w/index.php?title=BC%20Roma%202026-2027&oldid=153665549",
+          "sourcePage": "BC Roma 2026-2027",
+          "sourceRevision": "153665549",
+          "sourceLanguage": "it",
           "license": "CC-BY-SA-4.0"
         },
         {
-          "id": "l4x3-pierluigi-gollini",
-          "name": "Pierluigi Gollini",
-          "position": "GK",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
-          "sourcePage": "2026–27 AS Roma season",
-          "sourceRevision": "1393024457",
-          "sourceLanguage": "en",
+          "id": "l4x3-erik-stevenson",
+          "name": "Erik Stevenson",
+          "position": "G",
+          "sourceUrl": "https://it.wikipedia.org/w/index.php?title=BC%20Roma%202026-2027&oldid=153665549",
+          "sourcePage": "BC Roma 2026-2027",
+          "sourceRevision": "153665549",
+          "sourceLanguage": "it",
           "license": "CC-BY-SA-4.0"
         },
         {
-          "id": "l4x3-mile-svilar",
-          "name": "Mile Svilar",
-          "position": "GK",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
-          "sourcePage": "2026–27 AS Roma season",
-          "sourceRevision": "1393024457",
-          "sourceLanguage": "en",
-          "license": "CC-BY-SA-4.0"
-        },
-        {
-          "id": "l4x3-devyne-rensch",
-          "name": "Devyne Rensch",
-          "position": "LWB",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
-          "sourcePage": "2026–27 AS Roma season",
-          "sourceRevision": "1393024457",
-          "sourceLanguage": "en",
-          "license": "CC-BY-SA-4.0"
-        },
-        {
-          "id": "l4x3-konstantinos-koulierakis",
-          "name": "Konstantinos Koulierakis",
-          "position": "CB",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
-          "sourcePage": "2026–27 AS Roma season",
-          "sourceRevision": "1393024457",
-          "sourceLanguage": "en",
-          "license": "CC-BY-SA-4.0"
-        },
-        {
-          "id": "l4x3-evan-ndicka",
-          "name": "Evan Ndicka",
-          "position": "CB",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
-          "sourcePage": "2026–27 AS Roma season",
-          "sourceRevision": "1393024457",
-          "sourceLanguage": "en",
-          "license": "CC-BY-SA-4.0"
-        },
-        {
-          "id": "l4x3-nahuel-molina",
-          "name": "Nahuel Molina",
-          "position": "LWB",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
-          "sourcePage": "2026–27 AS Roma season",
-          "sourceRevision": "1393024457",
-          "sourceLanguage": "en",
-          "license": "CC-BY-SA-4.0"
-        },
-        {
-          "id": "l4x3-mario-hermoso",
-          "name": "Mario Hermoso",
-          "position": "LB",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
-          "sourcePage": "2026–27 AS Roma season",
-          "sourceRevision": "1393024457",
-          "sourceLanguage": "en",
-          "license": "CC-BY-SA-4.0"
-        },
-        {
-          "id": "l4x3-gianluca-mancini",
-          "name": "Gianluca Mancini",
-          "position": "RB",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
-          "sourcePage": "2026–27 AS Roma season",
-          "sourceRevision": "1393024457",
-          "sourceLanguage": "en",
-          "license": "CC-BY-SA-4.0"
-        },
-        {
-          "id": "l4x3-leonardo-balerdi",
-          "name": "Leonardo Balerdi",
-          "position": "CB",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
-          "sourcePage": "2026–27 AS Roma season",
-          "sourceRevision": "1393024457",
-          "sourceLanguage": "en",
-          "license": "CC-BY-SA-4.0"
-        },
-        {
-          "id": "l4x3-emanuele-lulli",
-          "name": "Emanuele Lulli",
-          "position": "RWB",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
-          "sourcePage": "2026–27 AS Roma season",
-          "sourceRevision": "1393024457",
-          "sourceLanguage": "en",
-          "license": "CC-BY-SA-4.0"
-        },
-        {
-          "id": "l4x3-daniele-ghilardi",
-          "name": "Daniele Ghilardi",
-          "position": "CB",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
-          "sourcePage": "2026–27 AS Roma season",
-          "sourceRevision": "1393024457",
-          "sourceLanguage": "en",
-          "license": "CC-BY-SA-4.0"
-        },
-        {
-          "id": "l4x3-marten-de-roon",
-          "name": "Marten de Roon",
-          "position": "CM",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
-          "sourcePage": "2026–27 AS Roma season",
-          "sourceRevision": "1393024457",
-          "sourceLanguage": "en",
-          "license": "CC-BY-SA-4.0"
-        },
-        {
-          "id": "l4x3-manu-kone",
-          "name": "Manu Koné",
-          "position": "DM",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
-          "sourcePage": "2026–27 AS Roma season",
-          "sourceRevision": "1393024457",
-          "sourceLanguage": "en",
-          "license": "CC-BY-SA-4.0"
-        },
-        {
-          "id": "l4x3-niccolo-pisilli",
-          "name": "Niccolò Pisilli",
-          "position": "AM",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
-          "sourcePage": "2026–27 AS Roma season",
-          "sourceRevision": "1393024457",
-          "sourceLanguage": "en",
-          "license": "CC-BY-SA-4.0"
-        },
-        {
-          "id": "l4x3-alessandro-di-nunzio",
-          "name": "Alessandro Di Nunzio",
-          "position": "CM",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
-          "sourcePage": "2026–27 AS Roma season",
-          "sourceRevision": "1393024457",
-          "sourceLanguage": "en",
-          "license": "CC-BY-SA-4.0"
-        },
-        {
-          "id": "l4x3-rodrigo-mora",
-          "name": "Rodrigo Mora",
-          "position": "LW",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
-          "sourcePage": "2026–27 AS Roma season",
-          "sourceRevision": "1393024457",
-          "sourceLanguage": "en",
-          "license": "CC-BY-SA-4.0"
-        },
-        {
-          "id": "l4x3-santiago-castro",
-          "name": "Santiago Castro",
-          "position": "CF",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
-          "sourcePage": "2026–27 AS Roma season",
-          "sourceRevision": "1393024457",
-          "sourceLanguage": "en",
-          "license": "CC-BY-SA-4.0"
-        },
-        {
-          "id": "l4x3-donyell-malen",
-          "name": "Donyell Malen",
-          "position": "LW",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
-          "sourcePage": "2026–27 AS Roma season",
-          "sourceRevision": "1393024457",
-          "sourceLanguage": "en",
-          "license": "CC-BY-SA-4.0"
-        },
-        {
-          "id": "l4x3-matias-soule",
-          "name": "Matías Soulé",
-          "position": "RW",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
-          "sourcePage": "2026–27 AS Roma season",
-          "sourceRevision": "1393024457",
-          "sourceLanguage": "en",
-          "license": "CC-BY-SA-4.0"
-        },
-        {
-          "id": "l4x3-paulo-dybala",
-          "name": "Paulo Dybala",
-          "position": "AM",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
-          "sourcePage": "2026–27 AS Roma season",
-          "sourceRevision": "1393024457",
-          "sourceLanguage": "en",
-          "license": "CC-BY-SA-4.0"
-        },
-        {
-          "id": "l4x3-antonio-arena",
-          "name": "Antonio Arena",
-          "position": "CF",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
-          "sourcePage": "2026–27 AS Roma season",
-          "sourceRevision": "1393024457",
-          "sourceLanguage": "en",
-          "license": "CC-BY-SA-4.0"
-        },
-        {
-          "id": "l4x3-hellas-verona",
-          "name": "Hellas Verona",
-          "position": "DF",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
-          "sourcePage": "2026–27 AS Roma season",
-          "sourceRevision": "1393024457",
-          "sourceLanguage": "en",
-          "license": "CC-BY-SA-4.0"
-        },
-        {
-          "id": "l4x3-vfl-wolfsburg",
-          "name": "VfL Wolfsburg",
-          "position": "DF",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
-          "sourcePage": "2026–27 AS Roma season",
-          "sourceRevision": "1393024457",
-          "sourceLanguage": "en",
-          "license": "CC-BY-SA-4.0"
-        },
-        {
-          "id": "l4x3-istanbul-basaksehir",
-          "name": "İstanbul Başakşehir",
-          "position": "FW",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
-          "sourcePage": "2026–27 AS Roma season",
-          "sourceRevision": "1393024457",
-          "sourceLanguage": "en",
-          "license": "CC-BY-SA-4.0"
-        },
-        {
-          "id": "l4x3-riccardo-pagano",
-          "name": "Riccardo Pagano",
-          "position": "MF",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
-          "sourcePage": "2026–27 AS Roma season",
-          "sourceRevision": "1393024457",
-          "sourceLanguage": "en",
-          "license": "CC-BY-SA-4.0"
-        },
-        {
-          "id": "l4x3-bryan-cristante",
-          "name": "Bryan Cristante",
-          "position": "MF",
-          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1393024457",
-          "sourcePage": "2026–27 AS Roma season",
-          "sourceRevision": "1393024457",
-          "sourceLanguage": "en",
+          "id": "l4x3-paul-watson",
+          "name": "Paul Watson",
+          "position": "G",
+          "sourceUrl": "https://it.wikipedia.org/w/index.php?title=BC%20Roma%202026-2027&oldid=153665549",
+          "sourcePage": "BC Roma 2026-2027",
+          "sourceRevision": "153665549",
+          "sourceLanguage": "it",
           "license": "CC-BY-SA-4.0"
         }
       ]
@@ -17290,7 +17060,7 @@
         },
         {
           "id": "l3x3-davis-bautista",
-          "name": "[[Davis Bautista]",
+          "name": "Davis Bautista]",
           "position": "DF",
           "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Eintracht%20Frankfurt%20season&oldid=1392565024",
           "sourcePage": "2026–27 Eintracht Frankfurt season",
@@ -27113,6 +26883,16 @@
           "license": "CC-BY-SA-4.0"
         },
         {
+          "id": "l2x13-josan-captain",
+          "name": "Josan |captain )",
+          "position": "RM",
+          "sourceUrl": "https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Elche%20CF%20season&oldid=1392828486",
+          "sourcePage": "2026–27 Elche CF season",
+          "sourceRevision": "1392828486",
+          "sourceLanguage": "en",
+          "license": "CC-BY-SA-4.0"
+        },
+        {
           "id": "l2x13-thomas-lemar",
           "name": "Thomas Lemar",
           "position": "CM",
@@ -28240,6 +28020,33 @@
           "sourcePage": "Temporada do Sport Lisboa e Benfica de 2026–27",
           "sourceRevision": "73798944",
           "sourceLanguage": "pt",
+          "license": "CC-BY-SA-4.0"
+        }
+      ]
+    },
+    {
+      "id": "l5x6",
+      "name": "Lens",
+      "league": "Ligue 1",
+      "season": "2026/27",
+      "completeness": "incomplete",
+      "source": {
+        "url": "https://fr.wikipedia.org/w/index.php?title=Saison%202026-2027%20du%20Racing%20Club%20de%20Lens&oldid=242624475",
+        "page": "Saison 2026-2027 du Racing Club de Lens",
+        "revision": "242624475",
+        "license": "CC-BY-SA-4.0",
+        "language": "fr",
+        "type": "season-page"
+      },
+      "players": [
+        {
+          "id": "l5x6-allan-saint-maximin",
+          "name": "Allan Saint-Maximin",
+          "position": "FW",
+          "sourceUrl": "https://fr.wikipedia.org/w/index.php?title=Saison%202026-2027%20du%20Racing%20Club%20de%20Lens&oldid=242624475",
+          "sourcePage": "Saison 2026-2027 du Racing Club de Lens",
+          "sourceRevision": "242624475",
+          "sourceLanguage": "fr",
           "license": "CC-BY-SA-4.0"
         }
       ]
