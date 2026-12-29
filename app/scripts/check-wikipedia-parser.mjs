@@ -66,6 +66,21 @@ const nested = parseSquad(nestedTemplateTable, likely);
 assert.equal(nested.length, 2, "nested templates and captain labels must not corrupt player names");
 assert.equal(nested[0].name, "Alisson");
 assert.equal(nested[1].name, "Virgil van Dijk");
+const annotationTable = `== Squad ==
+{| class="wikitable"
+|-
+! No. !! Pos. !! Player
+|-
+| 1 || GK || [[Alisson Becker]] ({{nowrap|[[vice-captain]]}})
+|-
+| 4 || DF || [[Virgil van Dijk]] ({{nowrap|[[captain]]}})
+|-
+|}
+`;
+const annotations = parseSquad(annotationTable, likely);
+assert.deepEqual(annotations.map(player => player.name), ["Alisson Becker", "Virgil van Dijk"],
+  "player links must win over linked captain annotations");
+
 
 
 const template = `== First-team squad ==
