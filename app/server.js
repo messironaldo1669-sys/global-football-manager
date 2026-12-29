@@ -102,7 +102,7 @@ async function handleMessage(ws, raw) {
     }
     if (!game.seats.includes(playerId)) { send(ws, { type: "error", error: "spectators cannot reset" }); return; }
     const enough = game.seats.length >= META.minPlayers;
-    game.state = enough ? logic.setup(game.seats) : null;
+    game.state = enough ? logic.setup(game.seats, IMPORTED_SQUADS) : null;
     game.status = enough ? "playing" : "waiting"; game.result = null;
     await saveRoom(roomName, room); broadcast(roomName, game, conns);
   });
