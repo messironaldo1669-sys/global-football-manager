@@ -498,7 +498,11 @@ for (let index = 0; index < fallbackMatches.length; index += 20) {
       const existing = imported[existingIndex];
       const improvesCompleteness = existing.completeness === "incomplete" && candidate.completeness === "reconstructed";
       const materiallyLarger = candidate.players.length >= existing.players.length + 5;
-      if (improvesCompleteness || materiallyLarger) {
+      const sameSourceRevision = existing.source?.page === candidate.source?.page
+        && existing.source?.revision === candidate.source?.revision;
+      if (sameSourceRevision || improvesCompleteness || materiallyLarger) {
+        // Re-parse the same source revision after parser fixes, even when the clean
+        // roster is shorter than the previous polluted extraction.
         imported[existingIndex] = candidate;
         fallbackImported++;
       }
