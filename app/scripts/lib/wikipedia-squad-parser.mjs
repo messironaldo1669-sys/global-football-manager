@@ -40,17 +40,37 @@ function parseAge(cells) {
   return null;
 }
 
+function stripTemplates(value) {
+  let output = "", cursor = 0;
+  while (cursor < value.length) {
+    if (value.slice(cursor, cursor + 2) !== "{{") {
+      output += value[cursor++];
+      continue;
+    }
+    let depth = 0, end = cursor;
+    for (; end < value.length - 1; end++) {
+      const pair = value.slice(end, end + 2);
+      if (pair === "{{") { depth++; end++; continue; }
+      if (pair === "}}") { depth--; end++; if (depth === 0) break; }
+    }
+    if (depth !== 0) break;
+    cursor = end + 1;
+  }
+  return output;
+}
+
 function parsePlayerName(cell) {
-  const match = cell.match(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/);
-  const value = match ? (match[2] ?? match[1]) : cell;
-  return value.replace(/<ref[^>]*>[\s\S]*?<\/ref>/gi, "")
+  const cleaned = stripTemplates(cell)
+    .replace(/<ref[^>]*>[\\s\\S]*?<\\/ref>/gi, "")
     .replace(/<[^>]+>/g, "")
-    .replace(/\{\{[^{}]*\}\}/g, "")
     .replace(/'''?/g, "")
     .replace(/&nbsp;|&#160;/gi, " ")
-    .replace(/&amp;/gi, "&")
-    .replace(/\s*\([^)]*(?:captain|vice-captain|loan)[^)]*\)\s*/gi, " ")
-    .trim();
+    .replace(/&amp;/gi, "&");
+  const links = [...cleaned.matchAll(/\\[\\[([^\\]|]+)(?:\\|([^\\]]+))?\\]\\]/g)];
+  const match = links.find(item => !/^(?:file|image|category):/i.test(item[1].trim()));
+  const value = match ? (match[2] ?? match[1]) : cleaned.replace(/\\[\\[|\\]\\]/g, " ");
+  return value.replace(/\\s*\\([^)]*(?:captain|vice-captain|loan)[^)]*\\)\\s*/gi, " ")
+    .replace(/\\s+/g, " ").trim();
 }
 
 function cleanTableCell(value) {
