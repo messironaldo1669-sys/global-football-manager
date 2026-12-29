@@ -1,0 +1,47 @@
+name: Refresh public squad data
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * *"
+  push:
+    branches: [main]
+    paths:
+      - "app/scripts/import-wikipedia-squads.mjs"
+      - "app/scripts/lib/wikipedia-squad-parser.mjs"
+      - ".github/workflows/refresh-squads.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-public-squads
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Install Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Import current 2026/27 squad pages
+        working-directory: app
+        run: node scripts/import-wikipedia-squads.mjs --write
+      - name: Commit refreshed squad data
+        run: |
+          if git diff --quiet -- app/data/squads.json; then
+            echo "No squad data changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/data/squads.json
+          git commit -m "Refresh sourced 2026/27 squad data"
+          git push
