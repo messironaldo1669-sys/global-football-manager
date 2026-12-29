@@ -121,7 +121,7 @@ function tableRows(table) {
       const line = rawLine.trim();
       if (line.startsWith("!")) {
         const header = line.slice(1).trim();
-        headers = splitTableCells(header.replace(/\s*!!\s*/g, "|")).map(cleanTableCell);
+        headers = header.split(/\s*!!\s*/).map(cleanTableCell);
         continue;
       }
       if (!line.startsWith("|")) continue;
