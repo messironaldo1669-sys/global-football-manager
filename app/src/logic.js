@@ -433,4 +433,4 @@ export function applyAction(s,id,a,importedSquads = []){
  return n;
 }
 export function isGameOver(){return{over:false};}
-export function viewFor(s,id,importedSquads = []){return s.owner===id?(s.availableClubs?s:{...s,availableClubs:selectableClubs(importedSquads).map(({id,name,league,country,rating,budget,squadStatus})=>({id,name,league,country,rating,budget,squadStatus}))}):{club:null,squad:[],budget:0,market:[],message:'Kariyer özel.'};}
+export function viewFor(s,id,importedSquads = []){return s.owner===id?(Array.isArray(s.availableClubs)&&s.availableClubs.length?s:{...s,availableClubs:selectableClubs(importedSquads).map(({id,name,league,country,rating,budget,squadStatus})=>({id,name,league,country,rating,budget,squadStatus}))}):{club:null,squad:[],budget:0,market:[],message:'Kariyer özel.'};}
