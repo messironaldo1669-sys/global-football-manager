@@ -94,6 +94,22 @@ const sortNameTable = `== Squad ==
 const sortNames = parseSquad(sortNameTable, likely);
 assert.deepEqual(sortNames.map(player => player.name), ["Alisson Becker", "Virgil van Dijk"],
   "sortname templates must preserve player names while dropping role labels");
+const singlePipeTable = `== First-team squad ==
+{| class="wikitable sortable"
+|- 
+! style="background:#D10A11" | No. !! style="background:#D10A11" | Player !! Nationality !! Position(s)
+|- 
+| 1 | [[Alisson Becker]] ''([[Captain (association football)|vice-captain]])'' | {{flagicon|BRA}} | [[Goalkeeper (association football)|GK]]
+|- 
+| 2 | [[Joe Gomez]] ''([[Captain (association football)|vice-captain]])'' | {{flagicon|ENG}} | [[Defender (association football)#Centre-back|CB]]
+|- 
+| 4 | [[Virgil van Dijk]] ''([[Captain (association football)|captain]])'' | {{flagicon|NED}} | [[Defender (association football)#Centre-back|CB]]
+|}`;
+const singlePipe = parseSquad(singlePipeTable, likely);
+assert.deepEqual(singlePipe.map(player => player.name), ["Alisson Becker", "Joe Gomez", "Virgil van Dijk"],
+  "single-pipe tables with nested wikilinks must retain actual players and ignore captain labels");
+assert.deepEqual(singlePipe.map(player => player.position), ["GK", "CB", "CB"]);
+
 
 
 
