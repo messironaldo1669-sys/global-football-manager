@@ -370,6 +370,27 @@ export function applyAction(s,id,a,importedSquads = []){
   }
   n.gameDataVersion=4;
  }
+ if((n.gameDataVersion||0)<5){
+  const club= n.club ? selectableClubs(importedSquads).find(item=>item.id===n.club.id) : null;
+  const freshByName=new Map(club?squadFrom(club,importedSquads).map(player=>[player.name,player]):[]);
+  const marketByName=new Map(MARKET.map(player=>[player[0],player]));
+  n.squad=(n.squad||[]).map(player=>{
+   const fresh=freshByName.get(player.name),market=marketByName.get(player.name);
+   const knownRating=fresh?.baseRating??market?.[2];
+   const knownValue=fresh?.baseValue??PLAYER_MARKET_VALUES[player.name]??market?.[3];
+   const knownAge=fresh?.baseAge??PLAYER_AGES[player.name];
+   if(knownRating===undefined&&knownValue===undefined&&knownAge===undefined)return player;
+   return {...player,
+    ...(knownRating!==undefined?{rating:knownRating,baseRating:knownRating}:{}),
+    ...(knownValue!==undefined?{value:knownValue,baseValue:knownValue}:{}),
+    ...(knownAge!==undefined?{age:knownAge,baseAge:knownAge}:{}),
+    ...(knownRating!==undefined?{potential:Math.max(knownRating,Math.min(95,knownRating+(knownAge!==undefined&&knownAge<23?8:3)))}:{})
+   };
+  });
+  n.market=marketFor(n.season,n.squad);
+  n.gameDataVersion=5;
+  n.message='Oyuncu reytingleri ve piyasa değerleri güncellendi. Mevcut kariyerin, maç geçmişin ve oyuncu istatistiklerin korundu.';
+ }
  if(!n.training)n.training='Dengeli';if(!n.pressing)n.pressing='Orta';if(!n.tempo)n.tempo='Normal';if(!n.width)n.width='Dengeli';if(!n.defensiveLine)n.defensiveLine='Normal';if(!n.finance)n.finance={matchRevenue:0,sponsorRevenue:0,wageExpense:0,transferSpend:0,transferIncome:0,investmentSpend:0,lastNet:0};if(!n.loanedOut)n.loanedOut=[];if(!n.news)n.news=[];if(!n.worldTransfers)n.worldTransfers=[];if(!n.aiSquads)n.aiSquads={};
  if(a.type==='choose'){
   const c=selectableClubs(importedSquads).find(x=>x.id===a.club),metadata=squadMetadata(c.id, importedSquads);
