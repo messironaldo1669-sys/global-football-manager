@@ -280,7 +280,8 @@ for (const language of matchLanguages) {
   }
 }
 
-const fallbackTargets = []; // Current-club pages are not imported without an explicit 2026/27 season page.
+const matchedSeasonClubIds = new Set(matches.map(item => item.club.id));
+const fallbackTargets = gameClubs.filter(club => !matchedSeasonClubIds.has(club.id)); // Fill gaps from each club's own current first-team page when a season page is unavailable.
 const fallbackMatches = [];
 const matchedFallbackIds = new Set();
 for (let index = 0; index < fallbackTargets.length; index += 10) {
@@ -325,7 +326,7 @@ for (let index = 0; index < fallbackMatches.length; index += 20) {
     const revision = page?.revisions?.[0];
     const wikitext = revision?.slots?.main?.content;
     if (!wikitext || page.missing) continue;
-    const players = parseSquad(wikitext);
+    const players = parseSquad(wikitext, isLikelyPlayerName);
     if (players.length < 8) continue;
     const sourceUrl = "https://en.wikipedia.org/w/index.php?title=" + encodeURIComponent(page.title) + "&oldid=" + revision.revid;
     const candidate = {
