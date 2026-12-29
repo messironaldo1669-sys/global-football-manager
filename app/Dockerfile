@@ -5,12 +5,12 @@ RUN bun install --frozen-lockfile
 COPY . .
 # Restore legacy assets without overwriting the maintained match engine and squads.
 RUN cat restore-payload/chunk-*.bin | tar -xz -C /app \
-  --exclude='*src/logic.js' \
-  --exclude='*src/room.ts' \
-  --exclude='*src/worker.ts' \
-  --exclude='*data/squads.json' \
-  --exclude='*public/client.js' \
-  --exclude='*public/index.html' \
+  --exclude='*logic.js' \
+  --exclude='*room.ts' \
+  --exclude='*worker.ts' \
+  --exclude='*squads.json' \
+  --exclude='*client.js' \
+  --exclude='*index.html' \
   --exclude='*package.json' \
   --exclude='*bun.lock' \
   --exclude='*wrangler.toml' \
