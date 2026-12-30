@@ -464,7 +464,7 @@ This notice documents the provenance of squad data distributed with Global Footb
 Squad names and broad positions are adapted from Wikipedia articles under **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)**.
 
 - License: https://creativecommons.org/licenses/by-sa/4.0/
-- Each imported club records its source page, revision, revision-specific URL, language and license in `squads.json`.
+- Each imported club records its source page, revision, revision-specific URL, language and license in \`squads.json\`.
 - Every player row retains its source URL, page, revision, language and license.
 - Adapted Wikipedia-derived database content must retain attribution and applicable ShareAlike terms when redistributed. Do not relicense this adapted content under a more restrictive proprietary data license.
 - Ratings, ages, market values and wages are game estimates unless an individual field explicitly records a separate source.
@@ -490,7 +490,7 @@ Official badges, competition marks, player photographs, sponsor marks and other 
 
 ## Data quality
 
-The dataset currently contains ${[...map.values()].filter(club => club.season === SEASON).length} club records for ${SEASON}. A `reconstructed` record is not an independent guarantee that a roster is complete or current. Incomplete squads may be playable when at least 11 sourced players, including a goalkeeper, are available; generated fillers must remain clearly labelled in-game.
+The dataset currently contains ${[...map.values()].filter(club => club.season === SEASON).length} club records for ${SEASON}. A \`reconstructed\` record is not an independent guarantee that a roster is complete or current. Incomplete squads may be playable when at least 11 sourced players, including a goalkeeper, are available; generated fillers must remain clearly labelled in-game.
 
 ## Release checklist
 
