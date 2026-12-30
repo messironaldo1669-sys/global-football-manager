@@ -39,6 +39,20 @@ if (!mixedCareer.squad.some(player => player.sourceStatus === "partial_sourced_n
   throw new Error("Incomplete sourced club did not combine attributed names with labelled fictional fillers.");
 }
 
+// The 12-club Scottish league uses four first-round byes, then a normal quarter-final path.
+const scottishClub = state.availableClubs.find(item => item.league === "Scottish Premiership");
+if (!scottishClub) throw new Error("Scottish Premiership clubs are not selectable.");
+let scottishCareer = applyAction(setup([owner], imported), owner, { type: "choose", club: scottishClub.id }, imported);
+if (scottishCareer.domesticCup.fixtures.length !== 4 || scottishCareer.domesticCup.byes?.length !== 4) {
+  throw new Error("12-team domestic cup did not create four opening fixtures and four byes.");
+}
+while (scottishCareer.week < 5) {
+  scottishCareer = applyAction(scottishCareer, owner, { type: "advance" }, imported);
+}
+if (scottishCareer.domesticCup.round !== 1 || scottishCareer.domesticCup.fixtures.length !== 4 || scottishCareer.domesticCup.byes.length !== 0) {
+  throw new Error("12-team domestic cup did not advance cleanly to the quarter-finals.");
+}
+
 const beforePress = state.squad.reduce((sum, player) => sum + (player.morale ?? 70), 0);
 act({ type: "press", tone: "confident" });
 if (!state.news.some(item => item.category === "BASIN")) throw new Error("Press conference did not create a news item.");
