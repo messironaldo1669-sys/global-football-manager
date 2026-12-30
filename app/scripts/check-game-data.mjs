@@ -118,6 +118,9 @@ if ((state.availableClubs ?? []).length !== selectableLegacy + reconstructedSqua
 if (selectablePartial !== partialSquads) {
   errors.push(`Selectable partial squad count mismatch: expected ${partialSquads}, found ${selectablePartial}.`);
 }
+if ((state.availableClubs ?? []).length !== 96) {
+  errors.push(`Expected 96 currently playable clubs with at least 11 roster entries, found ${(state.availableClubs ?? []).length}.`);
+}
 
 if (errors.length) {
   console.error("Game data audit failed:");
