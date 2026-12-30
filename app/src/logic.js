@@ -194,7 +194,8 @@ function selectableClubs(importedSquads = []){
   const imported=importedSquadFor(club.id,importedSquads);
   const count=imported?.players?.length??0;
   const metadata=imported?squadMetadata(club.id,importedSquads):{squadStatus:"unverified_legacy"};
-  const squadStatus=imported?.completeness==="incomplete"?(count===0?"legacy_generated":count>=11?"partial":"mixed_generated"):metadata.squadStatus;
+  const legacyCount=(club.players||[]).length+(EXTRA_SQUAD[club.id]||[]).length;
+  const squadStatus=imported?.completeness==="incomplete"?(count===0?(legacyCount>=18?"unverified_legacy":"legacy_generated"):count>=11?"partial":"mixed_generated"):metadata.squadStatus;
   return {...club,rating:clubRatingFromRoster(club,importedSquads,club.rating),...metadata,squadStatus};
  });
  const extras=LEAGUES.flatMap(league=>(LEAGUE_TEAMS[league]||[]).map((team,index)=>{
@@ -204,7 +205,9 @@ function selectableClubs(importedSquads = []){
   const leagueFactor=league==="Premier League"?1.7:league==="Süper Lig"?1.25:1;
   const budget=Math.max(5,Math.round((rating-55)*1.8*leagueFactor+8));
   const count=imported?.players?.length??0;
-  const squadStatus=!imported?"generated":imported.completeness==="incomplete"?(count>=11?"partial":count===0&&CLUBS.some(club=>club.id===id)?"legacy_generated":"mixed_generated"):"reconstructed";
+  const legacyClub=CLUBS.find(club=>club.id===id);
+  const legacyCount=legacyClub?(legacyClub.players||[]).length+(EXTRA_SQUAD[id]||[]).length:0;
+  const squadStatus=!imported?"generated":imported.completeness==="incomplete"?(count>=11?"partial":count===0&&legacyClub?(legacyCount>=18?"unverified_legacy":"legacy_generated"):"mixed_generated"):"reconstructed";
   const source=imported?squadMetadata(id,importedSquads):{};
   return {id,name:team[0],league,country:CLUB_COUNTRIES[league]??"",rating:clubRatingFromRoster(imported??{id,name:team[0]},importedSquads,rating),budget,players:[],...source,squadStatus};
  }));
