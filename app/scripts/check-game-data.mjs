@@ -130,16 +130,25 @@ if (selectableGenerated !== simulationOnly) {
 if (selectableLegacy + selectableReconstructed + selectablePartial + selectableMixed + selectableGenerated !== 180) {
   errors.push("Selectable club status totals do not add up to 180.");
 }
+const leagueClubIds = new Set((state.leagues ?? []).flatMap(league => (league.table ?? []).map(team => team.id)));
 for (const club of state.availableClubs ?? []) {
-  const career = applyAction(state, "game-data-audit", { type: "choose", club: club.id }, squadData.clubs);
-  if (!career.club || career.club.id !== club.id) errors.push(`${club.name}: career selection failed.`);
-  if ((career.squad ?? []).length < 18) errors.push(`${club.name}: playable squad has fewer than 18 players.`);
-  if ((career.lineup ?? []).length !== 11) errors.push(`${club.name}: default lineup does not contain 11 players.`);
-  if (club.squadStatus === "generated" && !career.squad.every(player => player.sourceStatus === "generated_fictional")) {
-    errors.push(`${club.name}: generated-only squad contains an unlabelled player.`);
+  if (!leagueClubIds.has(club.id)) {
+    errors.push(`${club.name}: selectable club ID ${club.id} is missing from its league table.`);
+    continue;
   }
-  if (club.squadStatus === "mixed_generated" && (!career.squad.some(player => player.sourceStatus === "partial_sourced_name_position") || !career.squad.some(player => player.sourceStatus === "generated_fictional"))) {
-    errors.push(`${club.name}: mixed squad does not preserve sourced names and label generated fillers.`);
+  try {
+    const career = applyAction(state, "game-data-audit", { type: "choose", club: club.id }, squadData.clubs);
+    if (!career.club || career.club.id !== club.id) errors.push(`${club.name}: career selection failed.`);
+    if ((career.squad ?? []).length < 18) errors.push(`${club.name}: playable squad has fewer than 18 players.`);
+    if ((career.lineup ?? []).length !== 11) errors.push(`${club.name}: default lineup does not contain 11 players.`);
+    if (club.squadStatus === "generated" && !career.squad.every(player => player.sourceStatus === "generated_fictional")) {
+      errors.push(`${club.name}: generated-only squad contains an unlabelled player.`);
+    }
+    if (club.squadStatus === "mixed_generated" && (!career.squad.some(player => player.sourceStatus === "partial_sourced_name_position") || !career.squad.some(player => player.sourceStatus === "generated_fictional"))) {
+      errors.push(`${club.name}: mixed squad does not preserve sourced names and label generated fillers.`);
+    }
+  } catch (error) {
+    errors.push(`${club.name}: career selection threw ${error?.message ?? error}.`);
   }
 }
 if (errors.length) {
