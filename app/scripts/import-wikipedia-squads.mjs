@@ -452,9 +452,9 @@ if (process.argv.includes("--write")) {
   const attribution = [...map.values()]
     .filter(club => club.season === SEASON && club.source?.url && club.source?.page && club.source?.revision)
     .sort((a, b) => a.name.localeCompare(b.name, "en"))
-    .map(club => \`- **\${club.name}** — [\${club.source.page}](\${club.source.url}) (revision \${club.source.revision}); \${club.source.license || LICENSE}.\`)
+    .map(club => `- **${club.name}** — [${club.source.page}](${club.source.url}) (revision ${club.source.revision}); ${club.source.license || LICENSE}.`)
     .join("\n");
-  const notice = \`# Third-party data notices
+  const notice = `# Third-party data notices
 
 This notice documents the provenance of squad data distributed with Global Football Manager. It is not legal advice or a guarantee that every third-party right has been cleared.
 
@@ -463,14 +463,14 @@ This notice documents the provenance of squad data distributed with Global Footb
 Squad names and broad positions are adapted from Wikipedia articles under **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)**.
 
 - License: https://creativecommons.org/licenses/by-sa/4.0/
-- Each imported club records its source page, revision, revision-specific URL, language and license in \`squads.json\`.
+- Each imported club records its source page, revision, revision-specific URL, language and license in `squads.json`.
 - Every player row retains its source URL, page, revision, language and license.
 - Adapted Wikipedia-derived database content must retain attribution and applicable ShareAlike terms when redistributed. Do not relicense this adapted content under a more restrictive proprietary data license.
 - Ratings, ages, market values and wages are game estimates unless an individual field explicitly records a separate source.
 
 ### Source-page attribution
 
-\${attribution || "No sourced squad pages are currently recorded."}
+${attribution || "No sourced squad pages are currently recorded."}
 
 ## OpenFootball data
 
@@ -489,7 +489,7 @@ Official badges, competition marks, player photographs, sponsor marks and other 
 
 ## Data quality
 
-The dataset currently contains \${[...map.values()].filter(club => club.season === SEASON).length} club records for \${SEASON}. A \`reconstructed\` record is not an independent guarantee that a roster is complete or current. Incomplete squads may be playable when at least 11 sourced players, including a goalkeeper, are available; generated fillers must remain clearly labelled in-game.
+The dataset currently contains ${[...map.values()].filter(club => club.season === SEASON).length} club records for ${SEASON}. A `reconstructed` record is not an independent guarantee that a roster is complete or current. Incomplete squads may be playable when at least 11 sourced players, including a goalkeeper, are available; generated fillers must remain clearly labelled in-game.
 
 ## Release checklist
 
@@ -499,8 +499,8 @@ The dataset currently contains \${[...map.values()].filter(club => club.season =
 4. Remove sources whose provenance or license cannot be verified.
 5. Audit logos, photos, fonts, sounds and other assets separately.
 6. Obtain qualified legal advice for the target countries and distribution model; no dataset guarantees zero legal risk.
-\`;
+`;
   await writeFile(resolve(root, "data/THIRD_PARTY_NOTICES.md"), notice);
-}\n}
+}
 
 console.log(JSON.stringify(report, null, 2));
