@@ -12,6 +12,19 @@ const act = action => {
 };
 act({ type: "choose", club: club.id });
 if (!state.club || state.squad.length < 11) throw new Error("Career setup did not create a playable squad.");
+
+// Partial sourced clubs with at least 11 names are selectable, but their status stays explicit.
+const partialClub = state.availableClubs.find(item => item.squadStatus === "partial");
+if (!partialClub) throw new Error("No partial sourced club was made selectable.");
+let partialState = setup([owner], imported);
+partialState = applyAction(partialState, owner, { type: "choose", club: partialClub.id }, imported);
+if (partialState.club.squadStatus !== "partial" || partialState.squad.length < 11) {
+  throw new Error("Partial sourced club did not start with an explicitly partial playable squad.");
+}
+if (!partialState.squad.every(player => player.sourceStatus === "partial_sourced_name_position")) {
+  throw new Error("Partial sourced squad players were not clearly marked.");
+}
+
 const beforePress = state.squad.reduce((sum, player) => sum + (player.morale ?? 70), 0);
 act({ type: "press", tone: "confident" });
 if (!state.news.some(item => item.category === "BASIN")) throw new Error("Press conference did not create a news item.");
@@ -68,12 +81,12 @@ staleVanDijk.stats = { apps: 55, goals: 3, assists: 2, avgRating: 7.4 };
 const upgradedView = viewFor(currentVersionState, owner, imported);
 const upgradedChelsea = upgradedView.leagues.find(league => league.name === "Premier League").table.find(team => team.name === "Chelsea");
 if (upgradedChelsea.rating === 1 || upgradedChelsea.p !== 12 || upgradedChelsea.w !== 8) {
-  throw new Error("Version-12 migration failed to refresh club strength while preserving league results.");
+  throw new Error("Version-13 migration failed to refresh club strength while preserving league results.");
 }
 const upgradedVanDijk = upgradedView.squad.find(player => player.name === "Virgil van Dijk");
 if (upgradedVanDijk?.rating !== 90 || upgradedVanDijk.stats.apps !== 55 || upgradedVanDijk.stats.goals !== 3) {
-  throw new Error("Version-11 migration failed to refresh squad ratings or preserve career statistics.");
+  throw new Error("Version-11/13 migration failed to refresh squad ratings or preserve career statistics.");
 }
-if (upgradedView.gameDataVersion !== 12) throw new Error("Saved career was not marked as version 12.");
+if (upgradedView.gameDataVersion !== 13) throw new Error("Saved career was not marked as version 13.");
 if (upgradedView.squad.length !== 36) throw new Error("Version-12 migration did not restore Liverpool's current 36-player sourced squad: " + upgradedView.squad.length);
 console.log("Feature smoke test OK: press, interview, AI transfers, news, match report/events and week progression.");
