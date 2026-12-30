@@ -1,5 +1,5 @@
 import squadData from "../data/squads.json" with { type: "json" };
-import { setup } from "../src/logic.js";
+import { applyAction, setup } from "../src/logic.js";
 
 const state = setup(["game-data-audit"], squadData.clubs);
 const errors = [];
@@ -108,20 +108,40 @@ if (clubs !== 180) errors.push(`Expected 180 league clubs, found ${clubs}.`);
 const availableIds = new Set((state.availableClubs ?? []).map(club => club.id));
 if (availableIds.size !== (state.availableClubs ?? []).length) errors.push("Duplicate selectable club IDs.");
 const selectableLegacy = (state.availableClubs ?? []).filter(club => club.squadStatus === "unverified_legacy").length;
-if ((state.availableClubs ?? []).some(club => !["unverified_legacy", "reconstructed", "partial"].includes(club.squadStatus))) {
-  errors.push("Incomplete or simulation-only club was incorrectly made selectable.");
-}
+const selectableReconstructed = (state.availableClubs ?? []).filter(club => club.squadStatus === "reconstructed").length;
 const selectablePartial = (state.availableClubs ?? []).filter(club => club.squadStatus === "partial").length;
-if ((state.availableClubs ?? []).length !== selectableLegacy + reconstructedSquads + selectablePartial) {
-  errors.push("Selectable club count does not match complete, partial and legacy squads.");
+const selectableMixed = (state.availableClubs ?? []).filter(club => club.squadStatus === "mixed_generated").length;
+const selectableGenerated = (state.availableClubs ?? []).filter(club => club.squadStatus === "generated").length;
+if ((state.availableClubs ?? []).some(club => !["unverified_legacy", "reconstructed", "partial", "mixed_generated", "generated"].includes(club.squadStatus))) {
+  errors.push("A club has an unknown selectable squad status.");
+}
+if ((state.availableClubs ?? []).length !== 180) {
+  errors.push(`Expected all 180 league clubs to be selectable, found ${(state.availableClubs ?? []).length}.`);
 }
 if (selectablePartial !== partialSquads) {
   errors.push(`Selectable partial squad count mismatch: expected ${partialSquads}, found ${selectablePartial}.`);
 }
-if ((state.availableClubs ?? []).length !== 96) {
-  errors.push(`Expected 96 currently playable clubs with at least 11 roster entries, found ${(state.availableClubs ?? []).length}.`);
+if (selectableMixed !== incompleteSquads) {
+  errors.push(`Selectable mixed squad count mismatch: expected ${incompleteSquads}, found ${selectableMixed}.`);
 }
-
+if (selectableGenerated !== simulationOnly) {
+  errors.push(`Selectable generated squad count mismatch: expected ${simulationOnly}, found ${selectableGenerated}.`);
+}
+if (selectableLegacy + selectableReconstructed + selectablePartial + selectableMixed + selectableGenerated !== 180) {
+  errors.push("Selectable club status totals do not add up to 180.");
+}
+for (const club of state.availableClubs ?? []) {
+  const career = applyAction(state, "game-data-audit", { type: "choose", club: club.id }, squadData.clubs);
+  if (!career.club || career.club.id !== club.id) errors.push(`${club.name}: career selection failed.`);
+  if ((career.squad ?? []).length < 18) errors.push(`${club.name}: playable squad has fewer than 18 players.`);
+  if ((career.lineup ?? []).length !== 11) errors.push(`${club.name}: default lineup does not contain 11 players.`);
+  if (club.squadStatus === "generated" && !career.squad.every(player => player.sourceStatus === "generated_fictional")) {
+    errors.push(`${club.name}: generated-only squad contains an unlabelled player.`);
+  }
+  if (club.squadStatus === "mixed_generated" && (!career.squad.some(player => player.sourceStatus === "partial_sourced_name_position") || !career.squad.some(player => player.sourceStatus === "generated_fictional"))) {
+    errors.push(`${club.name}: mixed squad does not preserve sourced names and label generated fillers.`);
+  }
+}
 if (errors.length) {
   console.error("Game data audit failed:");
   for (const error of errors) console.error(`- ${error}`);
