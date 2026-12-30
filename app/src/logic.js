@@ -162,7 +162,7 @@ function squadFrom(c, importedSquads = []){
   return [...sourcedPlayers,...generatedPlayersFor({...c,existingPlayers:sourcedPlayers},Math.max(0,18-sourcedPlayers.length),sourcedPlayers.length)];
  }
  const players=[...c.players,...(EXTRA_SQUAD[c.id]||[])];
- const legacyPlayers=players.map((p,i)=>({id:c.id+'p'+i,name:p[0],pos:p[1],rating:p[2],baseRating:p[2],baseValue:PLAYER_MARKET_VALUES[p[0]]??p[3],baseAge:p[4]??PLAYER_AGES[p[0]]??(i<11?26:22),fitness:100,form:70,morale:70,stats:{apps:0,goals:0,avgRating:0},injuryMatches:0,suspensionMatches:0,yellowCards:0,age:p[4]??PLAYER_AGES[p[0]]??(i<11?26:22),value:PLAYER_MARKET_VALUES[p[0]]??p[3],wage:Math.max(0.08,+(p[2]*0.012).toFixed(2)),contractYears:2+(i%3),potential:Math.min(94,p[2]+(i%3===0?7:i%3===1?4:2))}));
+ const legacyPlayers=players.map((p,i)=>({id:c.id+'p'+i,name:p[0],pos:p[1],rating:p[2],baseRating:p[2],sourceStatus:'legacy_unverified',ratingSource:'legacy_game_data',baseValue:PLAYER_MARKET_VALUES[p[0]]??p[3],baseAge:p[4]??PLAYER_AGES[p[0]]??(i<11?26:22),fitness:100,form:70,morale:70,stats:{apps:0,goals:0,avgRating:0},injuryMatches:0,suspensionMatches:0,yellowCards:0,age:p[4]??PLAYER_AGES[p[0]]??(i<11?26:22),value:PLAYER_MARKET_VALUES[p[0]]??p[3],wage:Math.max(0.08,+(p[2]*0.012).toFixed(2)),contractYears:2+(i%3),potential:Math.min(94,p[2]+(i%3===0?7:i%3===1?4:2))}));
  return [...legacyPlayers,...generatedPlayersFor({...c,existingPlayers:legacyPlayers},Math.max(0,18-legacyPlayers.length),legacyPlayers.length)];
 }
 function defaultLineup(squad){
@@ -192,10 +192,10 @@ const CLUB_COUNTRIES={
 function selectableClubs(importedSquads = []){
  const base=CLUBS.map(club=>{
   const imported=importedSquadFor(club.id,importedSquads);
-  const metadata=imported && (imported.completeness!=="incomplete" || (imported.players||[]).length>=11)
-   ? squadMetadata(club.id,importedSquads)
-   : {squadStatus:"unverified_legacy"};
-  return {...club,rating:clubRatingFromRoster(club,importedSquads,club.rating),...metadata};
+  const count=imported?.players?.length??0;
+  const metadata=imported?squadMetadata(club.id,importedSquads):{squadStatus:"unverified_legacy"};
+  const squadStatus=imported?.completeness==="incomplete"?(count===0?"legacy_generated":count>=11?"partial":"mixed_generated"):metadata.squadStatus;
+  return {...club,rating:clubRatingFromRoster(club,importedSquads,club.rating),...metadata,squadStatus};
  });
  const extras=LEAGUES.flatMap(league=>(LEAGUE_TEAMS[league]||[]).map((team,index)=>{
   const id='l'+LEAGUES.indexOf(league).toString(36)+'x'+index;
@@ -204,7 +204,7 @@ function selectableClubs(importedSquads = []){
   const leagueFactor=league==="Premier League"?1.7:league==="Süper Lig"?1.25:1;
   const budget=Math.max(5,Math.round((rating-55)*1.8*leagueFactor+8));
   const count=imported?.players?.length??0;
-  const squadStatus=!imported?"generated":imported.completeness==="incomplete"?(count>=11?"partial":"mixed_generated"):"reconstructed";
+  const squadStatus=!imported?"generated":imported.completeness==="incomplete"?(count>=11?"partial":count===0&&CLUBS.some(club=>club.id===id)?"legacy_generated":"mixed_generated"):"reconstructed";
   const source=imported?squadMetadata(id,importedSquads):{};
   return {id,name:team[0],league,country:CLUB_COUNTRIES[league]??"",rating:clubRatingFromRoster(imported??{id,name:team[0]},importedSquads,rating),budget,players:[],...source,squadStatus};
  }));
@@ -590,7 +590,9 @@ export function applyAction(s,id,a,importedSquads = []){
   const selectedImport=importedSquadFor(c.id,importedSquads);
   n.message=c.squadStatus==="generated"
    ? c.name+' kariyeri başladı. Bu takımın oyuncu isimleri oyun tarafından oluşturulmuştur; gerçek kadro olarak sunulmaz.'
-   : c.squadStatus==="mixed_generated"
+   : c.squadStatus==="legacy_generated"
+    ? c.name+' kariyeri başladı. Eski oyun kadrosu doğrulanmış güncel kadro değildir; eksik oyuncular kurgusal olarak tamamlandı.'
+    : c.squadStatus==="mixed_generated"
     ? c.name+' kariyeri başladı. Kaynakta bulunan oyuncular korundu; eksik kadro oyun tarafından oluşturulan oyuncularla tamamlandı.'
     : selectedImport?.completeness==="incomplete"
      ? c.name+' kariyeri başladı. Kısmi kaynak kadrosu kullanılıyor; eksik oyuncular ve reyting/yaş/değer tahminleri ayrıca belirtilmelidir.'
