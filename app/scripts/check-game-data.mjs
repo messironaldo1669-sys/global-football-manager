@@ -122,8 +122,8 @@ if ((state.availableClubs ?? []).length !== 180) {
 if (selectablePartial !== partialSquads) {
   errors.push(`Selectable partial squad count mismatch: expected ${partialSquads}, found ${selectablePartial}.`);
 }
-if (selectableMixed !== incompleteSquads) {
-  errors.push(`Selectable mixed squad count mismatch: expected ${incompleteSquads}, found ${selectableMixed}.`);
+if (selectableMixed + selectableLegacyGenerated !== incompleteSquads) {
+  errors.push(`Selectable incomplete-source squad count mismatch: expected ${incompleteSquads}, found ${selectableMixed + selectableLegacyGenerated}.`);
 }
 if (selectableGenerated !== simulationOnly) {
   errors.push(`Selectable generated squad count mismatch: expected ${simulationOnly}, found ${selectableGenerated}.`);
