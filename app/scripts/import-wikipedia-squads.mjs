@@ -129,25 +129,25 @@ async function apiJson(params, apiUrl = API_BY_LANG.en) {
   const url = new URL(apiUrl);
   url.search = new URLSearchParams({ maxlag: "5", ...params });
   let lastError;
-  for (let attempt = 1; attempt <= 5; attempt++) {
+  const label = String(params.titles || params.srsearch || params.action || "query").slice(0, 100);
+  for (let attempt = 1; attempt <= 4; attempt++) {
     try {
+      console.log(`Wikipedia API ${new URL(apiUrl).hostname}: ${label} (attempt ${attempt}/4)`);
       const response = await fetch(url, {
-        headers: { "user-agent": "GlobalFootballManager/1.0 (open squad data import)" },
-        signal: AbortSignal.timeout(25000)
+        headers: { "user-agent": "GlobalFootballManager/1.0 (open squad data import; https://github.com/messironaldo1669-sys/global-football-manager)" },
+        signal: AbortSignal.timeout(20000)
       });
       if (response.ok) return await response.json();
       lastError = new Error("Wikipedia API HTTP " + response.status);
       if (![429, 500, 502, 503, 504].includes(response.status)) break;
       const retryAfter = Number(response.headers.get("retry-after"));
       const backoff = Number.isFinite(retryAfter) && retryAfter > 0
-        ? Math.min(120000, retryAfter * 1000 + 1000)
-        : Math.min(60000, 5000 * 2 ** (attempt - 1));
-      if (attempt < 5) await new Promise(resolve => setTimeout(resolve, backoff));
+        ? Math.min(60000, retryAfter * 1000 + 1000)
+        : Math.min(30000, 2000 * 2 ** (attempt - 1));
+      if (attempt < 4) await new Promise(resolve => setTimeout(resolve, backoff));
     } catch (error) {
       lastError = error;
-    }
-    if (attempt < 5 && !lastError?.message?.includes("HTTP 429")) {
-      await new Promise(resolve => setTimeout(resolve, Math.min(60000, 5000 * 2 ** (attempt - 1))));
+      if (attempt < 4) await new Promise(resolve => setTimeout(resolve, Math.min(30000, 2000 * 2 ** (attempt - 1))));
     }
   }
   throw lastError ?? new Error("Wikipedia API request failed");
