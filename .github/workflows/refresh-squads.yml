@@ -43,9 +43,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           cp app/data/squads.json /tmp/refreshed-squads.json
+          cp app/data/THIRD_PARTY_NOTICES.md /tmp/refreshed-third-party-notices.md
           git fetch origin main
           git reset --hard origin/main
           cp /tmp/refreshed-squads.json app/data/squads.json
+          cp /tmp/refreshed-third-party-notices.md app/data/THIRD_PARTY_NOTICES.md
           git add app/data/squads.json app/data/THIRD_PARTY_NOTICES.md
           git commit -m "Refresh sourced 2026/27 squad data"
           git push origin main
