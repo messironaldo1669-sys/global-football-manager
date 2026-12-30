@@ -108,13 +108,45 @@ function clubRatingFromRoster(club, importedSquads, fallbackRating){
  return Math.max(55,Math.min(95,Math.round(fallbackRating*0.65+average*0.35)));
 }
 function clone(x){return JSON.parse(JSON.stringify(x));}
+const GENERATED_NAME_POOLS={
+ "Türkiye":[["Arda","Mert","Ege","Emir","Kerem","Kaan","Deniz","Berkay","Yiğit","Ali","Can","Umut","Baran","Eren","Furkan","Oğuz","Bora","Tuna","Enes","Doruk"],["Yılmaz","Demir","Kaya","Şahin","Çelik","Yıldız","Aydın","Özdemir","Arslan","Doğan","Kılıç","Koç","Kurt","Aslan","Polat","Aksoy","Güneş","Taş","Kaplan","Tekin"]],
+ "England":[["Jack","Oliver","Harry","George","Charlie","Noah","Thomas","James","Ethan","Liam","Alfie","Jacob","Leo","Oscar","Freddie","Max","Archie","Henry","Mason","Finley"],["Smith","Jones","Taylor","Brown","Wilson","Davies","Evans","Thomas","Roberts","Johnson","Walker","Wright","Thompson","White","Hughes","Green","Hall","Clarke","Lewis","Wood"]],
+ "Spain":[["Hugo","Mateo","Álvaro","Daniel","Pablo","Alejandro","Adrián","Lucas","Mario","Diego","Sergio","Marcos","Iker","David","Javier","Bruno","Nico","Gabriel","Eric","Álex"],["García","Rodríguez","González","Fernández","López","Martínez","Sánchez","Pérez","Gómez","Martín","Jiménez","Ruiz","Hernández","Díaz","Moreno","Muñoz","Álvarez","Romero","Alonso","Gutiérrez"]],
+ "Germany":[["Leon","Lukas","Finn","Paul","Jonas","Noah","Elias","Felix","Ben","Luis","Maximilian","Jakob","Moritz","Anton","David","Tim","Niklas","Emil","Theo","Jan"],["Müller","Schmidt","Schneider","Fischer","Weber","Meyer","Wagner","Becker","Schulz","Hoffmann","Schäfer","Koch","Bauer","Richter","Klein","Wolf","Schröder","Neumann","Schwarz","Zimmermann"]],
+ "Italy":[["Lorenzo","Leonardo","Alessandro","Andrea","Mattia","Gabriele","Riccardo","Tommaso","Federico","Davide","Luca","Matteo","Giovanni","Niccolò","Samuele","Filippo","Edoardo","Pietro","Cristian","Marco"],["Rossi","Russo","Ferrari","Esposito","Bianchi","Romano","Colombo","Ricci","Marino","Greco","Bruno","Gallo","Conti","De Luca","Costa","Giordano","Mancini","Lombardi","Moretti","Barbieri"]],
+ "France":[["Lucas","Hugo","Louis","Jules","Adam","Gabriel","Arthur","Raphaël","Noah","Ethan","Théo","Nathan","Mathis","Enzo","Sacha","Antoine","Maxime","Léo","Paul","Evan"],["Martin","Bernard","Thomas","Petit","Robert","Richard","Durand","Dubois","Moreau","Laurent","Simon","Michel","Lefebvre","Leroy","Roux","David","Bertrand","Morel","Fournier","Girard"]],
+ "Netherlands":[["Daan","Sem","Lucas","Milan","Levi","Finn","Luuk","Lars","Thijs","Jesse","Bram","Mees","Noud","Timo","Sven","Ruben","Jens","Stijn","Gijs","Ties"],["de Jong","Jansen","de Vries","van den Berg","van Dijk","Bakker","Janssen","Visser","Smit","Meijer","de Boer","Mulder","de Groot","Bos","Vos","Peters","Hendriks","van Leeuwen","Dekker","Brouwer"]],
+ "Portugal":[["João","Francisco","Afonso","Rodrigo","Martim","Duarte","Tomás","Gonçalo","Miguel","Diogo","Rafael","Pedro","André","Tiago","Bruno","Guilherme","David","Nuno","Vasco","Fábio"],["Silva","Santos","Ferreira","Pereira","Oliveira","Costa","Rodrigues","Martins","Sousa","Fernandes","Gonçalves","Gomes","Lopes","Marques","Alves","Almeida","Ribeiro","Carvalho","Teixeira","Moreira"]]
+};
+const GENERATED_POSITIONS=["GK","GK","RB","CB","CB","LB","WB","DM","CM","CM","AM","AM","RW","LW","ST","ST","CF","CB"];
+function generatedPlayersFor(club,count,offset=0){
+ const country=club.country==="Scotland"?"England":club.country==="Belgium"?"Netherlands":club.country==="Türkiye"?"Türkiye":club.country==="England"?"England":club.country==="Spain"?"Spain":club.country==="Germany"?"Germany":club.country==="Italy"?"Italy":club.country==="France"?"France":club.country==="Netherlands"?"Netherlands":"Portugal";
+ const pool=GENERATED_NAME_POOLS[country]||GENERATED_NAME_POOLS.England;
+ const seed=[...String(club.id)].reduce((sum,char)=>sum+char.charCodeAt(0),0);
+ const used=new Set((club.existingPlayers||[]).map(player=>player.name));
+ const generated=[];
+ for(let i=offset;i<18&&generated.length<count;i++){
+  const first=pool[0][(seed+i*7)%pool[0].length];
+  const last=pool[1][(seed*3+i*11)%pool[1].length];
+  const name=first+" "+last;
+  if(used.has(name))continue;
+  used.add(name);
+  const pos=GENERATED_POSITIONS[i%GENERATED_POSITIONS.length];
+  const variation=((seed+i*13)%9)-4;
+  const rating=Math.max(45,Math.min(82,Math.round((club.rating??68)-5+variation-(i>10?2:0))));
+  const age=18+((seed+i*5)%17);
+  const value=Math.max(0.1,+((rating*rating/1150)*(age>30?0.72:age<22?1.16:1)).toFixed(1));
+  generated.push({id:club.id+"-gen-"+i,name,pos,rating,baseRating:rating,baseValue:value,baseAge:age,fitness:100,form:70,morale:70,stats:{apps:0,goals:0,avgRating:0},injuryMatches:0,suspensionMatches:0,yellowCards:0,age,value,wage:Math.max(0.05,+(rating*0.009).toFixed(2)),contractYears:2+(i%3),potential:Math.min(88,rating+(age<22?11:age<25?7:4)),sourceStatus:"generated_fictional",ratingSource:"game_estimate",ageSource:"game_estimate",valueSource:"game_estimate"});
+ }
+ return generated;
+}
 function squadFrom(c, importedSquads = []){
  const imported=importedSquadFor(c.id, importedSquads);
- if(imported && (imported.completeness !== "incomplete" || (imported.players||[]).length >= 11)){
+ if(imported && (imported.completeness !== "incomplete" || (imported.players||[]).length > 0)){
   const legacy=[...c.players,...(EXTRA_SQUAD[c.id]||[])];
   const legacyByName=new Map(legacy.map(player=>[player[0],player]));
   const roster=imported.players;
-  return roster.map((player,i)=>{
+  const sourcedPlayers=roster.map((player,i)=>{
    const old=legacyByName.get(player.name);
    const marketPlayer=MARKET.find(candidate=>candidate[0]===player.name);
    const age=player.age??old?.[4]??PLAYER_AGES[player.name]??(i<11?26:22);
@@ -125,20 +157,13 @@ function squadFrom(c, importedSquads = []){
    const nameSeed=[...player.name].reduce((sum,char)=>sum+char.charCodeAt(0),0);
    const rating=marketPlayer?.[2]??old?.[2]??Math.max(48,Math.min(90,Math.round(c.rating-5+positionAdjustment+depthAdjustment+ageAdjustment+(nameSeed%7)-3)));
    const value=PLAYER_MARKET_VALUES[player.name]??marketPlayer?.[3]??old?.[3]??Math.max(0.2,+((rating*rating/1100)*ageFactor).toFixed(1));
-   return {
-    id:player.id,name:player.name,pos:player.position,rating,baseRating:rating,
-    baseValue:value,baseAge:age,fitness:100,form:70,morale:70,
-    stats:{apps:0,goals:0,avgRating:0},injuryMatches:0,suspensionMatches:0,yellowCards:0,
-    age,value,wage:Math.max(0.08,+(rating*0.012).toFixed(2)),contractYears:2+(i%3),
-    potential:Math.min(94,rating+(age<22?10:age<25?7:age<28?4:2)),
-    sourceStatus:imported.completeness==="incomplete"?"partial_sourced_name_position":"sourced_name_position",sourceUrl:player.sourceUrl,sourcePage:player.sourcePage,
-    sourceRevision:player.sourceRevision,sourceLicense:player.license,
-    ratingSource:marketPlayer?"market_reference":old?"club_roster_reference":"club_strength_estimate",ageSource:player.age?"source":"game_estimate",valueSource:"game_estimate"
-   };
+   return {id:player.id,name:player.name,pos:player.position,rating,baseRating:rating,baseValue:value,baseAge:age,fitness:100,form:70,morale:70,stats:{apps:0,goals:0,avgRating:0},injuryMatches:0,suspensionMatches:0,yellowCards:0,age,value,wage:Math.max(0.08,+(rating*0.012).toFixed(2)),contractYears:2+(i%3),potential:Math.min(94,rating+(age<22?10:age<25?7:age<28?4:2)),sourceStatus:imported.completeness==="incomplete"?"partial_sourced_name_position":"sourced_name_position",sourceUrl:player.sourceUrl,sourcePage:player.sourcePage,sourceRevision:player.sourceRevision,sourceLicense:player.license,ratingSource:marketPlayer?"market_reference":old?"club_roster_reference":"club_strength_estimate",ageSource:player.age?"source":"game_estimate",valueSource:"game_estimate"};
   });
+  return [...sourcedPlayers,...generatedPlayersFor({...c,existingPlayers:sourcedPlayers},Math.max(0,18-sourcedPlayers.length),sourcedPlayers.length)];
  }
  const players=[...c.players,...(EXTRA_SQUAD[c.id]||[])];
- return players.map((p,i)=>({id:c.id+'p'+i,name:p[0],pos:p[1],rating:p[2],baseRating:p[2],baseValue:PLAYER_MARKET_VALUES[p[0]]??p[3],baseAge:p[4]??PLAYER_AGES[p[0]]??(i<11?26:22),fitness:100,form:70,morale:70,stats:{apps:0,goals:0,avgRating:0},injuryMatches:0,suspensionMatches:0,yellowCards:0,age:p[4]??PLAYER_AGES[p[0]]??(i<11?26:22),value:PLAYER_MARKET_VALUES[p[0]]??p[3],wage:Math.max(0.08,+(p[2]*0.012).toFixed(2)),contractYears:2+(i%3),potential:Math.min(94,p[2]+(i%3===0?7:i%3===1?4:2))}));
+ const legacyPlayers=players.map((p,i)=>({id:c.id+'p'+i,name:p[0],pos:p[1],rating:p[2],baseRating:p[2],baseValue:PLAYER_MARKET_VALUES[p[0]]??p[3],baseAge:p[4]??PLAYER_AGES[p[0]]??(i<11?26:22),fitness:100,form:70,morale:70,stats:{apps:0,goals:0,avgRating:0},injuryMatches:0,suspensionMatches:0,yellowCards:0,age:p[4]??PLAYER_AGES[p[0]]??(i<11?26:22),value:PLAYER_MARKET_VALUES[p[0]]??p[3],wage:Math.max(0.08,+(p[2]*0.012).toFixed(2)),contractYears:2+(i%3),potential:Math.min(94,p[2]+(i%3===0?7:i%3===1?4:2))}));
+ return [...legacyPlayers,...generatedPlayersFor({...c,existingPlayers:legacyPlayers},Math.max(0,18-legacyPlayers.length),legacyPlayers.length)];
 }
 function defaultLineup(squad){
  const slots=["GK","LB","CB","CB","RB","DM","CM","CM","LW","RW","ST"];
@@ -172,13 +197,17 @@ function selectableClubs(importedSquads = []){
    : {squadStatus:"unverified_legacy"};
   return {...club,rating:clubRatingFromRoster(club,importedSquads,club.rating),...metadata};
  });
- const extras=importedSquads.filter(entry=>!CLUBS.some(club=>club.id===entry.id)&&(entry.completeness!=="incomplete"||(entry.players||[]).length>=11)).map(entry=>{
-  const team=(LEAGUE_TEAMS[entry.league]||[]).find(item=>item[0]===entry.name);
-  const rating=team?.[1]??70;
-  const leagueFactor=entry.league==="Premier League"?1.7:entry.league==="Süper Lig"?1.25:1;
+ const extras=LEAGUES.flatMap(league=>(LEAGUE_TEAMS[league]||[]).map((team,index)=>{
+  const id='l'+LEAGUES.indexOf(league).toString(36)+'x'+index;
+  const imported=importedSquadFor(id,importedSquads);
+  const rating=team[1]??70;
+  const leagueFactor=league==="Premier League"?1.7:league==="Süper Lig"?1.25:1;
   const budget=Math.max(5,Math.round((rating-55)*1.8*leagueFactor+8));
-  return {id:entry.id,name:entry.name,league:entry.league,country:CLUB_COUNTRIES[entry.league]??"",rating:clubRatingFromRoster(entry,importedSquads,rating),budget,players:[],...squadMetadata(entry.id,importedSquads)};
- });
+  const count=imported?.players?.length??0;
+  const squadStatus=!imported?"generated":imported.completeness==="incomplete"?(count>=11?"partial":"mixed_generated"):"reconstructed";
+  const source=imported?squadMetadata(id,importedSquads):{};
+  return {id,name:team[0],league,country:CLUB_COUNTRIES[league]??"",rating:clubRatingFromRoster(imported??{id,name:team[0]},importedSquads,rating),budget,players:[],...source,squadStatus};
+ }));
  return [...base,...extras];
 }
 function buildLeague(league, importedSquads = []){
