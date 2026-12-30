@@ -36,7 +36,7 @@ jobs:
         run: node scripts/import-wikipedia-squads.mjs --write
       - name: Commit refreshed squad data
         run: |
-          if git diff --quiet -- app/data/squads.json; then
+          if git diff --quiet -- app/data/squads.json app/data/THIRD_PARTY_NOTICES.md; then
             echo "No squad data changes."
             exit 0
           fi
@@ -46,6 +46,6 @@ jobs:
           git fetch origin main
           git reset --hard origin/main
           cp /tmp/refreshed-squads.json app/data/squads.json
-          git add app/data/squads.json
+          git add app/data/squads.json app/data/THIRD_PARTY_NOTICES.md
           git commit -m "Refresh sourced 2026/27 squad data"
           git push origin main
