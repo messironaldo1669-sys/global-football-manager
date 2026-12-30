@@ -11,7 +11,8 @@ const act = action => {
   state = applyAction(state, owner, action, imported);
 };
 act({ type: "choose", club: club.id });
-if (!state.club || state.squad.length < 11) throw new Error("Career setup did not create a playable squad.");
+if (!state.club || state.squad.length < 18) throw new Error("Career setup did not create a full playable squad.");
+if (state.availableClubs.length !== 180) throw new Error("All 180 league clubs should be selectable.");
 
 // Partial sourced clubs with at least 11 names are selectable, but their status stays explicit.
 const partialClub = state.availableClubs.find(item => item.squadStatus === "partial");
@@ -21,8 +22,21 @@ partialState = applyAction(partialState, owner, { type: "choose", club: partialC
 if (partialState.club.squadStatus !== "partial" || partialState.squad.length < 11) {
   throw new Error("Partial sourced club did not start with an explicitly partial playable squad.");
 }
-if (!partialState.squad.every(player => player.sourceStatus === "partial_sourced_name_position")) {
-  throw new Error("Partial sourced squad players were not clearly marked.");
+if (!partialState.squad.some(player => player.sourceStatus === "partial_sourced_name_position") || !partialState.squad.some(player => player.sourceStatus === "generated_fictional")) {
+  throw new Error("Partial sourced squad did not preserve source players and label generated fillers.");
+}
+
+const generatedClub = state.availableClubs.find(item => item.squadStatus === "generated");
+if (!generatedClub) throw new Error("No simulation-only club was made selectable.");
+const generatedCareer = applyAction(setup([owner], imported), owner, { type: "choose", club: generatedClub.id }, imported);
+if (generatedCareer.squad.length < 18 || !generatedCareer.squad.every(player => player.sourceStatus === "generated_fictional")) {
+  throw new Error("Simulation-only club did not receive a clearly fictional playable squad.");
+}
+const mixedClub = state.availableClubs.find(item => item.squadStatus === "mixed_generated");
+if (!mixedClub) throw new Error("No incomplete sourced club was made selectable.");
+const mixedCareer = applyAction(setup([owner], imported), owner, { type: "choose", club: mixedClub.id }, imported);
+if (!mixedCareer.squad.some(player => player.sourceStatus === "partial_sourced_name_position") || !mixedCareer.squad.some(player => player.sourceStatus === "generated_fictional")) {
+  throw new Error("Incomplete sourced club did not combine attributed names with labelled fictional fillers.");
 }
 
 const beforePress = state.squad.reduce((sum, player) => sum + (player.morale ?? 70), 0);
@@ -87,6 +101,6 @@ const upgradedVanDijk = upgradedView.squad.find(player => player.name === "Virgi
 if (upgradedVanDijk?.rating !== 90 || upgradedVanDijk.stats.apps !== 55 || upgradedVanDijk.stats.goals !== 3) {
   throw new Error("Version-11/13 migration failed to refresh squad ratings or preserve career statistics.");
 }
-if (upgradedView.gameDataVersion !== 13) throw new Error("Saved career was not marked as version 13.");
+if (upgradedView.gameDataVersion !== 14) throw new Error("Saved career was not marked as version 14.");
 if (upgradedView.squad.length !== 36) throw new Error("Version-12 migration did not restore Liverpool's current 36-player sourced squad: " + upgradedView.squad.length);
 console.log("Feature smoke test OK: press, interview, AI transfers, news, match report/events and week progression.");
