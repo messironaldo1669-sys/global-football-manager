@@ -6,6 +6,7 @@ const errors = [];
 let clubs = 0;
 let legacySquads = 0;
 let reconstructedSquads = 0;
+let partialSquads = 0;
 let incompleteSquads = 0;
 let simulationOnly = 0;
 let fixtures = 0;
@@ -36,6 +37,11 @@ for (const league of state.leagues ?? []) {
       reconstructedSquads++;
       if (club.hasDetailedSquad !== true || !club.squadSourcePage || !club.squadSourceRevision || !club.squadSourceUrl) {
         errors.push(`${league.name} / ${club.name}: reconstructed squad provenance or flag missing.`);
+      }
+    } else if (club.squadStatus === "partial") {
+      partialSquads++;
+      if (club.hasDetailedSquad !== true || !club.squadSourcePage || !club.squadSourceRevision || !club.squadSourceUrl) {
+        errors.push(`${league.name} / ${club.name}: partial squad provenance or flag missing.`);
       }
     } else if (club.squadStatus === "incomplete") {
       incompleteSquads++;
@@ -86,11 +92,15 @@ for (const league of state.leagues ?? []) {
 const availableIds = new Set((state.availableClubs ?? []).map(club => club.id));
 if (availableIds.size !== (state.availableClubs ?? []).length) errors.push("Duplicate selectable club IDs.");
 const selectableLegacy = (state.availableClubs ?? []).filter(club => club.squadStatus === "unverified_legacy").length;
-if ((state.availableClubs ?? []).some(club => !["unverified_legacy", "reconstructed"].includes(club.squadStatus))) {
+if ((state.availableClubs ?? []).some(club => !["unverified_legacy", "reconstructed", "partial"].includes(club.squadStatus))) {
   errors.push("Incomplete or simulation-only club was incorrectly made selectable.");
 }
-if ((state.availableClubs ?? []).length !== selectableLegacy + reconstructedSquads) {
-  errors.push("Selectable club count does not match complete sourced and legacy squads.");
+const selectablePartial = (state.availableClubs ?? []).filter(club => club.squadStatus === "partial").length;
+if ((state.availableClubs ?? []).length !== selectableLegacy + reconstructedSquads + selectablePartial) {
+  errors.push("Selectable club count does not match complete, partial and legacy squads.");
+}
+if (selectablePartial !== partialSquads) {
+  errors.push(`Selectable partial squad count mismatch: expected ${partialSquads}, found ${selectablePartial}.`);
 }
 
 if (errors.length) {
@@ -101,6 +111,6 @@ if (errors.length) {
 
 console.log(
   `Game data audit passed: ${state.leagues.length} leagues, ${clubs} clubs, ` +
-  `${reconstructedSquads} reconstructed sourced squads, ${incompleteSquads} incomplete sourced squads, ${legacySquads} unverified legacy squads, ${simulationOnly} simulation-only clubs, ` +
+  `${reconstructedSquads} reconstructed sourced squads, ${partialSquads} selectable partial sourced squads, ${incompleteSquads} incomplete sourced squads, ${legacySquads} unverified legacy squads, ${simulationOnly} simulation-only clubs, ` +
   `${state.availableClubs.length} selectable clubs, ${fixtures} league fixtures. Reconstructed squads are not a claim of source attestation or completeness.`
 );
