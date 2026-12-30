@@ -38,6 +38,14 @@ for (const club of data.clubs || []) {
   }
 }
 
+const noticesPath = path.join(here, "../data/THIRD_PARTY_NOTICES.md");
+const notices = fs.readFileSync(noticesPath, "utf8");
+for (const club of data.clubs || []) {
+  if (club.source?.url && !notices.includes(club.source.url)) {
+    errors.push(`${club.name}: source URL is missing from THIRD_PARTY_NOTICES.md.`);
+  }
+}
+
 if (errors.length) {
   console.error("Squad data licensing audit failed:");
   for (const error of errors) console.error(`- ${error}`);
