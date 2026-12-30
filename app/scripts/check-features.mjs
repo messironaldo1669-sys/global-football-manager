@@ -95,11 +95,11 @@ staleVanDijk.stats = { apps: 55, goals: 3, assists: 2, avgRating: 7.4 };
 const upgradedView = viewFor(currentVersionState, owner, imported);
 const upgradedChelsea = upgradedView.leagues.find(league => league.name === "Premier League").table.find(team => team.name === "Chelsea");
 if (upgradedChelsea.rating === 1 || upgradedChelsea.p !== 12 || upgradedChelsea.w !== 8) {
-  throw new Error("Version-13 migration failed to refresh club strength while preserving league results.");
+  throw new Error("Version-14 migration failed to refresh club strength while preserving league results.");
 }
 const upgradedVanDijk = upgradedView.squad.find(player => player.name === "Virgil van Dijk");
 if (upgradedVanDijk?.rating !== 90 || upgradedVanDijk.stats.apps !== 55 || upgradedVanDijk.stats.goals !== 3) {
-  throw new Error("Version-11/13 migration failed to refresh squad ratings or preserve career statistics.");
+  throw new Error("Version-11/14 migration failed to refresh squad ratings or preserve career statistics.");
 }
 if (upgradedView.gameDataVersion !== 14) throw new Error("Saved career was not marked as version 14.");
 if (upgradedView.squad.length !== 36) throw new Error("Version-12 migration did not restore Liverpool's current 36-player sourced squad: " + upgradedView.squad.length);
