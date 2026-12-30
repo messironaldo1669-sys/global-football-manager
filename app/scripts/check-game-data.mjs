@@ -111,8 +111,9 @@ const selectableLegacy = (state.availableClubs ?? []).filter(club => club.squadS
 const selectableReconstructed = (state.availableClubs ?? []).filter(club => club.squadStatus === "reconstructed").length;
 const selectablePartial = (state.availableClubs ?? []).filter(club => club.squadStatus === "partial").length;
 const selectableMixed = (state.availableClubs ?? []).filter(club => club.squadStatus === "mixed_generated").length;
+const selectableLegacyGenerated = (state.availableClubs ?? []).filter(club => club.squadStatus === "legacy_generated").length;
 const selectableGenerated = (state.availableClubs ?? []).filter(club => club.squadStatus === "generated").length;
-if ((state.availableClubs ?? []).some(club => !["unverified_legacy", "reconstructed", "partial", "mixed_generated", "generated"].includes(club.squadStatus))) {
+if ((state.availableClubs ?? []).some(club => !["unverified_legacy", "reconstructed", "partial", "mixed_generated", "legacy_generated", "generated"].includes(club.squadStatus))) {
   errors.push("A club has an unknown selectable squad status.");
 }
 if ((state.availableClubs ?? []).length !== 180) {
@@ -127,7 +128,7 @@ if (selectableMixed !== incompleteSquads) {
 if (selectableGenerated !== simulationOnly) {
   errors.push(`Selectable generated squad count mismatch: expected ${simulationOnly}, found ${selectableGenerated}.`);
 }
-if (selectableLegacy + selectableReconstructed + selectablePartial + selectableMixed + selectableGenerated !== 180) {
+if (selectableLegacy + selectableReconstructed + selectablePartial + selectableMixed + selectableLegacyGenerated + selectableGenerated !== 180) {
   errors.push("Selectable club status totals do not add up to 180.");
 }
 const leagueClubIds = new Set((state.leagues ?? []).flatMap(league => (league.table ?? []).map(team => team.id)));
@@ -146,6 +147,9 @@ for (const club of state.availableClubs ?? []) {
     }
     if (club.squadStatus === "mixed_generated" && (!career.squad.some(player => player.sourceStatus === "partial_sourced_name_position") || !career.squad.some(player => player.sourceStatus === "generated_fictional"))) {
       errors.push(`${club.name}: mixed squad does not preserve sourced names and label generated fillers.`);
+    }
+    if (club.squadStatus === "legacy_generated" && (!career.squad.some(player => player.sourceStatus === "legacy_unverified") || !career.squad.some(player => player.sourceStatus === "generated_fictional"))) {
+      errors.push(`${club.name}: legacy squad does not distinguish unverified legacy players from generated fillers.`);
     }
   } catch (error) {
     errors.push(`${club.name}: career selection threw ${error?.message ?? error}.`);
