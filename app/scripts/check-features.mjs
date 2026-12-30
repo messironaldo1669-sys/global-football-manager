@@ -22,8 +22,8 @@ partialState = applyAction(partialState, owner, { type: "choose", club: partialC
 if (partialState.club.squadStatus !== "partial" || partialState.squad.length < 11) {
   throw new Error("Partial sourced club did not start with an explicitly partial playable squad.");
 }
-if (!partialState.squad.some(player => player.sourceStatus === "partial_sourced_name_position") || !partialState.squad.some(player => player.sourceStatus === "generated_fictional")) {
-  throw new Error("Partial sourced squad did not preserve source players and label generated fillers.");
+if (!partialState.squad.some(player => player.sourceStatus === "partial_sourced_name_position") || partialState.squad.length < 18) {
+  throw new Error("Partial sourced squad did not preserve sourced names or reach a playable squad size.");
 }
 
 const generatedClub = state.availableClubs.find(item => item.squadStatus === "generated");
