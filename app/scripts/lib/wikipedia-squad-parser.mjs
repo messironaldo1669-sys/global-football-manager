@@ -1,4 +1,5 @@
 function parsePosition(cell) {
+  cell = String(cell ?? "");
   const aliases = {
     GK: "GK", G: "GK", TW: "GK", TOR: "GK", POR: "GK", P: "GK", K: "GK",
     CB: "CB", LB: "LB", RB: "RB", WB: "WB", LWB: "LWB", RWB: "RWB",
@@ -61,7 +62,7 @@ function stripTemplates(value) {
     for (; end < value.length - 1; end++) {
       const pair = value.slice(end, end + 2);
       if (pair === "{{") { depth++; end++; continue; }
-      if (pair === "}}") { depth--; end++; if (depth === 0) break; }
+      if (pair === "}}" ) { depth--; end++; if (depth === 0) break; }
     }
     if (depth !== 0) break;
     cursor = end + 1;
@@ -70,7 +71,7 @@ function stripTemplates(value) {
 }
 
 function parsePlayerName(cell) {
-  const cleaned = cell
+  const cleaned = String(cell ?? "")
     .replace(/<ref[^>]*>[\s\S]*?<\/ref>/gi, "")
     .replace(/<[^>]+>/g, "")
     .replace(/'''?/g, "")
