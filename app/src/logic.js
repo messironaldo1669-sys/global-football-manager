@@ -5,7 +5,9 @@ function importedSquadFor(clubId, importedSquads = []) {
 function squadMetadata(clubId, importedSquads = []) {
  const imported = importedSquadFor(clubId, importedSquads);
  return imported ? {
-  squadStatus: imported.completeness === "incomplete" ? "incomplete" : "reconstructed",
+  squadStatus: imported.completeness === "incomplete"
+   ? ((imported.players || []).length >= 11 ? "partial" : "incomplete")
+   : "reconstructed",
   squadSourcePage: imported.source.page,
   squadSourceRevision: imported.source.revision,
   squadSourceUrl: imported.source.url,
@@ -94,7 +96,7 @@ function estimatedClubValue(league,rating,id){return VERIFIED_CLUB_VALUES[id]??+
 
 function clubRatingFromRoster(club, importedSquads, fallbackRating){
  const imported=importedSquadFor(club.id,importedSquads);
- if(!imported||imported.completeness==="incomplete")return fallbackRating;
+ if(!imported||(imported.completeness==="incomplete"&&(imported.players||[]).length<11))return fallbackRating;
  const legacy=[...(club.players||[]),...(EXTRA_SQUAD[club.id]||[])];
  const ratings=imported.players.map(player=>{
   const market=MARKET.find(item=>item[0]===player.name);
@@ -108,7 +110,7 @@ function clubRatingFromRoster(club, importedSquads, fallbackRating){
 function clone(x){return JSON.parse(JSON.stringify(x));}
 function squadFrom(c, importedSquads = []){
  const imported=importedSquadFor(c.id, importedSquads);
- if(imported && imported.completeness !== "incomplete"){
+ if(imported && (imported.completeness !== "incomplete" || (imported.players||[]).length >= 11)){
   const legacy=[...c.players,...(EXTRA_SQUAD[c.id]||[])];
   const legacyByName=new Map(legacy.map(player=>[player[0],player]));
   const roster=imported.players;
@@ -129,7 +131,7 @@ function squadFrom(c, importedSquads = []){
     stats:{apps:0,goals:0,avgRating:0},injuryMatches:0,suspensionMatches:0,yellowCards:0,
     age,value,wage:Math.max(0.08,+(rating*0.012).toFixed(2)),contractYears:2+(i%3),
     potential:Math.min(94,rating+(age<22?10:age<25?7:age<28?4:2)),
-    sourceStatus:"sourced_name_position",sourceUrl:player.sourceUrl,sourcePage:player.sourcePage,
+    sourceStatus:imported.completeness==="incomplete"?"partial_sourced_name_position":"sourced_name_position",sourceUrl:player.sourceUrl,sourcePage:player.sourcePage,
     sourceRevision:player.sourceRevision,sourceLicense:player.license,
     ratingSource:marketPlayer?"market_reference":old?"club_roster_reference":"club_strength_estimate",ageSource:player.age?"source":"game_estimate",valueSource:"game_estimate"
    };
@@ -165,12 +167,12 @@ const CLUB_COUNTRIES={
 function selectableClubs(importedSquads = []){
  const base=CLUBS.map(club=>{
   const imported=importedSquadFor(club.id,importedSquads);
-  const metadata=imported && imported.completeness!=="incomplete"
+  const metadata=imported && (imported.completeness!=="incomplete" || (imported.players||[]).length>=11)
    ? squadMetadata(club.id,importedSquads)
    : {squadStatus:"unverified_legacy"};
   return {...club,rating:clubRatingFromRoster(club,importedSquads,club.rating),...metadata};
  });
- const extras=importedSquads.filter(entry=>!CLUBS.some(club=>club.id===entry.id)&&entry.completeness!=="incomplete").map(entry=>{
+ const extras=importedSquads.filter(entry=>!CLUBS.some(club=>club.id===entry.id)&&(entry.completeness!=="incomplete"||(entry.players||[]).length>=11)).map(entry=>{
   const team=(LEAGUE_TEAMS[entry.league]||[]).find(item=>item[0]===entry.name);
   const rating=team?.[1]??70;
   const leagueFactor=entry.league==="Premier League"?1.7:entry.league==="Süper Lig"?1.25:1;
@@ -527,7 +529,12 @@ export function applyAction(s,id,a,importedSquads = []){
   n.captain=n.squad.filter(p=>n.lineup.includes(p.id)).sort((a,b)=>b.rating-a.rating)[0]?.id??n.lineup[0]??null;
   n.manager={id:'manager_default',name:'Kulüp teknik direktörü',rating:Math.max(60,c.rating-4),wage:0.1,contractYears:1};
   n.budget=c.budget;n.initialBudget=c.budget;n.gameDataVersion=11;
-  n.message=importedSquadFor(c.id)?c.name+' kariyeri başladı. Oyuncu adları ve mevkileri kaynaklı; reyting, yaş ve değerler oyun tahminidir.':' '+c.name+' ile kariyer başladı. Hedef: lig, kupa ve Avrupa başarısı!';
+  const selectedImport=importedSquadFor(c.id,importedSquads);
+  n.message=selectedImport?.completeness==="incomplete"
+   ? c.name+' kariyeri başladı. Kısmi kaynak kadrosu kullanılıyor; eksik oyuncular ve reyting/yaş/değer tahminleri ayrıca belirtilmelidir.'
+   : selectedImport
+    ? c.name+' kariyeri başladı. Oyuncu adları ve mevkileri kaynaklı; reyting, yaş ve değerler oyun tahminidir.'
+    : c.name+' ile kariyer başladı. Hedef: lig, kupa ve Avrupa başarısı!';
   return n;
  }
  if(a.type==='press'){
