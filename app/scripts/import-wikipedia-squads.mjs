@@ -85,7 +85,22 @@ const ALIASES = {
   "brighton and hove albion": "brighton",
   "athletic bilbao": "athletic",
   "athletic club": "athletic",
-  "bayer 04 leverkusen": "bayer leverkusen"
+  "bayer 04 leverkusen": "bayer leverkusen",
+  "bb erzurumspor": "erzurumspor",
+  "gaziantep fk": "gaziantep",
+  "sc cambuur": "cambuur",
+  "club brugge": "brugge",
+  "kv mechelen": "mechelen",
+  "oh leuven": "leuven",
+  "raal la louviere": "la louviere",
+  "st johnstone": "st johnstone",
+  "sk beveren": "beveren",
+  "lommel sk": "lommel",
+  "ado den haag": "ado den haag",
+  "pec zwolle": "pec zwolle",
+  "sparta rotterdam": "sparta",
+  "fortuna sittard": "fortuna sittard",
+  "sporting charleroi": "charleroi"
 };
 
 function normalize(value) {
@@ -347,7 +362,7 @@ for (let index = 0; index < fallbackMatches.length; index += 20) {
       if (!wikitext || page.missing) continue;
       const players = parseSquad(wikitext, isLikelyPlayerName);
       const hasKeeper = players.some(player => ["GK", "G"].includes(player.position));
-      if (players.length < 18 || players.length > 50 || !hasKeeper) continue;
+      if (players.length < 11 || players.length > 50 || !hasKeeper) continue;
       const sourceUrl = `https://${language}.wikipedia.org/w/index.php?title=` + encodeURIComponent(page.title) + "&oldid=" + revision.revid;
       const candidate = {
         id: item.club.id,
@@ -374,7 +389,7 @@ for (let index = 0; index < fallbackMatches.length; index += 20) {
         fallbackImported++;
       } else {
         const existing = imported[existingIndex];
-        const existingHasValidRoster = existing.players.length >= 18 && existing.players.length <= 50
+        const existingHasValidRoster = existing.players.length >= 11 && existing.players.length <= 50
           && existing.players.some(player => ["GK", "G"].includes(player.position));
         if (!existingHasValidRoster || (existing.completeness === "incomplete" && candidate.players.length > existing.players.length + 4)) {
           imported[existingIndex] = candidate;
@@ -397,7 +412,7 @@ const report = {
   clubsImported: imported.length,
   playerRowsImported: imported.reduce((sum, club) => sum + club.players.length, 0),
   reconstructedClubs: imported.filter(club => club.completeness === "reconstructed").length,
-  incompleteClubs: imported.filter(club => club.completeness === "incomplete").length,
+  playablePartialClubs: imported.filter(club => club.completeness === "incomplete" && club.players.length >= 11).length,\n  incompleteClubs: imported.filter(club => club.completeness === "incomplete").length,
   missingClubs,
   errors,
   clubs: imported.map(club => ({ name: club.name, league: club.league, page: club.source.page, players: club.players.length, completeness: club.completeness }))
@@ -433,6 +448,59 @@ if (process.argv.includes("--write")) {
     ]
   };
   await writeFile(path, JSON.stringify(output, null, 2) + "\n");
-}
+
+  const attribution = [...map.values()]
+    .filter(club => club.season === SEASON && club.source?.url && club.source?.page && club.source?.revision)
+    .sort((a, b) => a.name.localeCompare(b.name, "en"))
+    .map(club => \`- **\${club.name}** — [\${club.source.page}](\${club.source.url}) (revision \${club.source.revision}); \${club.source.license || LICENSE}.\`)
+    .join("\n");
+  const notice = \`# Third-party data notices
+
+This notice documents the provenance of squad data distributed with Global Football Manager. It is not legal advice or a guarantee that every third-party right has been cleared.
+
+## Wikipedia-derived squad data
+
+Squad names and broad positions are adapted from Wikipedia articles under **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)**.
+
+- License: https://creativecommons.org/licenses/by-sa/4.0/
+- Each imported club records its source page, revision, revision-specific URL, language and license in \`squads.json\`.
+- Every player row retains its source URL, page, revision, language and license.
+- Adapted Wikipedia-derived database content must retain attribution and applicable ShareAlike terms when redistributed. Do not relicense this adapted content under a more restrictive proprietary data license.
+- Ratings, ages, market values and wages are game estimates unless an individual field explicitly records a separate source.
+
+### Source-page attribution
+
+\${attribution || "No sourced squad pages are currently recorded."}
+
+## OpenFootball data
+
+OpenFootball fixture, club and competition datasets are public domain / CC0 where identified in the relevant repositories:
+
+- https://github.com/openfootball/football.json
+- https://github.com/openfootball/europe
+- https://github.com/openfootball/clubs
+- CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
+
+These datasets do not establish rights to player squads, club crests, league logos, photographs or trademarks.
+
+## Assets and trademarks
+
+Official badges, competition marks, player photographs, sponsor marks and other visual assets require separate rights clearance. Use original artwork or assets with documented redistribution rights unless permission has been obtained.
+
+## Data quality
+
+The dataset currently contains \${[...map.values()].filter(club => club.season === SEASON).length} club records for \${SEASON}. A \`reconstructed\` record is not an independent guarantee that a roster is complete or current. Incomplete squads may be playable when at least 11 sourced players, including a goalkeeper, are available; generated fillers must remain clearly labelled in-game.
+
+## Release checklist
+
+1. Keep this notice and per-row source metadata with redistributed adapted squad data.
+2. Confirm compliance with CC BY-SA 4.0, including ShareAlike obligations.
+3. Distinguish estimated ratings, ages, values and wages from sourced facts.
+4. Remove sources whose provenance or license cannot be verified.
+5. Audit logos, photos, fonts, sounds and other assets separately.
+6. Obtain qualified legal advice for the target countries and distribution model; no dataset guarantees zero legal risk.
+\`;
+  await writeFile(resolve(root, "data/THIRD_PARTY_NOTICES.md"), notice);
+}\n}
 
 console.log(JSON.stringify(report, null, 2));
