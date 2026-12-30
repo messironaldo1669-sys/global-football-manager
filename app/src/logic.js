@@ -573,7 +573,7 @@ export function applyAction(s,id,a,importedSquads = []){
   n.availableClubs=refreshedClubs.map(({id,name,league,country,rating,budget,squadStatus})=>({id,name,league,country,rating,budget,squadStatus}));
   if(n.club){
    const refreshedClub=refreshedClubs.find(club=>club.id===n.club.id);
-   if(refreshedClub)n.club={...n.club,rating:refreshedClub.rating,squadStatus:refreshedClub.squadStatus,...squadMetadata(refreshedClub.id,importedSquads)};
+   if(refreshedClub)n.club={...n.club,rating:refreshedClub.rating,...squadMetadata(refreshedClub.id,importedSquads),squadStatus:refreshedClub.squadStatus};
   }
   n.gameDataVersion=14;
   n.message='180 kulüp kariyer seçimine açıldı. Kaynaklı, kısmi ve oyun tarafından oluşturulan kadrolar ayrı işaretleniyor.';
