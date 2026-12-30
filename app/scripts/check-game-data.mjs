@@ -21,7 +21,21 @@ for (const league of state.leagues ?? []) {
   const ids = new Set(table.map((club) => club.id));
   clubs += table.length;
 
-  if (table.length < 8) errors.push(`${league.name}: fewer than 8 clubs.`);
+  const expectedLeagueSizes = {
+    "Süper Lig": 18,
+    "Premier League": 20,
+    "La Liga": 20,
+    "Bundesliga": 18,
+    "Serie A": 20,
+    "Ligue 1": 18,
+    "Eredivisie": 18,
+    "Primeira Liga": 18,
+    "Belgian Pro League": 18,
+    "Scottish Premiership": 12
+  };
+  if (table.length !== expectedLeagueSizes[league.name]) {
+    errors.push(`${league.name}: expected ${expectedLeagueSizes[league.name]} clubs, found ${table.length}.`);
+  }
   if (ids.size !== table.length) errors.push(`${league.name}: duplicate club IDs.`);
 
   for (const club of table) {
@@ -88,6 +102,8 @@ for (const league of state.leagues ?? []) {
     errors.push(`${league.name}: expected ${expectedGames} fixtures, found ${actualGames}.`);
   }
 }
+
+if (clubs !== 180) errors.push(`Expected 180 league clubs, found ${clubs}.`);
 
 const availableIds = new Set((state.availableClubs ?? []).map(club => club.id));
 if (availableIds.size !== (state.availableClubs ?? []).length) errors.push("Duplicate selectable club IDs.");
