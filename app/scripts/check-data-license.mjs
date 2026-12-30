@@ -22,6 +22,20 @@ for (const club of data.clubs || []) {
   if (source.license !== "CC-BY-SA-4.0") {
     errors.push(`${club.name}: unexpected or undocumented source license (${source.license || "missing"})`);
   }
+  if (!source.language || !["en", "tr", "es", "de", "it", "fr", "nl", "pt"].includes(source.language)) {
+    errors.push(`${club.name}: missing or unsupported source language.`);
+  }
+  for (const player of club.players || []) {
+    for (const field of ["sourceUrl", "sourcePage", "sourceRevision", "sourceLanguage", "license"]) {
+      if (!player[field]) errors.push(`${club.name} / ${player.name}: missing player.${field}`);
+    }
+    if (player.license !== "CC-BY-SA-4.0") {
+      errors.push(`${club.name} / ${player.name}: unexpected player license (${player.license || "missing"}).`);
+    }
+    if (player.sourceUrl !== source.url || player.sourcePage !== source.page || player.sourceRevision !== String(source.revision) || player.sourceLanguage !== source.language) {
+      errors.push(`${club.name} / ${player.name}: player provenance does not match its club source.`);
+    }
+  }
 }
 
 if (errors.length) {
