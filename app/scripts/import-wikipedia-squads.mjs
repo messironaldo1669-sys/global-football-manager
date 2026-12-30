@@ -423,14 +423,17 @@ if (process.argv.includes("--write")) {
   const path = resolve(root, "data/squads.json");
   const existing = JSON.parse(await readFile(path, "utf8"));
   const cleanedExisting = existing.clubs.map(club => {
-    const players = (club.players || []).filter(player => isLikelyPlayerName(player.name));
+    const language = club.source?.language || (club.source?.url ? new URL(club.source.url).hostname.split(".")[0] : "en");
+    const source = { ...club.source, language };
+    const players = (club.players || []).filter(player => isLikelyPlayerName(player.name))
+      .map(player => ({ ...player, sourceLanguage: player.sourceLanguage || language, sourceUrl: player.sourceUrl || source.url, sourcePage: player.sourcePage || source.page, sourceRevision: player.sourceRevision || String(source.revision), license: player.license || source.license }));
     const hasMinimumSquad = players.length >= 11 && players.some(player => ["GK", "G"].includes(player.position));
     const completeness = club.completeness === "attested" && hasMinimumSquad
       ? "attested"
       : club.completeness === "reconstructed" && hasMinimumSquad
         ? "reconstructed"
         : "incomplete";
-    return { ...club, completeness, players };
+    return { ...club, source, completeness, players };
   });
   const map = new Map(cleanedExisting.map(club => [club.id + ":" + club.season, club]));
   for (const club of imported) map.set(club.id + ":" + club.season, club);
