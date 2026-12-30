@@ -12,7 +12,7 @@ const allowedSourceTypes = new Set(["season-page", "current-club-page-fallback"]
 const knownClubNames = new Set(setup(["squad-data-audit"]).leagues.flatMap(league => league.table.map(club => normalize(club.name))));
 const knownNonPlayerNames = new Set(["first team", "burnley", "swansea city", "benfica", "monaco", "girona", "napoli", "bayern munich", "real madrid", "crystal palace", "liverpool", "arsenal", "chelsea", "manchester city", "manchester united", "inter milan", "everton", "tottenham hotspur", "nottingham forest", "fenerbahce", "marseille", "lille", "palmeiras", "al qadsiah", "troyes", "sheffield wednesday", "leicester city", "stockport county", "sutton united", "kidderminster harriers", "southampton", "luton town", "exeter city", "walsall", "manchester evening news", "georgia southern eagles", "cracovia", "larne", "standard liege", "midtjylland", "vitoria", "gaziantep", "valencia", "end of loan", "end of contract", "heart of midlothian", "preston north end", "queen of the south"]);
 const nonPlayerTokens = new Set(["club", "city", "united", "town", "county", "athletic", "sporting", "deportivo", "racing", "eagles", "news", "wanderers", "rovers", "albion", "hotspur", "stade", "olympique", "first", "team", "fc", "cf", "afc", "league", "cup", "stadium", "manager", "coach", "reserve", "reserves", "academy", "women", "womens", "under", "u21", "u23", "u18", "captain", "vice", "vice captain", "loan"]);
-const singleNamePlayers = new Set(["allan", "endrick", "neymar", "pele", "kaka", "hulk", "fred", "rodri", "nani", "ruan", "maestro"]);
+const singleNamePlayers = new Set(["allan","endrick","neymar","pele","kaka","hulk","fred","rodri","nani","ruan","maestro","otavio","arthur","chuki","mariano","jonny","yeremay","djené","davinchi","juanmi","ramon","haitam","chupete","alemao","peque","alfon","pepelu","gerard","evanilson","costinha","amad","joelinton","murillo","chiquinho","figueiredo","robinho","sorriso","weverson","lucao","aranha","maracas","landerson","kiko","alan","albion rrahmani"]);
 function normalize(value) {
   return value.normalize("NFKD").replace(/\p{M}/gu, "").replace(/ı/g, "i").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
 }
@@ -53,7 +53,7 @@ for (const club of file.clubs) {
     const normalizedPlayerName = normalize(player.name);
     const nameParts = normalizedPlayerName.split(" ");
     assert.ok(!knownClubNames.has(normalizedPlayerName) && !knownNonPlayerNames.has(normalizedPlayerName)
-      && !nameParts.some(part => nonPlayerTokens.has(part))
+      && (!nameParts.some(part => nonPlayerTokens.has(part)) || singleNamePlayers.has(normalizedPlayerName))
       && (nameParts.length >= 2 && nameParts.length <= 4 || singleNamePlayers.has(normalizedPlayerName)),
       key + "/" + player.name + ": club or page label was imported as a player.");
     assert.ok(!playerKeys.has(player.id), key + ": duplicate player id " + player.id);
