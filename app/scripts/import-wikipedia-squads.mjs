@@ -412,7 +412,8 @@ const report = {
   clubsImported: imported.length,
   playerRowsImported: imported.reduce((sum, club) => sum + club.players.length, 0),
   reconstructedClubs: imported.filter(club => club.completeness === "reconstructed").length,
-  playablePartialClubs: imported.filter(club => club.completeness === "incomplete" && club.players.length >= 11).length,\n  incompleteClubs: imported.filter(club => club.completeness === "incomplete").length,
+  playablePartialClubs: imported.filter(club => club.completeness === "incomplete" && club.players.length >= 11).length,
+  incompleteClubs: imported.filter(club => club.completeness === "incomplete").length,
   missingClubs,
   errors,
   clubs: imported.map(club => ({ name: club.name, league: club.league, page: club.source.page, players: club.players.length, completeness: club.completeness }))
