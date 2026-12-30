@@ -122,8 +122,8 @@ if ((state.availableClubs ?? []).length !== 180) {
 if (selectablePartial !== partialSquads) {
   errors.push(`Selectable partial squad count mismatch: expected ${partialSquads}, found ${selectablePartial}.`);
 }
-if (selectableMixed + selectableLegacyGenerated !== incompleteSquads) {
-  errors.push(`Selectable incomplete-source squad count mismatch: expected ${incompleteSquads}, found ${selectableMixed + selectableLegacyGenerated}.`);
+if (selectableMixed + selectableLegacyGenerated + selectableLegacy !== incompleteSquads) {
+  errors.push(`Selectable incomplete-source squad count mismatch: expected ${incompleteSquads}, found ${selectableMixed + selectableLegacyGenerated + selectableLegacy}.`);
 }
 if (selectableGenerated !== simulationOnly) {
   errors.push(`Selectable generated squad count mismatch: expected ${simulationOnly}, found ${selectableGenerated}.`);
@@ -150,6 +150,9 @@ for (const club of state.availableClubs ?? []) {
     }
     if (club.squadStatus === "legacy_generated" && (!career.squad.some(player => player.sourceStatus === "legacy_unverified") || !career.squad.some(player => player.sourceStatus === "generated_fictional"))) {
       errors.push(`${club.name}: legacy squad does not distinguish unverified legacy players from generated fillers.`);
+    }
+    if (club.squadStatus === "unverified_legacy" && (career.squad.length < 18 || !career.squad.every(player => player.sourceStatus === "legacy_unverified"))) {
+      errors.push(`${club.name}: unverified legacy squad is not clearly labelled.`);
     }
   } catch (error) {
     errors.push(`${club.name}: career selection threw ${error?.message ?? error}.`);
