@@ -22,7 +22,7 @@ for (const club of data.clubs || []) {
   if (source.license !== "CC-BY-SA-4.0") {
     errors.push(`${club.name}: unexpected or undocumented source license (${source.license || "missing"})`);
   }
-  if (!source.language || !["en", "tr", "es", "de", "it", "fr", "nl", "pt"].includes(source.language)) {
+  if (!source.language || !["en", "tr", "es", "de", "it", "fr", "nl", "pt", "pl", "ru", "uk", "cs", "hu", "ro", "bg", "hr", "sr", "el", "sv", "da", "no"].includes(source.language)) {
     errors.push(`${club.name}: missing or unsupported source language.`);
   }
   for (const player of club.players || []) {
