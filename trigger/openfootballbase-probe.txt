@@ -1,2 +1,2 @@
 Probe the latest free OpenFootballBase squad archive.
-Run a fresh coverage inspection on 2026-12-30.
+Run a fresh coverage inspection on 2026-12-31.
