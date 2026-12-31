@@ -17,10 +17,10 @@ function parsePosition(cell) {
   const mappedTokens = [...new Set(tokens.map(code => aliases[code]).filter(Boolean))];
   if (mappedTokens.length) return mappedTokens.join("/");
   const categories = [];
-  if (/goalkeeper|goal keeper|keeper|torwart|torh[uü]ter|portero|portiere|gardien|doelman|goleiro|kaleci/.test(plain)) categories.push("GK");
-  if (/defender|defence|defense|abwehr|verteidiger|defensa|difensore|d[eé]fenseur|verdediger|defensor|defans/.test(plain)) categories.push("DF");
-  if (/midfielder|midfield|mittelfeld|centrocampista|centrocampo|milieu|middenvelder|meio.?campista|orta saha/.test(plain)) categories.push("MF");
-  if (/forward|striker|st[uü]rmer|delantero|attaccante|attaquant|aanvaller|atacante|forvet/.test(plain)) categories.push("FW");
+  if (/goalkeeper|goal keeper|keeper|torwart|torh[uü]ter|portero|portiere|gardien|doelman|goleiro|kaleci|bramkarz|вратарь|воротар|brank[aá]r|kapus|portar|вратар|vratar|golman|τερματοφύλακας|m[aå]lvakt|m[aå]lmand/.test(plain)) categories.push("GK");
+  if (/defender|defence|defense|abwehr|verteidiger|defensa|difensore|d[eé]fenseur|verdediger|defensor|defans|obro[nń]ca|защитник|захисник|obr[aá]nce|v[eé]d[oő]|funda[sș]|защитник|brani[cč]|odbramben|αμυντικ|f[oö]rsvarare|forsvar/.test(plain)) categories.push("DF");
+  if (/midfielder|midfield|mittelfeld|centrocampista|centrocampo|milieu|middenvelder|meio.?campista|orta saha|pomocnik|полузащитник|півзахисник|z[aá]lo[zž]n[ií]k|k[oö]z[eé]pp[aá]ly[aá]s|mijloca[sș]|полузащитник|vezni|αμυντικ|mittf[aä]ltare|midtbane/.test(plain)) categories.push("MF");
+  if (/forward|striker|st[uü]rmer|delantero|attaccante|attaquant|aanvaller|atacante|forvet|napastnik|нападающий|нападник|[uú]to[cč]n[ií]k|csat[aá]r|atacant|нападател|napada[cč]|napada[cč]|επιθετικ|anfallare|angriper/.test(plain)) categories.push("FW");
   return [...new Set(categories)].join("/");
 }
 
