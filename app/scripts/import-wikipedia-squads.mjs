@@ -305,34 +305,41 @@ const fallbackMatches = [];
 const matchedFallbackIds = new Set();
 const fallbackLanguages = [...new Set(fallbackTargets.map(club => PREFERRED_LANGUAGE[club.league] ?? "en"))];
 if (!fallbackLanguages.includes("en")) fallbackLanguages.push("en");
+// Search each club independently. A large OR query was returning too few usable
+// exact-title matches, leaving many clubs without a current squad-page fallback.
 for (const language of fallbackLanguages) {
   const languageTargets = fallbackTargets.filter(club => {
     if (matchedFallbackIds.has(club.id)) return false;
     const preferred = PREFERRED_LANGUAGE[club.league] ?? "en";
     return language === preferred || language === "en";
   });
-  for (let index = 0; index < languageTargets.length; index += 10) {
-    const batch = languageTargets.slice(index, index + 10);
-    const query = batch.map(club => `"${club.name}"`).join(" OR ");
-    const data = await apiJson({
-      action: "query",
-      list: "search",
-      srsearch: query,
-      srnamespace: "0",
-      srlimit: "100",
-      format: "json"
-    }, API_BY_LANG[language]);
-    for (const page of data.query?.search ?? []) {
-      if (excludedPage(page.title) || /^2026[–-]27\s+.+\s+season$/i.test(page.title)) continue;
-      const key = canonicalName(page.title);
-      const club = batch.find(candidate => canonicalName(candidate.name) === key);
-      if (club && !matchedFallbackIds.has(club.id)) {
-        fallbackMatches.push({ club, title: page.title, language });
-        matchedFallbackIds.add(club.id);
-      }
+  for (let index = 0; index < languageTargets.length; index++) {
+    const club = languageTargets[index];
+    const queries = [`"${club.name}"`, `"${club.name}" football squad`];
+    let found = null;
+    for (const query of queries) {
+      const data = await apiJson({
+        action: "query",
+        list: "search",
+        srsearch: query,
+        srnamespace: "0",
+        srlimit: "30",
+        format: "json"
+      }, API_BY_LANG[language]);
+      const results = data.query?.search ?? [];
+      found = results.find(page => !excludedPage(page.title)
+        && !/^2026[–-]27\s+.+\s+season$/i.test(page.title)
+        && canonicalName(page.title) === canonicalName(club.name));
+      if (found) break;
     }
-    console.log(`Current-club page search (${language}): ${Math.min(index + batch.length, languageTargets.length)}/${languageTargets.length}`);
-    if (index + 10 < languageTargets.length) await new Promise(resolve => setTimeout(resolve, 3500));
+    if (found) {
+      fallbackMatches.push({ club, title: found.title, language });
+      matchedFallbackIds.add(club.id);
+    }
+    if ((index + 1) % 10 === 0 || index + 1 === languageTargets.length) {
+      console.log(`Current-club page search (${language}): ${index + 1}/${languageTargets.length}`);
+    }
+    if (index + 1 < languageTargets.length) await new Promise(resolve => setTimeout(resolve, 900));
   }
 }
 let fallbackImported = 0;
