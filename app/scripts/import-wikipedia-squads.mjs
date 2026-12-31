@@ -5,7 +5,7 @@ import { setup } from "../src/logic.js";
 import { parseSquad } from "./lib/wikipedia-squad-parser.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const SEASON = "2026/27";
+const SEASON = "2026/27"; // Refresh requested 2026-12-31
 const SEASON_SEARCH = 'intitle:"2026–27" intitle:season';
 const LICENSE = "CC-BY-SA-4.0";
 const API_BY_LANG = Object.fromEntries(["en","tr","es","de","it","fr","nl","pt"].map(language =>
