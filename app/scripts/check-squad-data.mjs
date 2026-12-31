@@ -7,7 +7,7 @@ import { setup } from "../src/logic.js";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const file = JSON.parse(await readFile(resolve(root, "data/squads.json"), "utf8"));
 const allowedLicences = new Set(["CC0-1.0", "CC-BY-SA-4.0", "public-domain"]);
-const allowedLanguages = new Set(["en", "tr", "es", "de", "it", "fr", "nl", "pt"]);
+const allowedLanguages = new Set(["en", "tr", "es", "de", "it", "fr", "nl", "pt", "pl", "ru", "uk", "cs", "hu", "ro", "bg", "hr", "sr", "el", "sv", "da", "no"]);
 const allowedSourceTypes = new Set(["season-page", "current-club-page-fallback"]);
 const knownClubNames = new Set(setup(["squad-data-audit"]).leagues.flatMap(league => league.table.map(club => normalize(club.name))));
 const knownNonPlayerNames = new Set(["first team", "burnley", "swansea city", "benfica", "monaco", "girona", "napoli", "bayern munich", "real madrid", "crystal palace", "liverpool", "arsenal", "chelsea", "manchester city", "manchester united", "inter milan", "everton", "tottenham hotspur", "nottingham forest", "fenerbahce", "marseille", "lille", "palmeiras", "al qadsiah", "troyes", "sheffield wednesday", "leicester city", "stockport county", "sutton united", "kidderminster harriers", "southampton", "luton town", "exeter city", "walsall", "manchester evening news", "georgia southern eagles", "cracovia", "larne", "standard liege", "midtjylland", "vitoria", "gaziantep", "valencia", "end of loan", "end of contract", "heart of midlothian", "preston north end", "queen of the south"]);
