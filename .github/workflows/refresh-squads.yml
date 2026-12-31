@@ -15,7 +15,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: refresh-public-squads
+  group: refresh-public-squads-2026-27
   cancel-in-progress: true
 
 jobs:
