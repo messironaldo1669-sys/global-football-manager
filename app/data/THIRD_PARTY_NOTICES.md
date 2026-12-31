@@ -90,7 +90,7 @@ Squad names and broad positions are adapted from Wikipedia articles under **Crea
 - **Liverpool** — [2026–27 Liverpool F.C. season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Liverpool%20F.C.%20season&oldid=1394239696) (revision 1394239696); CC-BY-SA-4.0.
 - **Lorient** — [Football Club de Lorient](https://fr.wikipedia.org/w/index.php?title=Football_Club_de_Lorient&oldid=242118133) (revision 242118133); CC-BY-SA-4.0.
 - **Lyon** — [2026–27 Olympique Lyonnais season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Olympique%20Lyonnais%20season&oldid=1393018493) (revision 1393018493); CC-BY-SA-4.0.
-- **Mainz 05** — [1. FSV Mainz 05/Saison 2026/27](https://de.wikipedia.org/w/index.php?title=1.%20FSV%20Mainz%2005%2FSaison%202026%2F27&oldid=273250013) (revision 273250013); CC-BY-SA-4.0.
+- **Mainz 05** — [2026–27 1. FSV Mainz 05 season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%201.%20FSV%20Mainz%2005%20season&oldid=1389783813) (revision 1389783813); CC-BY-SA-4.0.
 - **Málaga** — [2026–27 Málaga CF season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20M%C3%A1laga%20CF%20season&oldid=1391167923) (revision 1391167923); CC-BY-SA-4.0.
 - **Manchester City** — [2026–27 Manchester City F.C. season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Manchester%20City%20F.C.%20season&oldid=1394111121) (revision 1394111121); CC-BY-SA-4.0.
 - **Manchester United** — [2026–27 Manchester United F.C. season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Manchester%20United%20F.C.%20season&oldid=1394255168) (revision 1394255168); CC-BY-SA-4.0.
@@ -104,9 +104,9 @@ Squad names and broad positions are adapted from Wikipedia articles under **Crea
 - **Nottingham Forest** — [2026–27 Nottingham Forest F.C. season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Nottingham%20Forest%20F.C.%20season&oldid=1394215838) (revision 1394215838); CC-BY-SA-4.0.
 - **Osasuna** — [2026–27 CA Osasuna season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20CA%20Osasuna%20season&oldid=1388524630) (revision 1388524630); CC-BY-SA-4.0.
 - **Paris FC** — [2026–27 Paris FC season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Paris%20FC%20season&oldid=1392558084) (revision 1392558084); CC-BY-SA-4.0.
-- **Paris Saint-Germain** — [Saison 2026-2027 du Paris Saint-Germain](https://fr.wikipedia.org/w/index.php?title=Saison%202026-2027%20du%20Paris%20Saint-Germain&oldid=242811228) (revision 242811228); CC-BY-SA-4.0.
+- **Paris Saint-Germain** — [2026–27 Paris Saint-Germain FC season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Paris%20Saint-Germain%20FC%20season&oldid=1393772536) (revision 1393772536); CC-BY-SA-4.0.
 - **Parma** — [Parma Calcio 1913 2026-2027](https://it.wikipedia.org/w/index.php?title=Parma_Calcio_1913_2026-2027&oldid=153735173) (revision 153735173); CC-BY-SA-4.0.
-- **Porto** — [Saison 2026-2027 du FC Porto](https://fr.wikipedia.org/w/index.php?title=Saison%202026-2027%20du%20FC%20Porto&oldid=242821826) (revision 242821826); CC-BY-SA-4.0.
+- **Porto** — [2026–27 FC Porto season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20FC%20Porto%20season&oldid=1393778983) (revision 1393778983); CC-BY-SA-4.0.
 - **Racing Santander** — [2026–27 Racing de Santander season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Racing%20de%20Santander%20season&oldid=1389551784) (revision 1389551784); CC-BY-SA-4.0.
 - **Rangers** — [2026–27 Rangers F.C. season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Rangers%20F.C.%20season&oldid=1394125884) (revision 1394125884); CC-BY-SA-4.0.
 - **Rayo Vallecano** — [2026–27 Rayo Vallecano season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Rayo%20Vallecano%20season&oldid=1391022144) (revision 1391022144); CC-BY-SA-4.0.
@@ -114,10 +114,10 @@ Squad names and broad positions are adapted from Wikipedia articles under **Crea
 - **Real Betis** — [2026–27 Real Betis season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Real%20Betis%20season&oldid=1392977833) (revision 1392977833); CC-BY-SA-4.0.
 - **Real Madrid** — [2026–27 Real Madrid CF season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Real%20Madrid%20CF%20season&oldid=1394105598) (revision 1394105598); CC-BY-SA-4.0.
 - **Real Sociedad** — [2026–27 Real Sociedad season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Real%20Sociedad%20season&oldid=1392487437) (revision 1392487437); CC-BY-SA-4.0.
-- **Rennes** — [Saison 2026-2027 du Stade rennais FC](https://fr.wikipedia.org/w/index.php?title=Saison%202026-2027%20du%20Stade%20rennais%20FC&oldid=242845232) (revision 242845232); CC-BY-SA-4.0.
+- **Rennes** — [2026–27 Stade Rennais FC season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Stade%20Rennais%20FC%20season&oldid=1394137025) (revision 1394137025); CC-BY-SA-4.0.
 - **Rio Ave** — [Rio Ave F.C.](https://en.wikipedia.org/w/index.php?title=Rio_Ave_F.C.&oldid=1390082044) (revision 1390082044); CC-BY-SA-4.0.
 - **Rizespor** — [2026–27 Çaykur Rizespor season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20%C3%87aykur%20Rizespor%20season&oldid=1388524599) (revision 1388524599); CC-BY-SA-4.0.
-- **Roma** — [BC Roma 2026-2027](https://it.wikipedia.org/w/index.php?title=BC%20Roma%202026-2027&oldid=153665549) (revision 153665549); CC-BY-SA-4.0.
+- **Roma** — [2026–27 AS Roma season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1394145276) (revision 1394145276); CC-BY-SA-4.0.
 - **Samsunspor** — [Samsunspor 2026-27 sezonu](https://tr.wikipedia.org/w/index.php?title=Samsunspor%202026-27%20sezonu&oldid=38513457) (revision 38513457); CC-BY-SA-4.0.
 - **Schalke 04** — [2026–27 FC Schalke 04 season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20FC%20Schalke%2004%20season&oldid=1392988504) (revision 1392988504); CC-BY-SA-4.0.
 - **Sevilla** — [2026–27 Sevilla FC season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Sevilla%20FC%20season&oldid=1394214835) (revision 1394214835); CC-BY-SA-4.0.
@@ -130,7 +130,7 @@ Squad names and broad positions are adapted from Wikipedia articles under **Crea
 - **Telstar** — [2026–27 SC Telstar season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20SC%20Telstar%20season&oldid=1388523009) (revision 1388523009); CC-BY-SA-4.0.
 - **Torino** — [Torino Football Club 2026-2027](https://it.wikipedia.org/w/index.php?title=Torino_Football_Club_2026-2027&oldid=153814578) (revision 153814578); CC-BY-SA-4.0.
 - **Tottenham Hotspur** — [2026–27 Tottenham Hotspur F.C. season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Tottenham%20Hotspur%20F.C.%20season&oldid=1394252073) (revision 1394252073); CC-BY-SA-4.0.
-- **Toulouse** — [Toulouse Football Club 2026-2027](https://it.wikipedia.org/w/index.php?title=Toulouse%20Football%20Club%202026-2027&oldid=153886796) (revision 153886796); CC-BY-SA-4.0.
+- **Toulouse** — [Saison 2026-2027 du Toulouse Football Club](https://fr.wikipedia.org/w/index.php?title=Saison%202026-2027%20du%20Toulouse%20Football%20Club&oldid=242837600) (revision 242837600); CC-BY-SA-4.0.
 - **Trabzonspor** — [2026–27 Trabzonspor season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Trabzonspor%20season&oldid=1388523834) (revision 1388523834); CC-BY-SA-4.0.
 - **Union Berlin** — [2026–27 1. FC Union Berlin season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%201.%20FC%20Union%20Berlin%20season&oldid=1391041859) (revision 1391041859); CC-BY-SA-4.0.
 - **Union SG** — [2026–27 Royale Union Saint-Gilloise season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Royale%20Union%20Saint-Gilloise%20season&oldid=1394237192) (revision 1394237192); CC-BY-SA-4.0.
