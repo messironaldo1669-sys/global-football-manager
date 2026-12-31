@@ -1,4 +1,4 @@
-name: Refresh public squad data
+name: Refresh public squad data # Manual refresh requested 2026-12-31
 
 on:
   workflow_dispatch:
