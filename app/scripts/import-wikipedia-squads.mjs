@@ -8,7 +8,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SEASON = "2026/27"; // Refresh requested 2026-12-31
 const SEASON_SEARCH = 'intitle:"2026–27" intitle:season';
 const LICENSE = "CC-BY-SA-4.0";
-const API_BY_LANG = Object.fromEntries(["en","tr","es","de","it","fr","nl","pt"].map(language =>
+const API_BY_LANG = Object.fromEntries(["en","tr","es","de","it","fr","nl","pt","pl","ru","uk","cs","hu","ro","bg","hr","sr","el","sv","da","no"].map(language =>
   [language, `https://${language}.wikipedia.org/w/api.php`]
 ));
 const PREFERRED_LANGUAGE = {
