@@ -202,7 +202,7 @@ function parseSquad(wikitext, isLikelyPlayerName = () => true) {
   const tables = sectionTables.length ? sectionTables : pageTables;
   const players = parseTemplateSquad(section || wikitext);
   const nameHeaders = /^(?:player|name|footballer|squad member|spieler|joueur|nom|jugador|nombre|giocatore|jogador|nome|spelare|spelers|naam|oyuncu)$/i;
-  const positionHeaders = /^(?:pos\.?|position|positions|posicion|posición|positione|posizione|posizione di gioco|puesto|ruolo|rolle|functie|função|funcao|mevki)$/i;
+  const positionHeaders = /^(?:pos\.?|position(?:\\(s\\))?|positions|posicion|posición|positione|posizione|posizione di gioco|puesto|ruolo|rolle|functie|função|funcao|mevki)$/i;
   for (const { cells, headers } of tables.flatMap(tableRows)) {
     if (cells.length < 2) continue;
     let positionIndex = headers.findIndex(header => positionHeaders.test(header.replace(/<[^>]+>/g, "").trim()));
