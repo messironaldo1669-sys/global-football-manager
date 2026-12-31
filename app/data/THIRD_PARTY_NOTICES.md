@@ -69,6 +69,7 @@ Squad names and broad positions are adapted from Wikipedia articles under **Crea
 - **Gent** — [2026–27 KAA Gent season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20KAA%20Gent%20season&oldid=1390719222) (revision 1390719222); CC-BY-SA-4.0.
 - **Getafe** — [2026–27 Getafe CF season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Getafe%20CF%20season&oldid=1393530338) (revision 1393530338); CC-BY-SA-4.0.
 - **Gil Vicente** — [Gil Vicente F.C.](https://en.wikipedia.org/w/index.php?title=Gil_Vicente_F.C.&oldid=1387965072) (revision 1387965072); CC-BY-SA-4.0.
+- **Gil Vicente** — [Gil Vicente F.C.](https://en.wikipedia.org/w/index.php?title=Gil%20Vicente%20F.C.&oldid=1394158871) (revision 1394158871); CC-BY-SA-4.0.
 - **Go Ahead Eagles** — [2026–27 Go Ahead Eagles season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Go%20Ahead%20Eagles%20season&oldid=1388522996) (revision 1388522996); CC-BY-SA-4.0.
 - **Hamburger SV** — [2026–27 Hamburger SV season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Hamburger%20SV%20season&oldid=1391040194) (revision 1391040194); CC-BY-SA-4.0.
 - **Hearts** — [2026–27 Heart of Midlothian F.C. season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Heart%20of%20Midlothian%20F.C.%20season&oldid=1394181021) (revision 1394181021); CC-BY-SA-4.0.
@@ -84,7 +85,7 @@ Squad names and broad positions are adapted from Wikipedia articles under **Crea
 - **Lazio** — [2026–27 SS Lazio season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20SS%20Lazio%20season&oldid=1393024002) (revision 1393024002); CC-BY-SA-4.0.
 - **Le Havre** — [2026–27 Le Havre AC season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Le%20Havre%20AC%20season&oldid=1388524141) (revision 1388524141); CC-BY-SA-4.0.
 - **Leeds United** — [2026–27 Leeds United F.C. season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Leeds%20United%20F.C.%20season&oldid=1394238938) (revision 1394238938); CC-BY-SA-4.0.
-- **Lens** — [Saison 2026-2027 du Racing Club de Lens](https://fr.wikipedia.org/w/index.php?title=Saison%202026-2027%20du%20Racing%20Club%20de%20Lens&oldid=242624475) (revision 242624475); CC-BY-SA-4.0.
+- **Lens** — [RC Lens](https://en.wikipedia.org/w/index.php?title=RC%20Lens&oldid=1393308588) (revision 1393308588); CC-BY-SA-4.0.
 - **Levante** — [2026–27 Levante UD season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Levante%20UD%20season&oldid=1388524201) (revision 1388524201); CC-BY-SA-4.0.
 - **Lille** — [2026–27 Lille OSC season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Lille%20OSC%20season&oldid=1393018702) (revision 1393018702); CC-BY-SA-4.0.
 - **Liverpool** — [2026–27 Liverpool F.C. season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Liverpool%20F.C.%20season&oldid=1394239696) (revision 1394239696); CC-BY-SA-4.0.
@@ -94,7 +95,7 @@ Squad names and broad positions are adapted from Wikipedia articles under **Crea
 - **Málaga** — [2026–27 Málaga CF season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20M%C3%A1laga%20CF%20season&oldid=1391167923) (revision 1391167923); CC-BY-SA-4.0.
 - **Manchester City** — [2026–27 Manchester City F.C. season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Manchester%20City%20F.C.%20season&oldid=1394111121) (revision 1394111121); CC-BY-SA-4.0.
 - **Manchester United** — [2026–27 Manchester United F.C. season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Manchester%20United%20F.C.%20season&oldid=1394255168) (revision 1394255168); CC-BY-SA-4.0.
-- **Marseille** — [2026–27 Olympique de Marseille season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327_Olympique_de_Marseille_season&oldid=1391376665) (revision 1391376665); CC-BY-SA-4.0.
+- **Monaco** — [Saison 2026-2027 de l'AS Monaco FC](https://fr.wikipedia.org/w/index.php?title=Saison%202026-2027%20de%20l'AS%20Monaco%20FC&oldid=242543773) (revision 242543773); CC-BY-SA-4.0.
 - **Monza** — [2026–27 AC Monza season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AC%20Monza%20season&oldid=1392577261) (revision 1392577261); CC-BY-SA-4.0.
 - **Moreirense** — [Moreirense F.C.](https://en.wikipedia.org/w/index.php?title=Moreirense_F.C.&oldid=1387965078) (revision 1387965078); CC-BY-SA-4.0.
 - **Motherwell** — [2026–27 Motherwell F.C. season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Motherwell%20F.C.%20season&oldid=1394127510) (revision 1394127510); CC-BY-SA-4.0.
@@ -117,7 +118,7 @@ Squad names and broad positions are adapted from Wikipedia articles under **Crea
 - **Rennes** — [2026–27 Stade Rennais FC season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Stade%20Rennais%20FC%20season&oldid=1394137025) (revision 1394137025); CC-BY-SA-4.0.
 - **Rio Ave** — [Rio Ave F.C.](https://en.wikipedia.org/w/index.php?title=Rio_Ave_F.C.&oldid=1390082044) (revision 1390082044); CC-BY-SA-4.0.
 - **Rizespor** — [2026–27 Çaykur Rizespor season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20%C3%87aykur%20Rizespor%20season&oldid=1388524599) (revision 1388524599); CC-BY-SA-4.0.
-- **Roma** — [2026–27 AS Roma season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20AS%20Roma%20season&oldid=1394145276) (revision 1394145276); CC-BY-SA-4.0.
+- **Roma** — [BC Roma 2026-2027](https://it.wikipedia.org/w/index.php?title=BC%20Roma%202026-2027&oldid=153665549) (revision 153665549); CC-BY-SA-4.0.
 - **Samsunspor** — [Samsunspor 2026-27 sezonu](https://tr.wikipedia.org/w/index.php?title=Samsunspor%202026-27%20sezonu&oldid=38513457) (revision 38513457); CC-BY-SA-4.0.
 - **Schalke 04** — [2026–27 FC Schalke 04 season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20FC%20Schalke%2004%20season&oldid=1392988504) (revision 1392988504); CC-BY-SA-4.0.
 - **Sevilla** — [2026–27 Sevilla FC season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Sevilla%20FC%20season&oldid=1394214835) (revision 1394214835); CC-BY-SA-4.0.
@@ -162,7 +163,7 @@ Official badges, competition marks, player photographs, sponsor marks and other 
 
 ## Data quality
 
-The dataset currently contains 130 club records for 2026/27. A `reconstructed` record is not an independent guarantee that a roster is complete or current. Incomplete squads may be playable when at least 11 sourced players, including a goalkeeper, are available; generated fillers must remain clearly labelled in-game.
+The dataset currently contains 131 club records for 2026/27. A `reconstructed` record is not an independent guarantee that a roster is complete or current. Incomplete squads may be playable when at least 11 sourced players, including a goalkeeper, are available; generated fillers must remain clearly labelled in-game.
 
 ## Release checklist
 
