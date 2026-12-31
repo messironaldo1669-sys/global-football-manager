@@ -207,14 +207,10 @@ function parseSquad(wikitext, isLikelyPlayerName = () => true) {
     if (cells.length < 2) continue;
     let positionIndex = headers.findIndex(header => positionHeaders.test(header.replace(/<[^>]+>/g, "").trim()));
     let nameIndex = headers.findIndex(header => nameHeaders.test(header.replace(/<[^>]+>/g, "").trim()));
-    if (positionIndex < 0) positionIndex = cells.findIndex(cell => parsePosition(cell));
-    if (nameIndex < 0 || nameIndex === positionIndex) {
-      nameIndex = cells.findIndex((cell, index) => index !== positionIndex && cell.includes("[[") && !/flagicon/i.test(cell));
-    }
-    if (nameIndex < 0 && positionIndex >= 0) {
-      nameIndex = cells.findIndex((cell, index) => index > positionIndex && !/^(?:[A-Z]{3}|[0-9]+)$/.test(cell.trim()) && !/flagicon|flag\b/i.test(cell));
-    }
-    if (nameIndex < 0 || positionIndex < 0 || nameIndex === positionIndex) continue;
+    // Only accept roster tables whose column headings explicitly identify
+    // both the player and position. Guessing from arbitrary season-page tables
+    // can turn clubs, transfer destinations and staff roles into fake players.
+    if (positionIndex < 0 || nameIndex < 0 || nameIndex === positionIndex) continue;
     const name = parsePlayerName(cells[nameIndex]);
     const position = parsePosition(cells[positionIndex]);
     if (!name || !position || name.length > 80) continue;
