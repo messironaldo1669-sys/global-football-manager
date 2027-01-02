@@ -138,7 +138,7 @@ Squad names and broad positions are adapted from Wikipedia articles under **Crea
 - **Utrecht** — [2026–27 FC Utrecht season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20FC%20Utrecht%20season&oldid=1393161216) (revision 1393161216); CC-BY-SA-4.0.
 - **Valencia** — [2026–27 Valencia CF season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Valencia%20CF%20season&oldid=1388708439) (revision 1388708439); CC-BY-SA-4.0.
 - **Venezia** — [2026–27 Venezia FC season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Venezia%20FC%20season&oldid=1388524131) (revision 1388524131); CC-BY-SA-4.0.
-- **VfB Stuttgart** — [2026–27 VfB Stuttgart season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20VfB%20Stuttgart%20season&oldid=1393270222) (revision 1393270222); CC-BY-SA-4.0.
+- **VfB Stuttgart** — [2026–27 VfB Stuttgart season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20VfB%20Stuttgart%20season&oldid=1394410014) (revision 1394410014); CC-BY-SA-4.0.
 - **Villarreal** — [2026–27 Villarreal CF season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20Villarreal%20CF%20season&oldid=1390945262) (revision 1390945262); CC-BY-SA-4.0.
 - **Vitória SC** — [Vitória S.C.](https://en.wikipedia.org/w/index.php?title=Vit%C3%B3ria_S.C.&oldid=1390817521) (revision 1390817521); CC-BY-SA-4.0.
 - **Werder Bremen** — [2026–27 SV Werder Bremen season](https://en.wikipedia.org/w/index.php?title=2026%E2%80%9327%20SV%20Werder%20Bremen%20season&oldid=1393177203) (revision 1393177203); CC-BY-SA-4.0.
